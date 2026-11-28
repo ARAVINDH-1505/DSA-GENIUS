@@ -1,0 +1,58 @@
+# Runs every check on each push and pull request.
+# If any check fails, the site is not deployed.
+#
+# Optional GitHub Pages deploy:
+#   1. In the repository, open Settings > Pages and set "Source" to "GitHub Actions".
+#   2. In Settings > Secrets and variables > Actions > Variables, add:
+#        DEPLOY_TARGET = github-pages
+#        BASE_PATH     = /<your-repo-name>   (leave it out for a <user>.github.io repository)
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      # "npm run build" runs: content check, readability check, search index, type check,
+      # unit tests, then the static export. Any failure stops the job.
+      - name: Check and build
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+          NEXT_PUBLIC_BASE_PATH: ${{ vars.DEPLOY_TARGET == 'github-pages' && vars.BASE_PATH || '' }}
+
+      - name: Upload site for GitHub Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_TARGET == 'github-pages'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy-github-pages:
+    needs: check-and-build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_TARGET == 'github-pages'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,61 @@
+---
+title: Think like a genius
+description: The ten-step method that every problem on this site follows.
+---
+
+## Why a method helps
+
+A strong problem solver does not guess. They follow clear steps, and each step gives them more facts.
+You can learn these steps. This site uses the same ten steps in every problem walkthrough.
+
+## The ten steps
+
+### 1. Restate the problem
+
+Read the problem slowly. Then say it again in your own words.
+If you cannot say it simply, you do not understand it yet. Read it once more.
+
+### 2. Write small examples and edge cases
+
+Make two or three tiny inputs and work out the answers by hand.
+Then add edge cases. An edge case is an unusual input, such as an empty list or a list with one item.
+
+### 3. Find the brute force answer first
+
+A brute force answer tries every possibility. It is often slow, but it is correct.
+Write down its cost. For example, two loops over n items take about n × n steps.
+
+### 4. Ask what work is repeated or wasted
+
+Look at the brute force answer. Does it compute the same thing again and again?
+Does it check things that can never be the answer? This waste is where you can improve.
+
+### 5. Match the problem to a known pattern
+
+Look for clues in the problem. For example, "sorted array" suggests binary search or two pointers.
+The Pattern map page lists many clues and the methods they suggest.
+
+### 6. Improve step by step
+
+Remove one kind of waste at a time. After each change, check that the answer is still correct.
+
+### 7. Dry run on paper
+
+Follow your idea by hand on a small example. Write the value of each variable after each step.
+A dry run finds many mistakes before you write any code.
+
+### 8. Write the code
+
+Use clear names, such as left and right, not a and b. Keep each part short.
+
+### 9. Test it
+
+Run your examples from step 2. Include the edge cases. If a test fails, find the exact step where it goes wrong.
+
+### 10. State the cost
+
+Say the time cost and the space cost. Then say why. For example: "Each item is visited once, so the time is O(n)."
+
+<Callout kind="note">
+In an interview, say these steps out loud. Interviewers often want to hear how you think, not only the final answer.
+</Callout>

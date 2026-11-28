@@ -1,0 +1,189 @@
+{
+  "groups": [
+    {
+      "id": "01-foundations",
+      "order": 1,
+      "title": "Foundations",
+      "short": "Learn how to think about a problem and how a computer runs your code.",
+      "topics": [
+        { "id": "thinking-about-problems", "title": "How to think about problems", "short": "A clear method to go from a problem to a working answer.", "level": "basic" },
+        { "id": "how-data-is-stored", "title": "How a computer stores data", "short": "Bits, bytes, and memory cells, shown with pictures.", "level": "basic" },
+        { "id": "syntax-side-by-side", "title": "C, Java, and Python side by side", "short": "The same small programs written in three languages.", "level": "basic" },
+        { "id": "input-output", "title": "Input and output", "short": "Read data from the user and print results.", "level": "basic" },
+        { "id": "loops", "title": "Loops", "short": "Repeat work with for and while loops.", "level": "basic" },
+        { "id": "functions", "title": "Functions", "short": "Split code into small named parts that you can reuse.", "level": "basic" },
+        { "id": "memory", "title": "Memory: stack and heap", "short": "Where your variables live while the program runs.", "level": "basic" },
+        { "id": "pointers-references", "title": "Pointers and references", "short": "How one variable can point to data stored somewhere else.", "level": "intermediate" },
+        { "id": "complexity-big-o", "title": "Time and space complexity", "short": "Measure how the work grows when the input grows.", "level": "basic" },
+        { "id": "recursion", "title": "Recursion", "short": "A function that calls itself on a smaller problem.", "level": "intermediate" },
+        { "id": "maths-for-dsa", "title": "Maths for DSA", "short": "Modulo, gcd, primes, and combinations.", "level": "intermediate" }
+      ]
+    },
+    {
+      "id": "02-arrays-strings",
+      "order": 2,
+      "title": "Arrays and Strings",
+      "short": "Work with lists of values and text, from simple loops to pattern matching.",
+      "topics": [
+        { "id": "array-traversal", "title": "Array traversal", "short": "Visit every item in an array, one by one.", "level": "basic" },
+        { "id": "prefix-sums", "title": "Prefix sums", "short": "Store running totals so range sums become fast.", "level": "basic" },
+        { "id": "two-pointers", "title": "Two pointers", "short": "Move two positions through the data to avoid extra loops.", "level": "intermediate" },
+        { "id": "sliding-window", "title": "Sliding window", "short": "Keep a moving range and update it step by step.", "level": "intermediate" },
+        { "id": "kadane", "title": "Kadane's algorithm", "short": "Find the largest sum of a block of neighbouring items.", "level": "intermediate" },
+        { "id": "matrix-problems", "title": "Matrix problems", "short": "Work with rows and columns in a grid of numbers.", "level": "intermediate" },
+        { "id": "string-handling", "title": "String handling", "short": "Read, change, and compare text safely.", "level": "basic" },
+        { "id": "kmp", "title": "Pattern matching with KMP", "short": "Find a word inside text without going back over it.", "level": "advanced" },
+        { "id": "rolling-hash", "title": "Rolling hash", "short": "Turn text into numbers so that matching becomes fast.", "level": "advanced" }
+      ]
+    },
+    {
+      "id": "03-searching-sorting",
+      "order": 3,
+      "title": "Searching and Sorting",
+      "short": "Find items fast and put items in order, and know which method fits.",
+      "topics": [
+        { "id": "linear-search", "title": "Linear search", "short": "Check items one at a time until you find the target.", "level": "basic" },
+        { "id": "binary-search", "title": "Binary search", "short": "Cut a sorted range in half again and again.", "level": "basic" },
+        { "id": "binary-search-answer", "title": "Binary search on the answer", "short": "Search over possible answers instead of over the data.", "level": "advanced" },
+        { "id": "bubble-sort", "title": "Bubble sort", "short": "Swap neighbours until the largest items move to the end.", "level": "basic" },
+        { "id": "selection-sort", "title": "Selection sort", "short": "Pick the smallest item and put it in its place.", "level": "basic" },
+        { "id": "insertion-sort", "title": "Insertion sort", "short": "Insert each new item into the sorted part on its left.", "level": "basic" },
+        { "id": "merge-sort", "title": "Merge sort", "short": "Split in half, sort each half, then merge them.", "level": "intermediate" },
+        { "id": "quick-sort", "title": "Quick sort", "short": "Pick a pivot and split items around it.", "level": "intermediate" },
+        { "id": "heap-sort", "title": "Heap sort", "short": "Use a heap to take out the largest item each time.", "level": "intermediate" },
+        { "id": "counting-sort", "title": "Counting sort", "short": "Count each value when the values are small numbers.", "level": "intermediate" },
+        { "id": "radix-sort", "title": "Radix sort", "short": "Sort numbers digit by digit.", "level": "intermediate" },
+        { "id": "choosing-a-sort", "title": "Which sort to use when", "short": "Compare the sorts and choose the right one.", "level": "intermediate" }
+      ]
+    },
+    {
+      "id": "04-hashing",
+      "order": 4,
+      "title": "Hashing",
+      "short": "Store and find items in about one step, on average.",
+      "topics": [
+        { "id": "hash-maps-sets", "title": "Hash maps and hash sets", "short": "Store keys and values so that lookup is fast.", "level": "basic" },
+        { "id": "collisions", "title": "Collisions", "short": "What happens when two keys land in the same slot.", "level": "intermediate" },
+        { "id": "frequency-counting", "title": "Frequency counting", "short": "Count how many times each item appears.", "level": "basic" },
+        { "id": "hashing-patterns", "title": "Common hashing patterns", "short": "Pair sums, groups, first unique item, and more.", "level": "intermediate" }
+      ]
+    },
+    {
+      "id": "05-linked-lists",
+      "order": 5,
+      "title": "Linked Lists",
+      "short": "Chains of nodes, where each node points to the next one.",
+      "topics": [
+        { "id": "singly-linked-list", "title": "Singly linked list", "short": "Each node points to the next node only.", "level": "basic" },
+        { "id": "doubly-linked-list", "title": "Doubly linked list", "short": "Each node points to the next and the previous node.", "level": "basic" },
+        { "id": "circular-linked-list", "title": "Circular linked list", "short": "The last node points back to the first node.", "level": "basic" },
+        { "id": "fast-slow-pointers", "title": "Fast and slow pointers", "short": "Move one pointer twice as fast to find the middle or a loop.", "level": "intermediate" },
+        { "id": "list-reversal", "title": "Reversing a linked list", "short": "Turn every arrow around, one node at a time.", "level": "intermediate" },
+        { "id": "cycle-detection-list", "title": "Cycle detection", "short": "Find out if a list loops back on itself.", "level": "intermediate" },
+        { "id": "merging-lists", "title": "Merging lists", "short": "Join two sorted lists into one sorted list.", "level": "intermediate" },
+        { "id": "lru-cache", "title": "LRU cache", "short": "Keep recent items and remove the one used longest ago.", "level": "advanced" }
+      ]
+    },
+    {
+      "id": "06-stacks-queues",
+      "order": 6,
+      "title": "Stacks, Queues, and Deques",
+      "short": "Add and remove items from the ends in a fixed order.",
+      "topics": [
+        { "id": "stack-basics", "title": "Stacks", "short": "Last in, first out, like a pile of plates.", "level": "basic" },
+        { "id": "queue-basics", "title": "Queues and deques", "short": "First in, first out, like a line at a shop.", "level": "basic" },
+        { "id": "monotonic-stack", "title": "Monotonic stack", "short": "A stack that stays in sorted order to find the next bigger item.", "level": "intermediate" },
+        { "id": "monotonic-queue", "title": "Monotonic queue", "short": "A deque that keeps the best item of a moving window.", "level": "advanced" },
+        { "id": "expression-evaluation", "title": "Expression evaluation", "short": "Use stacks to work out maths like 3 + 4 * 2.", "level": "intermediate" },
+        { "id": "stack-queue-design", "title": "Design problems", "short": "Build a min stack, a queue from stacks, and more.", "level": "intermediate" }
+      ]
+    },
+    {
+      "id": "07-trees",
+      "order": 7,
+      "title": "Trees",
+      "short": "Data in levels, from a root down to leaves.",
+      "topics": [
+        { "id": "binary-trees", "title": "Binary trees", "short": "Each node has at most two children.", "level": "basic" },
+        { "id": "tree-traversals", "title": "Tree traversals", "short": "Visit nodes in preorder, inorder, postorder, and level order.", "level": "basic" },
+        { "id": "binary-search-trees", "title": "Binary search trees", "short": "Left side is smaller, right side is larger.", "level": "intermediate" },
+        { "id": "balanced-trees", "title": "AVL and red-black trees", "short": "Trees that keep their height small. Concept level.", "level": "advanced" },
+        { "id": "heaps", "title": "Heaps and priority queues", "short": "Always get the smallest or largest item quickly.", "level": "intermediate" },
+        { "id": "tries", "title": "Tries", "short": "A tree of letters for fast word lookup.", "level": "intermediate" },
+        { "id": "segment-trees", "title": "Segment trees", "short": "Answer range questions and handle updates quickly.", "level": "advanced" },
+        { "id": "fenwick-trees", "title": "Fenwick trees", "short": "A small array that keeps prefix sums up to date.", "level": "advanced" },
+        { "id": "lowest-common-ancestor", "title": "Lowest common ancestor", "short": "Find the lowest node that is above two given nodes.", "level": "advanced" },
+        { "id": "tree-dp", "title": "Tree dynamic programming", "short": "Combine answers from children to get the answer for a parent.", "level": "advanced" }
+      ]
+    },
+    {
+      "id": "08-graphs",
+      "order": 8,
+      "title": "Graphs",
+      "short": "Points joined by lines, used for maps, networks, and tasks.",
+      "topics": [
+        { "id": "graph-representation", "title": "Graph representation", "short": "Store a graph as a list or a table.", "level": "basic" },
+        { "id": "bfs", "title": "Breadth-first search", "short": "Visit nodes level by level using a queue.", "level": "basic" },
+        { "id": "dfs", "title": "Depth-first search", "short": "Go deep along one path, then come back.", "level": "basic" },
+        { "id": "connected-components", "title": "Connected components", "short": "Find groups of nodes that are joined together.", "level": "intermediate" },
+        { "id": "cycle-detection-graph", "title": "Cycle detection in graphs", "short": "Find out if you can walk in a loop.", "level": "intermediate" },
+        { "id": "topological-sort", "title": "Topological sort", "short": "Order tasks so that each task comes after the tasks it needs.", "level": "intermediate" },
+        { "id": "dijkstra", "title": "Dijkstra's algorithm", "short": "Shortest paths when no edge has a negative weight.", "level": "intermediate" },
+        { "id": "bellman-ford", "title": "Bellman-Ford algorithm", "short": "Shortest paths that also work with negative weights.", "level": "advanced" },
+        { "id": "floyd-warshall", "title": "Floyd-Warshall algorithm", "short": "Shortest paths between every pair of nodes.", "level": "advanced" },
+        { "id": "prim", "title": "Prim's algorithm", "short": "Grow a minimum spanning tree from one node.", "level": "intermediate" },
+        { "id": "kruskal", "title": "Kruskal's algorithm", "short": "Build a minimum spanning tree from the cheapest edges.", "level": "intermediate" },
+        { "id": "union-find", "title": "Union-find", "short": "Track groups and join them very quickly.", "level": "intermediate" },
+        { "id": "bridges", "title": "Bridges", "short": "Find edges whose removal splits the graph.", "level": "advanced" },
+        { "id": "strongly-connected-components", "title": "Strongly connected components", "short": "Groups where every node can reach every other node.", "level": "advanced" }
+      ]
+    },
+    {
+      "id": "09-techniques",
+      "order": 9,
+      "title": "Problem-Solving Techniques",
+      "short": "General methods that solve many different problems.",
+      "topics": [
+        { "id": "greedy", "title": "Greedy method", "short": "Take the best choice now, and prove it stays correct.", "level": "intermediate" },
+        { "id": "divide-and-conquer", "title": "Divide and conquer", "short": "Split the problem, solve the parts, then join them.", "level": "intermediate" },
+        { "id": "backtracking", "title": "Backtracking", "short": "Try a choice, and undo it if it does not work.", "level": "intermediate" },
+        { "id": "bit-manipulation", "title": "Bit manipulation", "short": "Use the 0s and 1s inside numbers to solve problems.", "level": "intermediate" },
+        { "id": "intervals", "title": "Interval problems", "short": "Merge, insert, and compare ranges like meeting times.", "level": "intermediate" },
+        { "id": "choose-the-pattern", "title": "Choose the right pattern", "short": "Read the clues in a problem and pick a method.", "level": "advanced" }
+      ]
+    },
+    {
+      "id": "10-dynamic-programming",
+      "order": 10,
+      "title": "Dynamic Programming",
+      "short": "Save answers to small problems so you never solve them twice.",
+      "topics": [
+        { "id": "dp-idea", "title": "The idea of overlapping subproblems", "short": "See why plain recursion repeats the same work.", "level": "intermediate" },
+        { "id": "memoisation", "title": "Memoisation", "short": "Save each answer the first time you find it.", "level": "intermediate" },
+        { "id": "tabulation", "title": "Tabulation", "short": "Fill a table from the smallest case upward.", "level": "intermediate" },
+        { "id": "dp-1d", "title": "1D dynamic programming", "short": "Problems where one number describes each state.", "level": "intermediate" },
+        { "id": "dp-2d", "title": "2D dynamic programming", "short": "Problems where two numbers describe each state.", "level": "intermediate" },
+        { "id": "knapsack", "title": "Knapsack problems", "short": "Choose items to get the most value within a limit.", "level": "advanced" },
+        { "id": "dp-subsequences", "title": "Subsequence problems", "short": "Longest increasing and longest common subsequences.", "level": "advanced" },
+        { "id": "dp-strings", "title": "String DP", "short": "Edit distance, palindromes, and matching.", "level": "advanced" },
+        { "id": "dp-grids", "title": "Grid DP", "short": "Count and find the best paths in a grid.", "level": "intermediate" },
+        { "id": "dp-partitions", "title": "Partition DP", "short": "Split a range in the best place.", "level": "advanced" },
+        { "id": "dp-trees", "title": "DP on trees", "short": "Use answers from children to help the parent.", "level": "advanced" },
+        { "id": "dp-bitmask", "title": "Bitmask DP", "short": "Use bits to remember which items you have used.", "level": "advanced" },
+        { "id": "dp-state-transition", "title": "Finding the state and the transition", "short": "A method to design any DP solution.", "level": "advanced" }
+      ]
+    },
+    {
+      "id": "11-advanced",
+      "order": 11,
+      "title": "Advanced and Interview Level",
+      "short": "Deeper ideas and the details that matter in interviews.",
+      "topics": [
+        { "id": "amortised-analysis", "title": "Amortised analysis", "short": "The average cost of each step over a long run.", "level": "advanced" },
+        { "id": "np-basics", "title": "Basic NP ideas", "short": "Why some problems seem to have no fast answer.", "level": "advanced" },
+        { "id": "design-problems", "title": "Design problems", "short": "Build data structures that meet a list of rules.", "level": "advanced" },
+        { "id": "language-traps", "title": "Code-writing traps in C, Java, and Python", "short": "Common bugs such as overflow and off-by-one errors.", "level": "advanced" }
+      ]
+    }
+  ]
+}

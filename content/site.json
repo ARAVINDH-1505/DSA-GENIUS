@@ -1,0 +1,28 @@
+{
+  "hero": {
+    "title": "Learn DSA by seeing every step.",
+    "lead": "DSA Genius teaches Data Structures and Algorithms from zero to interview level. You watch each algorithm move, step by step. You read the same code in C, Java, and Python. Then you solve problems with a clear method.",
+    "note": "Everything is free. Your progress stays in your own browser."
+  },
+  "features": [
+    { "title": "See it move", "text": "Every algorithm has an animation. Each step has a short caption that tells you what happens and why." },
+    { "title": "Three languages", "text": "Code is shown in C, Java, and Python. The line that runs now is highlighted in all three." },
+    { "title": "Think like a genius", "text": "Each problem follows the same ten steps. You learn how to find an answer, not only the answer." },
+    { "title": "Hints that wait", "text": "Hints open one at a time. You get a direction first, then a pattern, then an outline." },
+    { "title": "Plans that fit you", "text": "Pick a 60, 90, or 180-day plan. Tick each day when you finish it." },
+    { "title": "Remember for longer", "text": "Your wrong answers come back later for review. Short cheat sheets help you revise." }
+  ],
+  "method": [
+    { "step": "Restate", "text": "Read the problem. Then say it again in your own words." },
+    { "step": "Examples", "text": "Write two or three small examples. Add edge cases, such as an empty input." },
+    { "step": "Brute force", "text": "Find the simplest answer first. Write down how many steps it takes." },
+    { "step": "Find waste", "text": "Ask which work is repeated or wasted in the simple answer." },
+    { "step": "Match a pattern", "text": "Look for clues in the problem. Match them to a method that you know." },
+    { "step": "Improve", "text": "Change the simple answer step by step to remove the waste." },
+    { "step": "Dry run", "text": "Follow your idea by hand on paper with a small example." },
+    { "step": "Code", "text": "Write clean code with clear names." },
+    { "step": "Test", "text": "Run normal inputs and edge cases. Fix what breaks." },
+    { "step": "State the cost", "text": "Say the time and space cost, and explain why." }
+  ],
+  "honesty": "This site helps you learn and practise. It does not promise a job, a salary, or a placement."
+}

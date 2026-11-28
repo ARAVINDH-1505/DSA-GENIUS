@@ -1,0 +1,64 @@
+{
+  "plans": [
+    {
+      "id": "60",
+      "title": "60-day plan",
+      "days": 60,
+      "who": "For students who already write small programs with confidence and can study every day.",
+      "suggestion": "Each day has one main task. Spend as long as you need. Do not rush to the next day if a topic is still unclear.",
+      "phases": [
+        { "title": "Foundations", "days": 6, "groups": ["01-foundations"] },
+        { "title": "Arrays and strings", "days": 7, "groups": ["02-arrays-strings"] },
+        { "title": "Searching and sorting", "days": 6, "groups": ["03-searching-sorting"] },
+        { "title": "Hashing", "days": 3, "groups": ["04-hashing"] },
+        { "title": "Linked lists", "days": 4, "groups": ["05-linked-lists"] },
+        { "title": "Stacks and queues", "days": 4, "groups": ["06-stacks-queues"] },
+        { "title": "Trees", "days": 7, "groups": ["07-trees"] },
+        { "title": "Graphs", "days": 8, "groups": ["08-graphs"] },
+        { "title": "Techniques", "days": 5, "groups": ["09-techniques"] },
+        { "title": "Dynamic programming", "days": 7, "groups": ["10-dynamic-programming"] },
+        { "title": "Advanced and interview practice", "days": 3, "groups": ["11-advanced"], "tail": ["Capstone test"] }
+      ]
+    },
+    {
+      "id": "90",
+      "title": "90-day plan",
+      "days": 90,
+      "who": "For most first-year students. It leaves time for practice after each topic.",
+      "suggestion": "Each day has one main task. If you miss a day, continue from where you stopped. Do not try to do two days at once.",
+      "phases": [
+        { "title": "Foundations", "days": 10, "groups": ["01-foundations"] },
+        { "title": "Arrays and strings", "days": 10, "groups": ["02-arrays-strings"] },
+        { "title": "Searching and sorting", "days": 8, "groups": ["03-searching-sorting"] },
+        { "title": "Hashing", "days": 4, "groups": ["04-hashing"] },
+        { "title": "Linked lists", "days": 6, "groups": ["05-linked-lists"] },
+        { "title": "Stacks and queues", "days": 5, "groups": ["06-stacks-queues"] },
+        { "title": "Trees", "days": 11, "groups": ["07-trees"] },
+        { "title": "Graphs", "days": 12, "groups": ["08-graphs"] },
+        { "title": "Techniques", "days": 7, "groups": ["09-techniques"] },
+        { "title": "Dynamic programming", "days": 12, "groups": ["10-dynamic-programming"] },
+        { "title": "Advanced and interview practice", "days": 5, "groups": ["11-advanced"], "tail": ["Timed mock interview", "Capstone test"] }
+      ]
+    },
+    {
+      "id": "180",
+      "title": "180-day plan",
+      "days": 180,
+      "who": "For students who are new to programming, or who study alongside a heavy college timetable.",
+      "suggestion": "Each day has one main task. Many days are practice days, so you can repeat a topic until it feels easy.",
+      "phases": [
+        { "title": "Foundations", "days": 24, "groups": ["01-foundations"] },
+        { "title": "Arrays and strings", "days": 18, "groups": ["02-arrays-strings"] },
+        { "title": "Searching and sorting", "days": 14, "groups": ["03-searching-sorting"] },
+        { "title": "Hashing", "days": 8, "groups": ["04-hashing"] },
+        { "title": "Linked lists", "days": 10, "groups": ["05-linked-lists"] },
+        { "title": "Stacks and queues", "days": 10, "groups": ["06-stacks-queues"] },
+        { "title": "Trees", "days": 22, "groups": ["07-trees"] },
+        { "title": "Graphs", "days": 24, "groups": ["08-graphs"] },
+        { "title": "Techniques", "days": 14, "groups": ["09-techniques"] },
+        { "title": "Dynamic programming", "days": 24, "groups": ["10-dynamic-programming"] },
+        { "title": "Advanced and interview practice", "days": 12, "groups": ["11-advanced"], "tail": ["Timed mock interview", "Timed mock interview", "Timed mock interview", "Capstone test"] }
+      ]
+    }
+  ]
+}

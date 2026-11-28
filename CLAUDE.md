@@ -1,0 +1,74 @@
+# CLAUDE.md — Rules for DSA Genius
+
+Read this file at the start of every session. The full plan is in `docs/PLAN.md`.
+
+## What this project is
+
+A free, static learning website that teaches Data Structures and Algorithms from zero to interview level for a first-year CSE student.
+Stack: Next.js + TypeScript + Tailwind (static export), MDX/JSON content, React Three Fiber + drei (3D), Framer Motion / SVG (2D), Monaco, Pyodide.
+Hosting must stay free: Cloudflare Pages, Vercel, Netlify, or GitHub Pages. No paid backend. User data lives in `localStorage`.
+
+## How we work
+
+- Work in stages (see `docs/PLAN.md`, section 10). At the end of each stage: stop, summarise in plain English, explain how to run and test, list problems found, and wait for approval.
+- Every file must be complete and runnable. No placeholders like "TODO: implement".
+- Never invent facts, benchmarks, statistics, or limits. If unsure, say so.
+- Never promise jobs, salaries, or packages anywhere on the site.
+- Company-style practice: only honest, general descriptions. No claims about what a specific company asks.
+- Write problem statements in our own words. Do not copy text from judge websites.
+
+## Language rule (everything a student reads)
+
+- Plain, simple English. Short sentences. Each sentence follows from the one before.
+- No idioms, slang, or difficult words.
+- Explain a technical word in one simple line the first time it appears, add it to `content/glossary.json`, and wrap it with `<T id="...">` so it gets a tooltip.
+- The readability check (`scripts/check-readability.ts`) must pass.
+
+## Lesson template (fixed order, enforced by the validator)
+
+1. Real-life example 2. Simple definition 3. Why it exists and where it is used 4. Visual explanation
+5. Step-by-step animation 6. Code in C, Java, Python (+ JS) with comments 7. Time and space complexity with reason
+8. Common mistakes 9. Edge cases 10. Three to five interview patterns 11. Practice problems (easy, medium, hard)
+12. Short quiz 13. Five-line summary
+
+Every practice problem has: the "Think like a genius" walkthrough (restate, small examples and edge cases, brute force + cost, wasted work, pattern, improve, dry run, code, test, complexity), a 3-step hint ladder (direction, pattern, outline) before the full solution, "why not other approaches", and "how to spot this pattern next time".
+
+## Visualiser rules
+
+- One reusable engine: tracer (generator of `Step`s) → recorder → player → views and panels.
+- Every step has a plain-English caption and a "what changed" note.
+- Code highlight uses `@viz:<point>` markers in each language file. A tracer point missing in any language fails validation.
+- 3D for stacks, queues, linked lists, trees, heaps, tries, graphs. 2D for arrays, strings, sorting, searching, hashing, DP tables, grids.
+- Every 3D view is lazy-loaded and has a 2D fallback that reads the same `Scene`.
+- Use the visual language in `docs/PLAN.md` section 5.6 (Okabe–Ito colours + shape + text label). Meaning must never depend on colour alone.
+
+## Quality rules
+
+- Every algorithm in C, Java, Python, and JS must be correct and tested.
+- Each `tests.json` needs the six categories: normal, empty, single, duplicates, large, negative — or a written reason in `notApplicable`.
+- `npm run check` runs content validation, readability, unit tests, and all language tests. It must fail if anything fails. Do not skip or weaken tests to make them pass.
+- Keep code typed, organised, and commented in simple English.
+- Keep `docs/CONTENT_CHECKLIST.md` updated for each new lesson.
+- Accessibility: keyboard usable, visible focus, ARIA live captions, reduced-motion support, good contrast in both themes.
+- Performance: lazy-load 3D, Monaco, and Pyodide. The site must work on slow connections and phones.
+
+## Key commands
+
+- `npm run dev` — local dev server (runs content checks first).
+- `npm run check` — content check, readability, search index, typecheck, unit tests. Must pass.
+- `npm run build` — check + static export to `out/` + `scripts/flatten-rsc.ts` (needed for Next 16 static hosting; do not remove).
+- `npm run preview` — serve `out/` at http://localhost:4173.
+
+## Technical decisions so far
+
+- Next.js 16.4 (App Router, Turbopack), React 19, TypeScript 5.9 (not 7 — Next tooling expects the JS compiler API), Tailwind 4 (CSS-first config in `src/app/globals.css`, no tailwind.config file), Zod 4, next-mdx-remote 6 (`/rsc`).
+- All saved data: one localStorage key `dsa-genius:v1` (`src/storage/schema.ts`). Change the shape only with a version bump + migration in `src/storage/store.ts`.
+- Streak counts only meaningful actions (`update(..., { activity: true })`), not page visits.
+- State colours: `src/lib/visualLanguage.ts` + CSS variables `--s-*` in globals.css. Light theme uses darker Okabe–Ito shades; a unit test enforces 3:1 contrast.
+- `<T id>` is a server component that passes one definition to the client `TermTip`. The remark plugin `src/lib/glossaryLink.ts` auto-wraps the first use of each glossary term per MDX page.
+- Roadmap days are generated from `content/roadmap/plans.json` by `src/lib/roadmap.ts` (every 7th day = revision; `tail` tasks take the last days of a phase).
+
+## Environment notes (Windows machine)
+
+- Node 24, Python 3.11, Java 20 are installed. GCC was NOT installed as of Stage 2 — check before running C tests (Stage 3 needs it, or CI only).
+- In the Bash tool, avoid heredocs that contain backticks or tricky quotes; use the Write tool for such files.

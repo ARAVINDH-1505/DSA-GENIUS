@@ -1,0 +1,78 @@
+# Content checklist
+
+Use this list to review content for errors. Tick each box after you check it.
+The scripts catch format problems. Only a person can catch a wrong explanation, so please read carefully.
+
+## How to use
+
+- `npm run validate` checks the format of every content file.
+- `npm run readability` checks sentence length, grade level, and hard words.
+- Then read the text yourself, using the lists below.
+
+---
+
+## Stage 2 content (site-wide)
+
+### `content/groups.json` — 11 groups, 97 topics
+
+- [ ] Group order matches the plan (Foundations → … → Advanced).
+- [ ] Every topic from the original request is present.
+- [ ] Each topic's one-line description is correct and simple.
+- [ ] Levels (basic / intermediate / advanced) feel right for a first-year student.
+
+### `content/glossary.json` — 69 words
+
+- [ ] Each meaning is correct.
+- [ ] Each meaning is one simple line and does not use a harder word than the word it explains.
+- [ ] "See also" links make sense.
+- [ ] Aliases do not cause wrong tooltips (for example, a common English word that is not used in the technical sense).
+
+### `content/patterns.json` — 28 clues
+
+- [ ] Each clue really suggests the listed methods.
+- [ ] Each "why" is correct.
+- [ ] No clue is written as a strict rule. They are hints.
+
+### `content/roadmap/plans.json` — 60, 90, 180 days
+
+- [ ] Phase lengths feel balanced (harder groups get more days).
+- [ ] The "who it is for" text is honest and makes no promises.
+- [ ] Open the Roadmap page and read a few days of each plan.
+
+### `content/site.json` — home page text
+
+- [ ] No promise of jobs, salaries, or placements.
+- [ ] Every feature described exists, or is clearly planned.
+
+### `content/pages/start.mdx` and `content/pages/method.mdx`
+
+- [ ] Facts are correct.
+- [ ] Tooltips appear on the right words.
+- [ ] The ten steps match the "Think like a genius" method in the plan.
+
+---
+
+## Per-lesson checklist (from Stage 3 onward)
+
+Copy this block for each new lesson.
+
+```
+### Lesson: <title> (<id>)
+- [ ] Real-life example fits the idea and is not misleading.
+- [ ] Definition is correct and simple.
+- [ ] "Why it exists" gives real uses.
+- [ ] Animation captions are correct for every step on the default input.
+- [ ] Animation works on a custom input, an empty input, and one item.
+- [ ] Highlighted code line matches each step in C, Java, and Python.
+- [ ] Code in all languages is correct, readable, and commented.
+- [ ] Time and space complexity are correct, with a correct reason.
+- [ ] Common mistakes are real mistakes students make.
+- [ ] Edge cases have correct expected outputs.
+- [ ] 3 to 5 interview patterns, each correct.
+- [ ] Practice problems: statements are original, examples are correct.
+- [ ] Hint ladders reveal help slowly (direction → pattern → outline).
+- [ ] Walkthroughs follow all 10 "Think like a genius" steps.
+- [ ] Quiz answers are correct, and each "why" is correct.
+- [ ] Five-line summary is accurate.
+- [ ] Automated tests pass in all languages (npm run check).
+```
