@@ -22,6 +22,9 @@ const TYPES: Record<string, string> = {
   ".png": "image/png",
   ".ico": "image/x-icon",
   ".txt": "text/plain; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8",
+  ".zip": "application/zip",
+  ".ttf": "font/ttf",
   ".woff2": "font/woff2",
   ".wasm": "application/wasm",
 };

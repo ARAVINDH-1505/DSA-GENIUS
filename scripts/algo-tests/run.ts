@@ -14,11 +14,12 @@
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { CATEGORIES, testFileSchema, type Language, type Program, type TestFile } from "../../src/content/lessonSchema";
 import { listLessonDirs, listProblemDirs, programFiles, programTestsFile } from "../../src/content/lessons";
 import { lessonSchema, problemSchema } from "../../src/content/lessonSchema";
-import { encodeParam, encodeReturn } from "./codec";
-import { cDriver, javaDriver, jsDriver, pythonDriver } from "./drivers";
+import { encodeParam, encodeReturn } from "../../src/lib/algo/codec";
+import { cDriver, javaDriver, jsDriver, pythonDriver } from "../../src/lib/algo/drivers";
 import { generate } from "./generators";
 import { REFERENCES } from "./references";
 
@@ -200,7 +201,7 @@ function runLanguage(lang: Language, job: Job, stdin: string, work: string): Run
     }
     case "js": {
       const driver = path.join(work, "driver.mjs");
-      fs.writeFileSync(driver, jsDriver(sig, files.js));
+      fs.writeFileSync(driver, jsDriver(sig, pathToFileURL(files.js).href));
       return run(tools.node, [driver], stdin, work);
     }
     case "java": {

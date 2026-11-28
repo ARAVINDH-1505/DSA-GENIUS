@@ -10,6 +10,7 @@ import { defaultData } from "@/storage/schema";
 import { exportData, importData, updateSettings } from "@/storage/store";
 import { replaceAll, update, useHydrated, useSaved } from "@/storage/useSaved";
 import { today } from "@/lib/dates";
+import { CodeServerSettings } from "./CodeServerSettings";
 
 type Option<V extends string> = { value: V; label: string; hint?: string };
 
@@ -152,20 +153,23 @@ export function SettingsForm() {
             </select>
           </label>
         </div>
-        <p className="mt-3 text-sm text-muted">These settings are used by the visualiser, which arrives in Stage 3.</p>
       </fieldset>
 
-      <fieldset className="rounded-2xl border border-line bg-card p-5" disabled>
-        <legend className="px-1 font-bold">Run C and Java code online (optional)</legend>
-        <p className="mt-2 text-sm text-muted">
-          Python and JavaScript will run inside your browser. C and Java need a code-run server. This option will let you
-          connect to a Judge0 server. It is off by default. When it is on, your code is sent to that server. Public servers
-          limit how many runs you can make, and a run can fail. This option arrives in Stage 4.
-        </p>
-        <label className="mt-3 flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={s.judge0.enabled} readOnly /> Use a code-run server
-        </label>
-      </fieldset>
+      <RadioGroup
+        name="editor"
+        legend="Code editor"
+        value={s.editor}
+        disabled={!hydrated}
+        onChange={(editor) => set({ editor })}
+        options={[
+          { value: "auto", label: "Automatic", hint: "Full editor on computers, simple box on phones and tablets." },
+          { value: "full", label: "Full editor", hint: "Colours, auto-indent, and more. Larger download." },
+          { value: "simple", label: "Simple editor", hint: "A plain text box. Light and fast." },
+        ]}
+      />
+
+      <CodeServerSettings />
+
 
       <section aria-labelledby="data-title" className="rounded-2xl border border-line bg-card p-5">
         <h2 id="data-title" className="font-bold">

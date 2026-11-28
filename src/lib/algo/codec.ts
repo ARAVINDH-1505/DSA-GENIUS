@@ -8,7 +8,7 @@
  *   int[]       ->  n v1 v2 ... vn        (n is the count; "0" for an empty array)
  *   tree        ->  n t1 t2 ... tn        (level order; "N" means null)
  */
-import type { ParamType, ReturnType } from "../../src/content/lessonSchema";
+import type { ParamType, ReturnType } from "@/content/lessonSchema";
 
 function isInt(v: unknown): v is number {
   return typeof v === "number" && Number.isSafeInteger(v);

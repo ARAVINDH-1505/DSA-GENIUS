@@ -585,3 +585,10 @@ These small changes differ from the plan above. They do not change the overall d
 - **JavaScript is the fourth language** in every program, because the in-browser runner (Stage 4) can run it natively.
 - **GCC was already on this computer** (MSYS2, not on the PATH). The test runner finds it, so all four languages are tested locally and in CI.
 - **Tables in MDX** need the `remark-gfm` plugin, which was added.
+
+## 14. Changes made during Stage 4
+
+- **Pyodide and Monaco are self-hosted.** They are copied from npm into the built site, instead of loading from a CDN. This keeps versions fixed and avoids a third-party request for students.
+- **Workers are plain JavaScript files** in `public/runner/`. The bundler is not involved, which keeps them simple and reliable on every static host.
+- **Judge0 facts.** The official Judge0 docs (checked on 2026-11-28) do not state rate limits, CORS rules, or terms for the public server. So the site states none. It picks language ids at run time and checks for the result repeatedly, because the docs advise against `wait=true`.
+- **Playground page** added, for free-form Python and JavaScript (and C or Java through a server).

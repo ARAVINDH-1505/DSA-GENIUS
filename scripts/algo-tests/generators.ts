@@ -4,7 +4,7 @@
  * Each generator returns the full argument list for the function.
  */
 import type { Generator } from "../../src/content/lessonSchema";
-import { randomInt, seededRandom } from "./codec";
+import { randomInt, seededRandom } from "../../src/lib/algo/codec";
 
 /** Fisher-Yates shuffle with a seeded random source. */
 function shuffle<T>(items: T[], rand: () => number): T[] {

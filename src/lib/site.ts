@@ -11,5 +11,6 @@ export const MAIN_NAV: NavItem[] = [
   { href: "/roadmap/", label: "Roadmap" },
   { href: "/patterns/", label: "Pattern map" },
   { href: "/glossary/", label: "Glossary" },
+  { href: "/playground/", label: "Playground" },
   { href: "/dashboard/", label: "My progress" },
 ];

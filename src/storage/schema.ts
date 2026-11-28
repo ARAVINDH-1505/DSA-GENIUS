@@ -18,9 +18,20 @@ export const settingsSchema = z.object({
   motion: z.enum(["system", "full", "reduced"]).default("system"),
   speed: z.number().min(0.25).max(4).default(1),
   codeLanguage: z.enum(["c", "java", "python"]).default("python"),
+  /** "auto" uses the full editor on computers and a simple text box on touch screens. */
+  editor: z.enum(["auto", "full", "simple"]).default("auto"),
+  /**
+   * Optional code-run server for C and Java (Judge0). Off by default.
+   * authHeader/authValue hold an optional key header, for servers that need one.
+   */
   judge0: z
-    .object({ enabled: z.boolean().default(false), url: z.string().default("") })
-    .default({ enabled: false, url: "" }),
+    .object({
+      enabled: z.boolean().default(false),
+      url: z.string().default(""),
+      authHeader: z.string().default(""),
+      authValue: z.string().default(""),
+    })
+    .default({ enabled: false, url: "", authHeader: "", authValue: "" }),
 });
 export type Settings = z.infer<typeof settingsSchema>;
 
@@ -61,6 +72,8 @@ export const savedDataSchema = z.object({
   mistakes: z.array(mistakeSchema).default([]),
   revision: z.record(z.string(), z.object({ box: z.number().int().min(1).max(5), nextReview: daySchema })).default({}),
   badges: z.array(z.object({ id: z.string(), earnedAt: z.string() })).default([]),
+  /** The student's own code in the editor, by "<problem or page id>:<language>". */
+  code: z.record(z.string(), z.string()).default({}),
   roadmap: z
     .object({
       activePlan: z.enum(["60", "90", "180"]).default("90"),

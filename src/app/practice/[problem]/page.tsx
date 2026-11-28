@@ -10,6 +10,10 @@ import { NotesPanel } from "@/components/ui/NotesPanel";
 import { HintLadder } from "@/components/practice/HintLadder";
 import { ProblemActions } from "@/components/practice/ProblemActions";
 import { CodeTabs } from "@/components/lesson/CodeTabs";
+import { CodeRunner } from "@/components/runner/CodeRunner";
+import { browserTests } from "@/content/browserTests";
+import { LANGUAGES } from "@/content/lessonSchema";
+import { starterCode } from "@/runner/starter";
 
 type Params = { problem: string };
 
@@ -33,6 +37,8 @@ export default async function ProblemPage({ params }: { params: Promise<Params> 
   const group = getGroup(lesson.group)!;
   const code = await highlightProgram(entry.dir, problem.program);
   const w = problem.walkthrough;
+  const tests = browserTests(entry.dir, problem.program);
+  const starters = Object.fromEntries(LANGUAGES.map((l) => [l, starterCode(problem.program.signature, l)])) as Record<(typeof LANGUAGES)[number], string>;
 
   const steps: [string, React.ReactNode][] = [
     ["Restate the problem", <p key="r">{w.restate}</p>],
@@ -145,6 +151,17 @@ export default async function ProblemPage({ params }: { params: Promise<Params> 
         <div className="mt-4">
           <ProblemActions problemId={problem.id} />
         </div>
+      </section>
+
+      <section aria-labelledby="try" className="mt-10">
+        <h2 id="try" className="text-2xl font-bold">
+          Try it yourself
+        </h2>
+        <p className="mb-3 mt-1 text-muted">
+          Write your answer below and run the tests. Python and JavaScript run inside your browser. Your code is saved only in this
+          browser.
+        </p>
+        <CodeRunner storageKey={`problem:${problem.id}`} languages={["python", "js", "c", "java"]} starters={starters} tests={tests} problemId={problem.id} />
       </section>
 
       <section aria-labelledby="hints" className="mt-10">

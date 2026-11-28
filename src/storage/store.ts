@@ -86,8 +86,10 @@ export function saveData(storage: StorageLike, data: SavedData): boolean {
 
 // ---------- Export and import ----------
 
+/** Makes a backup file. A code-run server key is left out, so a shared backup never leaks it. */
 export function exportData(data: SavedData, now: Date = new Date()): string {
-  return JSON.stringify({ app: "dsa-genius", exportedAt: now.toISOString(), data }, null, 2);
+  const safe: SavedData = { ...data, settings: { ...data.settings, judge0: { ...data.settings.judge0, authValue: "" } } };
+  return JSON.stringify({ app: "dsa-genius", exportedAt: now.toISOString(), data: safe }, null, 2);
 }
 
 export type ImportResult = { ok: true; data: SavedData } | { ok: false; error: string };
@@ -262,4 +264,16 @@ export function updateProblem(
       },
     },
   };
+}
+
+// ---------- The student's code (Stage 4) ----------
+
+export const MAX_CODE_LENGTH = 50_000;
+
+/** Saves the student's code for one problem (or page) and language. Empty code removes the entry. */
+export function setCode(data: SavedData, key: string, text: string): SavedData {
+  const code = { ...data.code };
+  if (text.trim() === "") delete code[key];
+  else code[key] = text.slice(0, MAX_CODE_LENGTH);
+  return { ...data, code };
 }
