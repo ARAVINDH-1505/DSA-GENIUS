@@ -191,3 +191,60 @@ describe("foundation references agree with brute force", () => {
     expect(F.totalOnesBrute(1000)).toBe(F.totalOnes(1000));
   });
 });
+
+// ---------- Foundations (Stage 5b) ----------
+
+import * as B from "../scripts/algo-tests/references-foundations-b";
+
+describe("Stage 5b references agree with brute force", () => {
+  const arrayPairs: [string, (a: number[]) => unknown, (a: number[]) => unknown][] = [
+    ["longest run", B.longestRun, B.longestRunBrute],
+    ["count palindromes", B.countPalindromes, B.countPalindromesBrute],
+    ["running totals", B.runningTotals, B.runningTotalsBrute],
+    ["move zeros", B.moveZeros, B.moveZerosBrute],
+    ["min and max", B.minMax, B.minMaxBrute],
+  ];
+  for (const [name, fast, slow] of arrayPairs) {
+    it(name, () => {
+      for (let t = 0; t < 3000; t++) {
+        const a = randomArray(9, -3, 3);
+        expect(fast(a), `input ${JSON.stringify(a)}`).toEqual(slow(a));
+      }
+    });
+  }
+
+  it("first above, remove value, clamp all", () => {
+    for (let t = 0; t < 3000; t++) {
+      const a = randomArray(9);
+      const k = randomInt(rand, -25, 25);
+      expect(B.firstAbove(a, k)).toBe(B.firstAboveBrute(a, k));
+      expect(B.removeValue(a, k % 5)).toEqual(B.removeValueBrute(a, k % 5));
+      const lo = Math.min(k, 3);
+      const hi = Math.max(k, 3);
+      expect(B.clampAll(a, lo, hi)).toEqual(B.clampAllBrute(a, lo, hi));
+    }
+  });
+
+  it("remove duplicates from sorted lists, and sort colours", () => {
+    for (let t = 0; t < 3000; t++) {
+      const sorted = randomArray(9, -4, 4).sort((x, y) => x - y);
+      expect(B.removeDuplicatesSorted(sorted)).toEqual(B.removeDuplicatesSortedBrute(sorted));
+      const colours = randomArray(9, 0, 2);
+      expect(B.sortColours(colours)).toEqual(B.sortColoursBrute(colours));
+    }
+  });
+
+  it("digit sum, digital root, collatz, next palindrome, squares, growing copies", () => {
+    for (let n = 0; n <= 20000; n++) {
+      expect(B.digitSum(-n)).toBe(B.digitSumBrute(-n));
+      expect(B.digitalRoot(n)).toBe(B.digitalRootBrute(n));
+      expect(B.nextPalindrome(n), `n ${n}`).toBe(B.nextPalindromeBrute(n));
+      expect(B.copiesWhenGrowing(n)).toBe(B.copiesWhenGrowingBrute(n));
+    }
+    for (let n = 1; n <= 3000; n++) expect(B.collatzSteps(n)).toBe(B.collatzStepsBrute(n));
+    expect(B.collatzSteps(704511)).toBe(B.collatzStepsBrute(704511));
+    for (let n = -3; n <= 50; n++) expect(B.buildSquares(n)).toEqual(B.buildSquaresBrute(n));
+    // Large values used in the tests: the clever next palindrome must match the simple search.
+    for (const n of [2147483647, 1234554321, 999999999, 1000000000]) expect(B.nextPalindrome(n)).toBe(B.nextPalindromeBrute(n));
+  });
+});

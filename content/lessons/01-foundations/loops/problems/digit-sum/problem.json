@@ -1,0 +1,52 @@
+{
+  "id": "digit-sum",
+  "title": "Add up the digits",
+  "difficulty": "easy",
+  "lesson": "loops",
+  "statement": "You get a whole number n. It can be negative. Return the sum of its decimal digits. Ignore the minus sign, so -482 gives 4 + 8 + 2 = 14.",
+  "examples": [
+    { "input": "n = 1234", "output": "10", "explain": "1 + 2 + 3 + 4 = 10." },
+    { "input": "n = -482", "output": "14", "explain": "The minus sign is ignored: 4 + 8 + 2 = 14." }
+  ],
+  "constraints": ["n is any 32-bit int, from -2147483648 to 2147483647."],
+  "clues": ["digits of a number", "repeat until nothing is left", "negative numbers"],
+  "hints": [
+    "How do you get the last digit of a number? How do you remove it?",
+    "Use a while loop: the last digit is n % 10, and n ÷ 10 (whole-number division) removes it. Stop when n is 0.",
+    "Make n positive first. In C and Java, store it in a long first, because the smallest int has no positive partner in an int."
+  ],
+  "walkthrough": {
+    "restate": "Add the digits of n, ignoring any minus sign.",
+    "smallExamples": ["1234 gives 10.", "9005 gives 14.", "0 gives 0."],
+    "edgeCases": ["0, where the loop never runs.", "Negative numbers.", "-2147483648, where abs() overflows in a 32-bit int."],
+    "bruteForce": { "idea": "Turn the number into text and add up each character's digit value.", "cost": "O(d) time for d digits, plus extra text." },
+    "wastedWork": "Making text is not needed. The % and ÷ operators give the digits directly.",
+    "pattern": "A while loop that peels off the last digit until the number is 0.",
+    "improveSteps": ["Make the number positive, using a long type in C and Java.", "Loop while n > 0: add n % 10, then divide n by 10."],
+    "dryRun": [
+      { "step": "n = 1234", "state": "add 4, total 4, n = 123" },
+      { "step": "n = 123", "state": "add 3, total 7, n = 12" },
+      { "step": "n = 12", "state": "add 2, total 9, n = 1" },
+      { "step": "n = 1", "state": "add 1, total 10, n = 0. Stop." }
+    ],
+    "testPlan": ["A normal number.", "A number with zeros inside.", "Zero.", "A negative number.", "The smallest int."],
+    "complexity": { "time": "O(d)", "space": "O(1)", "reason": "There is one loop step for each of the d digits, and d is at most 10 for an int." }
+  },
+  "whyNotOthers": [
+    { "approach": "Use abs(n) on an int in C or Java", "reason": "abs(-2147483648) does not fit in an int, so it stays negative and the loop never runs." },
+    { "approach": "Loop while n != 0 without making n positive", "reason": "In C, Java, and JavaScript, % of a negative number is negative, so the digits would be added as negative values." }
+  ],
+  "spotNextTime": "When you need the digits of a number one by one, use % 10 to read the last digit and ÷ 10 to remove it.",
+  "program": {
+    "id": "digit-sum",
+    "title": "Add up the digits",
+    "dir": "code",
+    "signature": { "name": "digitSum", "params": [{ "name": "n", "type": "int" }], "returns": "int" },
+    "reference": "digit-sum"
+  },
+  "followUps": [
+    "Why does the loop stop for every input?",
+    "How would you count the digits instead of adding them?",
+    "What does Math.abs(-2147483648) return in Java, and why?"
+  ]
+}

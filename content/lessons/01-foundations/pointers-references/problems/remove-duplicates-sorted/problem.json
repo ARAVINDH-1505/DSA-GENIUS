@@ -1,0 +1,53 @@
+{
+  "id": "remove-duplicates-sorted",
+  "title": "Remove repeats from a sorted list",
+  "difficulty": "medium",
+  "lesson": "pointers-references",
+  "statement": "You get a list of whole numbers sorted from smallest to largest. Some values repeat. Return the values with every repeat removed, still in sorted order. Try to do it with two positions moving through one copy of the list, without a second big list.",
+  "examples": [
+    { "input": "nums = [1, 1, 2, 3, 3, 3, 4]", "output": "[1, 2, 3, 4]", "explain": "Each value appears once." },
+    { "input": "nums = [2, 2, 2, 2]", "output": "[2]", "explain": "Only one 2 is kept." }
+  ],
+  "constraints": ["0 ≤ length ≤ 100000", "nums is sorted from smallest to largest."],
+  "clues": ["sorted input", "repeats are neighbours", "read and write positions"],
+  "hints": [
+    "In a sorted list, where are the copies of a value?",
+    "Copies are always next to each other. Keep a write position for the next new value, and a read position that looks at every value.",
+    "Keep result[0]. For read from 1: if result[read] differs from result[write − 1], copy it to result[write] and move write forward. Return the first write values."
+  ],
+  "walkthrough": {
+    "restate": "Squeeze the sorted list so each value appears once, keeping the order.",
+    "smallExamples": ["[1, 1, 2] gives [1, 2].", "[1, 2, 3] stays [1, 2, 3]."],
+    "edgeCases": ["Empty list.", "One value.", "All values the same.", "Negative values."],
+    "bruteForce": { "idea": "For each value, check whether it is already in the result list, and add it if not.", "cost": "O(n²) time, because each check scans the result." },
+    "wastedWork": "The input is sorted, so a repeat can only be the same as the last value kept. Scanning the whole result is wasted.",
+    "pattern": "Two pointers: a slow write position and a fast read position.",
+    "improveSteps": ["Compare only with the last kept value.", "Overwrite in place at the write position.", "Return the part before the write position."],
+    "dryRun": [
+      { "step": "Start", "state": "write = 1, kept [1]" },
+      { "step": "read = 1 (1)", "state": "same as 1, skip" },
+      { "step": "read = 2 (2)", "state": "new, kept [1, 2], write = 2" },
+      { "step": "read = 3..5 (3, 3, 3)", "state": "keep the first 3 only, write = 3" },
+      { "step": "read = 6 (4)", "state": "new, kept [1, 2, 3, 4], write = 4" }
+    ],
+    "testPlan": ["Some repeats.", "No repeats.", "All the same.", "Empty list.", "Large sorted list."],
+    "complexity": { "time": "O(n)", "space": "O(n) for the copy", "reason": "Each value is read once. Working in place on the input instead would need O(1) extra space." }
+  },
+  "whyNotOthers": [
+    { "approach": "Use a hash set", "reason": "It works, but it loses the sorted order in some languages and uses extra memory. The sorted order already makes repeats easy to spot." },
+    { "approach": "Delete each repeat from the list", "reason": "Every delete shifts the rest of the list, so the total cost can be O(n²)." }
+  ],
+  "spotNextTime": "With sorted data and \"remove\", \"keep\", or \"squeeze\" in place, think of a slow write pointer and a fast read pointer.",
+  "program": {
+    "id": "remove-duplicates-sorted",
+    "title": "Remove repeats from a sorted list",
+    "dir": "code",
+    "signature": { "name": "removeDuplicatesSorted", "params": [{ "name": "nums", "type": "int[]" }], "returns": "int[]" },
+    "reference": "remove-duplicates-sorted"
+  },
+  "followUps": [
+    "How would you allow each value to appear at most twice?",
+    "What changes if the list is not sorted?",
+    "In the C version, what does write − result mean?"
+  ]
+}

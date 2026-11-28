@@ -1,0 +1,98 @@
+{
+  "id": "pointers-references",
+  "group": "01-foundations",
+  "title": "Pointers and References",
+  "level": "intermediate",
+  "prerequisites": ["functions", "memory"],
+  "terms": ["pointer", "reference", "memory-address", "pass-by-value", "pass-by-reference", "null", "heap"],
+  "visualisers": [
+    { "tracer": "move-zeros", "title": "Two positions move through an array: read and write", "program": "move-zeros", "defaultInput": "0, 1, 0, 3, 12" }
+  ],
+  "programs": [
+    {
+      "id": "move-zeros",
+      "title": "Move zeros to the end with a swap helper",
+      "dir": "code/move-zeros",
+      "signature": { "name": "moveZeros", "params": [{ "name": "nums", "type": "int[]" }], "returns": "int[]" },
+      "reference": "move-zeros"
+    }
+  ],
+  "complexity": [
+    {
+      "label": "Move zeros to the end",
+      "time": { "best": "O(n)", "average": "O(n)", "worst": "O(n)" },
+      "space": "O(n)",
+      "timeReason": "The read position visits each value once, and each swap takes a fixed amount of work.",
+      "spaceReason": "We work on a copy so the caller's list is not changed. Working directly on the input would need only O(1) extra space."
+    }
+  ],
+  "mistakes": [
+    { "mistake": "Writing swap(int a, int b) in C and expecting the caller's values to change.", "fix": "The function gets copies. Pass addresses with swap(&x, &y), and use *a and *b inside." },
+    { "mistake": "Following a null pointer or reference.", "fix": "Check for NULL (C), null (Java, JavaScript), or None (Python) before using it." },
+    { "mistake": "Thinking b = a copies an array in Java, Python, or JavaScript.", "fix": "It copies the reference, so both names share one array. Use a.clone(), list(a), or [...a] for a real copy." },
+    { "mistake": "Giving a parameter a new array and expecting the caller to see it.", "fix": "That only changes the function's own variable. Return the new array instead." },
+    { "mistake": "Using a pointer to a local variable after its function returned.", "fix": "Local variables are gone after the call ends. Point only to memory that is still alive." }
+  ],
+  "edgeCases": [
+    { "input": "[]", "expected": "[]", "why": "The loop never runs. In C, the copy step is skipped for an empty array." },
+    { "input": "[0]", "expected": "[0]", "why": "A single zero stays where it is." },
+    { "input": "[4, 5, 6]", "expected": "[4, 5, 6]", "why": "With no zeros, read and write stay together, and each swap changes nothing." },
+    { "input": "[0, 0, 0]", "expected": "[0, 0, 0]", "why": "No value moves, because no value is non-zero." }
+  ],
+  "patterns": [
+    { "name": "Read and write pointers", "clue": "Keep some items in order and push the rest aside, in place.", "example": "Move zeros to the end, remove repeats from a sorted list." },
+    { "name": "Out parameters", "clue": "A helper must give back more than one value.", "example": "findMinMax(nums, n, &lo, &hi) in C." },
+    { "name": "Three pointers for three zones", "clue": "Values fall into a few fixed groups.", "example": "Sort 0s, 1s, and 2s in one pass." },
+    { "name": "Copy before you change", "clue": "The caller's data must stay the same.", "example": "Work on a clone of the array, then return it." }
+  ],
+  "problems": {
+    "easy": ["min-max"],
+    "medium": ["remove-duplicates-sorted"],
+    "hard": ["sort-three-colours"]
+  },
+  "quiz": [
+    {
+      "q": "In C, what does &x give you?",
+      "options": ["The value of x", "The address of x", "A copy of x", "x times 2"],
+      "answer": 1,
+      "why": "& is the address-of operator. It gives where x sits in memory."
+    },
+    {
+      "q": "In C, p holds the address of x. What does *p = 5 do?",
+      "options": ["Changes p to 5", "Changes x to 5", "Prints 5", "Nothing"],
+      "answer": 1,
+      "why": "*p follows the address to x, so the 5 is stored in x."
+    },
+    {
+      "q": "In Python, b = a where a is a list. Then b.append(1). What happens to a?",
+      "options": ["a is unchanged", "a also gets the 1", "An error", "a becomes empty"],
+      "answer": 1,
+      "why": "a and b refer to the same list, so the change is seen through both names."
+    },
+    {
+      "q": "Why does swap(int a, int b) in C not change the caller's values?",
+      "options": ["C has no swap", "The function gets copies of the values", "ints cannot change", "It needs a return statement"],
+      "answer": 1,
+      "why": "C passes ints by value. The function swaps its own copies only."
+    },
+    {
+      "q": "What does null (or NULL, or None) mean for a pointer or reference?",
+      "options": ["It points to the number 0", "It points to nothing", "It points to the start of memory", "It is a copy"],
+      "answer": 1,
+      "why": "null means \"no target\". Following it causes an error."
+    }
+  ],
+  "summary": [
+    "Every value in memory has an address, like a house number.",
+    "A C pointer holds an address: & gives an address, and * follows it.",
+    "In Java, Python, and JavaScript, arrays and objects are reached through references.",
+    "A function that gets a copy cannot change the caller's data, but one that gets an address or a reference can.",
+    "Always check for null, and copy data first when the caller's data must not change."
+  ],
+  "cheatSheet": [
+    "C: int* p = &x;  *p = 5;  // x is now 5",
+    "C swap: void swap(int* a, int* b) and call swap(&x, &y)",
+    "Java/Python/JS: b = a shares one array; copy with clone(), list(a), [...a]",
+    "check for NULL / null / None before use"
+  ]
+}

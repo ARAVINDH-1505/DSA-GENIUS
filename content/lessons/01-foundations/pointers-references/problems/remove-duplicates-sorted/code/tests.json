@@ -1,0 +1,12 @@
+{
+  "cases": [
+    { "name": "some repeats", "category": "normal", "input": [[1, 1, 2, 3, 3, 3, 4]], "expected": [1, 2, 3, 4] },
+    { "name": "no repeats", "category": "normal", "input": [[1, 2, 3]], "expected": [1, 2, 3] },
+    { "name": "empty list", "category": "empty", "input": [[]], "expected": [] },
+    { "name": "one value", "category": "single", "input": [[5]], "expected": [5] },
+    { "name": "all the same", "category": "duplicates", "input": [[2, 2, 2, 2]], "expected": [2] },
+    { "name": "negative values", "category": "negative", "input": [[-3, -3, -1, 0, 0]], "expected": [-3, -1, 0] },
+    { "name": "100000 sorted values from a small range", "category": "large", "generate": { "gen": "sorted-random-int-array", "n": 100000, "seed": 331, "min": -1000, "max": 1000 } },
+    { "name": "100000 sorted values from a wide range", "category": "large", "generate": { "gen": "sorted-random-int-array", "n": 100000, "seed": 332, "min": -1000000000, "max": 1000000000 } }
+  ]
+}

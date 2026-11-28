@@ -1,0 +1,40 @@
+## Real-life example
+
+Think of a big kitchen. The head cook does not chop every onion. She asks a helper: "Please chop these onions and give them back." The helper does one job well and hands back the result.
+
+The head cook only needs to know what to give the helper and what comes back. She does not need to watch how the chopping is done.
+A function in a program works like that helper.
+
+## Simple definition
+
+A function is a named block of code that does one job. You give it inputs, called parameters. It can hand back one result, called the return value.
+
+When the program calls a function, it pauses where it is, runs the function, and then continues with the return value.
+
+## Why it exists
+
+Functions make programs easier to read, test, and change:
+
+- You write a job once and use it many times.
+- Each function is small, so it is easy to check on its own.
+- The main code reads like a list of steps, such as "count the values where isPalindrome is true".
+
+In interviews, splitting a problem into small helper functions also shows clear thinking. It is easier to explain and easier to debug.
+
+## Visual explanation
+
+Here, countPalindromes is the main function. For each value, it calls the helper isPalindrome and uses the answer.
+
+| Step | Running now | Waiting | What happens |
+|---|---|---|---|
+| 1 | countPalindromes | (none) | Looks at the value 121 |
+| 2 | isPalindrome(121) | countPalindromes | Builds 121 backwards: 121 |
+| 3 | countPalindromes | (none) | Gets true back, count becomes 1 |
+
+Each call gets its own space in memory, called a stack frame. The frames sit on the call stack, with the newest call on top. When a call ends, its frame is removed, and the caller carries on.
+
+<ArrayFigure values="121, 12, 7, 1331, 10" from="0" to="0" label="the first value the helper checks" />
+
+<Callout kind="note">
+In C, Java, and Python, a function gets its own copies of simple values such as ints. Changing the copy does not change the caller's variable. The lesson on pointers and references shows how to change the caller's data on purpose.
+</Callout>

@@ -1,0 +1,11 @@
+{
+  "cases": [
+    { "name": "remove the 3s", "category": "normal", "input": [[3, 2, 2, 3, 4], 3], "expected": [2, 2, 4] },
+    { "name": "the value is not there", "category": "normal", "input": [[1, 2, 3], 9], "expected": [1, 2, 3] },
+    { "name": "empty list", "category": "empty", "input": [[], 1], "expected": [] },
+    { "name": "one value that is removed", "category": "single", "input": [[5], 5], "expected": [] },
+    { "name": "every value is removed", "category": "duplicates", "input": [[7, 7, 7], 7], "expected": [] },
+    { "name": "negative value to remove", "category": "negative", "input": [[-1, 0, -1, 2], -1], "expected": [0, 2] },
+    { "name": "100000 small values", "category": "large", "generate": { "gen": "array-and-int", "n": 100000, "seed": 291, "min": 0, "max": 9, "value": 4 } }
+  ]
+}

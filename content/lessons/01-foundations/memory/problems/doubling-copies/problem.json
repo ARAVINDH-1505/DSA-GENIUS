@@ -1,0 +1,52 @@
+{
+  "id": "doubling-copies",
+  "title": "Copies made by a growing array",
+  "difficulty": "hard",
+  "lesson": "memory",
+  "statement": "A dynamic array starts with room for 1 item. Sometimes it is full when one more item must be added. Then it gets a new block of memory twice as big, and copies every old item into it. After that it adds the new item. Return the total number of item copies after n items are added, one at a time.",
+  "examples": [
+    { "input": "n = 5", "output": "7", "explain": "The array moves when it is full at size 1, 2, and 4. That copies 1 + 2 + 4 = 7 items." },
+    { "input": "n = 8", "output": "7", "explain": "After the move at size 4, there is room for all 8 items, so no more copies happen." }
+  ],
+  "constraints": ["0 ≤ n ≤ 2147483647", "The answer can be about 2 billion, and the capacity can pass the int limit."],
+  "clues": ["doubling", "count without simulating every step", "very large n"],
+  "hints": [
+    "Simulating every single push would take up to two billion steps. When does copying actually happen?",
+    "Copies only happen when the array is full: at capacity 1, 2, 4, 8, and so on. Each of those moves copies \"capacity\" items, but only if more items still have to come.",
+    "Loop: capacity = 1; while capacity < n, add capacity to the total and double it. Keep capacity in a long, because 2^31 does not fit in an int."
+  ],
+  "walkthrough": {
+    "restate": "Add up the sizes of all the full arrays that had to be copied while pushing n items.",
+    "smallExamples": ["n = 5 gives 1 + 2 + 4 = 7.", "n = 9 gives 1 + 2 + 4 + 8 = 15."],
+    "edgeCases": ["n = 0 or 1 gives 0.", "n is exactly a power of two.", "n = 2147483647, where doubling the capacity passes the int limit."],
+    "bruteForce": { "idea": "Simulate every push: keep size and capacity, and when size equals capacity, add size to the total and double the capacity.", "cost": "O(n) time. For n near two billion this is far too slow." },
+    "wastedWork": "Most pushes do nothing special. Only the pushes at sizes 1, 2, 4, 8, ... cause copies, and there are only about log2(n) of them.",
+    "pattern": "Jump straight between the interesting moments (each doubling) instead of simulating every step.",
+    "improveSteps": ["List only the moments when the array is full: capacity 1, 2, 4, ...", "A move at capacity c happens only if c < n, and it copies c items.", "Loop over the capacities and add them up, using a long type."],
+    "dryRun": [
+      { "step": "capacity 1 < 5", "state": "copies 1, capacity 2" },
+      { "step": "capacity 2 < 5", "state": "copies 3, capacity 4" },
+      { "step": "capacity 4 < 5", "state": "copies 7, capacity 8" },
+      { "step": "capacity 8 ≥ 5", "state": "stop. Answer 7" }
+    ],
+    "testPlan": ["n = 5.", "A power of two.", "One more than a power of two.", "n = 0 and n = 1.", "The largest int."],
+    "complexity": { "time": "O(log n)", "space": "O(1)", "reason": "The capacity doubles each round, so there are about log2(n) rounds." }
+  },
+  "whyNotOthers": [
+    { "approach": "Keep capacity in an int", "reason": "After 2^30, doubling gives 2^31, which overflows an int and becomes negative. The loop then never stops for n near the int limit." },
+    { "approach": "Simulate every push", "reason": "It is correct but takes about two billion steps for the largest n." }
+  ],
+  "spotNextTime": "If a process only does real work at special moments, such as each doubling, count those moments directly instead of simulating every step.",
+  "program": {
+    "id": "doubling-copies",
+    "title": "Copies made by a growing array",
+    "dir": "code",
+    "signature": { "name": "copiesWhenGrowing", "params": [{ "name": "n", "type": "int" }], "returns": "long" },
+    "reference": "copies-when-growing"
+  },
+  "followUps": [
+    "The total number of copies is always less than 2n. Why does that mean each push costs O(1) on average?",
+    "What happens if the array grows by 10 places each time instead of doubling?",
+    "Why does doubling waste some memory?"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "cases": [
+    { "name": "5 pushes: moves at sizes 1, 2, 4", "category": "normal", "input": [5], "expected": 7 },
+    { "name": "exactly a power of two: no move is needed for the last push", "category": "normal", "input": [8], "expected": 7 },
+    { "name": "one more than a power of two", "category": "normal", "input": [9], "expected": 15 },
+    { "name": "no pushes", "category": "empty", "input": [0], "expected": 0 },
+    { "name": "one push fits in the first block", "category": "single", "input": [1], "expected": 0 },
+    { "name": "the largest int (capacity passes the int limit)", "category": "large", "input": [2147483647], "expected": 2147483647 },
+    { "name": "a random large n", "category": "large", "generate": { "gen": "random-int", "n": 1, "seed": 301, "min": 1000000000, "max": 2147483647 } }
+  ],
+  "notApplicable": [
+    { "category": "duplicates", "reason": "The input is a single number, so repeated values cannot happen." },
+    { "category": "negative", "reason": "You cannot push a negative number of items." }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "clamp-all",
+  "title": "Keep every value in range",
+  "difficulty": "easy",
+  "lesson": "functions",
+  "statement": "You get a list of whole numbers and two limits, lo and hi, with lo ≤ hi. Make a new list. Each value below lo becomes lo. Each value above hi becomes hi. Values in between stay the same. Write a small helper function for one value, and use it for the whole list.",
+  "examples": [
+    { "input": "nums = [-5, 3, 12, 7], lo = 0, hi = 10", "output": "[0, 3, 10, 7]", "explain": "-5 is raised to 0, and 12 is lowered to 10." },
+    { "input": "nums = [], lo = 0, hi = 1", "output": "[]", "explain": "An empty list stays empty." }
+  ],
+  "constraints": ["0 ≤ length ≤ 100000", "lo ≤ hi"],
+  "clues": ["the same small job for every item", "a helper function", "lower and upper limits"],
+  "hints": [
+    "First solve the job for one number. What should clamp(x, lo, hi) return?",
+    "Write clamp as its own function with three if cases. Then call it once for each value of the list.",
+    "clamp: if x < lo return lo; if x > hi return hi; else return x. Then build a new list with clamp(nums[i], lo, hi) at each index."
+  ],
+  "walkthrough": {
+    "restate": "Push every value into the range from lo to hi, and return the new list.",
+    "smallExamples": ["clamp(-5, 0, 10) is 0.", "clamp(12, 0, 10) is 10.", "clamp(3, 0, 10) is 3."],
+    "edgeCases": ["Empty list.", "lo equals hi, so every value becomes that value.", "A range made only of negative numbers."],
+    "bruteForce": { "idea": "Write all the if checks inside the loop over the list. This is already O(n); the lesson is about splitting the work into a helper.", "cost": "O(n) time, O(n) space for the new list." },
+    "wastedWork": "Nothing is wasted in speed. But long loops full of logic are hard to read and test. A helper can be tested on its own.",
+    "pattern": "Solve one item with a helper function, then apply it to every item.",
+    "improveSteps": ["Write clamp(x, lo, hi) and test it on three values.", "Loop over the list and call clamp for each value.", "Return the new list, so the caller's list is not changed."],
+    "dryRun": [
+      { "step": "x = -5", "state": "-5 < 0, so 0" },
+      { "step": "x = 3", "state": "inside, so 3" },
+      { "step": "x = 12", "state": "12 > 10, so 10" },
+      { "step": "x = 7", "state": "inside, so 7" }
+    ],
+    "testPlan": ["Values below, inside, and above.", "lo equals hi.", "Empty list.", "Negative range."],
+    "complexity": { "time": "O(n)", "space": "O(n)", "reason": "One helper call per value, and the new list has n values." }
+  },
+  "whyNotOthers": [
+    { "approach": "Use max(x, hi) and min(x, lo)", "reason": "That mixes them up. To clamp you need min(max(x, lo), hi): raise to lo first, then lower to hi." },
+    { "approach": "Change the caller's list directly", "reason": "The task asks for a new list. Changing the input can surprise the code that called you." }
+  ],
+  "spotNextTime": "When every item needs the same small job, write that job as a helper function and test it by itself.",
+  "program": {
+    "id": "clamp-all",
+    "title": "Keep every value in range",
+    "dir": "code",
+    "signature": {
+      "name": "clampAll",
+      "params": [
+        { "name": "nums", "type": "int[]" },
+        { "name": "lo", "type": "int" },
+        { "name": "hi", "type": "int" }
+      ],
+      "returns": "int[]"
+    },
+    "reference": "clamp-all"
+  },
+  "followUps": [
+    "How would you write clamp in one line with min and max?",
+    "What should happen if lo is bigger than hi?",
+    "How would you change the list in place instead of making a new one?"
+  ]
+}

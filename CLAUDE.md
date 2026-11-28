@@ -84,7 +84,9 @@ Every practice problem has: the "Think like a genius" walkthrough (restate, smal
 
 - Whole programs (Stage 5a): `"kind": "io"` in a program. Tests give `input: ["<stdin text>"]` and `expected: "<printed text>"`; references live in `IO_REFERENCES` (`scripts/algo-tests/references-foundations.ts`). Output is compared with `normaliseOutput` (trailing spaces and final blank lines ignored). Java io programs use `public class Solution` with `main`; the browser runner renames it to Main for Judge0. JS io programs must read input with `import { readFileSync } from "node:fs"` + `readFileSync(0, "utf8")` (the browser swaps that import).
 - In Bash heredocs that run Python, backslash escapes get mangled. Use the Edit/Write tools for any text with a backslash (such as a newline escape or a regex).
-- Foundations group is split: 5a (thinking, data storage, syntax, input/output) done; 5b loops, functions, memory, pointers-references; 5c complexity, recursion, maths.
+- Foundations group is split: 5a (thinking, data storage, syntax, input/output) and 5b (loops, functions, memory, pointers-references) done; 5c complexity, recursion, maths.
+- Glossary "stack" and "heap" each give both meanings (data structure and memory region), because the auto-tooltip cannot tell which one a page means.
+- tests/runner.test.ts uses a 2-minute per-test timeout: it starts real compilers once per program, and the count keeps growing.
 
 ## Environment notes (Windows machine)
 

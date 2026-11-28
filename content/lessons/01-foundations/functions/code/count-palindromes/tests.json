@@ -1,0 +1,12 @@
+{
+  "cases": [
+    { "name": "a mix", "category": "normal", "input": [[121, 12, 7, 1331, 10]], "expected": 3 },
+    { "name": "numbers ending in 0 are never palindromes (except 0)", "category": "normal", "input": [[10, 100, 1010]], "expected": 0 },
+    { "name": "reversing 2147483647 needs a long", "category": "normal", "input": [[2147483647, 2147447412]], "expected": 1 },
+    { "name": "empty list", "category": "empty", "input": [[]], "expected": 0 },
+    { "name": "0 is a palindrome", "category": "single", "input": [[0]], "expected": 1 },
+    { "name": "repeated palindromes all count", "category": "duplicates", "input": [[11, 11, 22]], "expected": 3 },
+    { "name": "negative numbers are not palindromes", "category": "negative", "input": [[-1, -22, -121]], "expected": 0 },
+    { "name": "100000 random values", "category": "large", "generate": { "gen": "random-int-array", "n": 100000, "seed": 241, "min": -100, "max": 100000 } }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "cases": [
+    { "name": "1234 → 10", "category": "normal", "input": [1234], "expected": 10 },
+    { "name": "a number with zeros inside", "category": "normal", "input": [9005], "expected": 14 },
+    { "name": "zero", "category": "empty", "input": [0], "expected": 0 },
+    { "name": "one digit", "category": "single", "input": [7], "expected": 7 },
+    { "name": "all digits the same", "category": "duplicates", "input": [5555], "expected": 20 },
+    { "name": "a negative number", "category": "negative", "input": [-482], "expected": 14 },
+    { "name": "the smallest int (abs overflows in an int)", "category": "negative", "input": [-2147483648], "expected": 47 },
+    { "name": "the largest int", "category": "large", "input": [2147483647], "expected": 46 },
+    { "name": "a random large number", "category": "large", "generate": { "gen": "random-int", "n": 1, "seed": 211, "min": 1000000000, "max": 2147483647 } }
+  ]
+}

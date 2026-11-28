@@ -1,0 +1,51 @@
+{
+  "id": "digital-root",
+  "title": "Add digits until one is left",
+  "difficulty": "medium",
+  "lesson": "functions",
+  "statement": "You get a whole number n that is 0 or more. Add up its digits. If the result has more than one digit, add up its digits again. Keep going until only one digit is left, and return it.",
+  "examples": [
+    { "input": "n = 38", "output": "2", "explain": "3 + 8 = 11, then 1 + 1 = 2." },
+    { "input": "n = 7", "output": "7", "explain": "It already has one digit." }
+  ],
+  "constraints": ["0 ≤ n ≤ 2147483647"],
+  "clues": ["repeat a smaller job", "until one digit is left", "a helper function"],
+  "hints": [
+    "The job has two layers: adding the digits once, and repeating that. Can you write the first layer as its own function?",
+    "Write a helper digitSum(n). The main function calls it in a loop while n has two or more digits.",
+    "while n >= 10: n = digitSum(n). Then return n."
+  ],
+  "walkthrough": {
+    "restate": "Shrink n by replacing it with the sum of its digits, until it is a single digit.",
+    "smallExamples": ["38 → 11 → 2.", "999 → 27 → 9.", "7 stays 7."],
+    "edgeCases": ["0 gives 0.", "A single digit is returned as it is.", "The largest int: 46 → 10 → 1."],
+    "bruteForce": { "idea": "Write one big loop with a second loop inside it that adds the digits, all in one function.", "cost": "O(d) time for d digits in the first round, and the later rounds are tiny." },
+    "wastedWork": "The speed is fine. The problem is clarity: two loops tangled together are hard to read and to test.",
+    "pattern": "Break the job into a helper function and a short main function.",
+    "improveSteps": ["Write and test digitSum(n) by itself.", "Call it in a while loop that stops at one digit."],
+    "dryRun": [
+      { "step": "n = 38", "state": "38 ≥ 10, digitSum gives 11" },
+      { "step": "n = 11", "state": "11 ≥ 10, digitSum gives 2" },
+      { "step": "n = 2", "state": "2 < 10, return 2" }
+    ],
+    "testPlan": ["Two rounds needed.", "A multiple of 9.", "Zero.", "One digit.", "The largest int."],
+    "complexity": { "time": "O(d)", "space": "O(1)", "reason": "The first round reads d digits. Each later round works on a much smaller number, so the total stays O(d)." }
+  },
+  "whyNotOthers": [
+    { "approach": "Call digitSum only once", "reason": "One round is not enough: 38 gives 11, which still has two digits." },
+    { "approach": "Stop when n < 9 instead of n < 10", "reason": "The loop would run forever on 9, because the digit sum of 9 is 9 again." }
+  ],
+  "spotNextTime": "When a task says \"do X, and keep doing X until ...\", write X as a helper and call it in a while loop.",
+  "program": {
+    "id": "digital-root",
+    "title": "Add digits until one is left",
+    "dir": "code",
+    "signature": { "name": "digitalRoot", "params": [{ "name": "n", "type": "int" }], "returns": "int" },
+    "reference": "digital-root"
+  },
+  "followUps": [
+    "For n > 0, the answer is 1 + (n − 1) % 9. Can you check this on a few numbers?",
+    "How many rounds can the largest int need?",
+    "How would you return the number of rounds instead?"
+  ]
+}

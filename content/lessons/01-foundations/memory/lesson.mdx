@@ -1,0 +1,44 @@
+## Real-life example
+
+Think of a desk and a storage room. While you work on a task, you keep a few notes on your desk. When the task is done, you clear the desk for the next task.
+
+Some things must stay after the task, like a finished report. You put those in the storage room. They stay there until someone throws them away.
+A program's memory has the same two places: the stack is the desk, and the heap is the storage room.
+
+## Simple definition
+
+While a program runs, its memory has two main parts:
+
+- The stack holds the local variables of each function call. Each call gets a stack frame. When the call ends, its frame is removed at once.
+- The heap holds data that must live longer than one function call, such as an array that a function hands back. Data on the heap stays until it is freed.
+
+In C, you ask for heap memory with malloc and give it back with free. In Java, Python, and JavaScript, new objects and lists go on the heap. The language frees them for you when nothing uses them any more.
+
+## Why it exists
+
+The stack is fast and simple, but small, and its data disappears when a call ends. The heap is larger and long-lived, but you must manage it (in C) or let the language manage it.
+
+Knowing which is which explains many bugs and costs:
+
+- Returning the address of a local array in C gives the caller memory that is no longer valid.
+- Forgetting free in C causes a memory leak.
+- Very deep recursion fills the stack, which crashes the program with a stack overflow.
+- Every new array costs heap memory. This is what "O(n) extra space" means.
+
+## Visual explanation
+
+Here is what memory looks like while buildSquares(5) runs.
+
+| Place | What is there | How long it lives |
+|---|---|---|
+| Stack frame of buildSquares | n = 5, i, and the variable squares (which holds an address) | Until buildSquares returns |
+| Heap | The array [1, 4, 9, 16, 25] | Until it is freed (or no longer used) |
+
+The variable squares on the stack does not hold the numbers. It holds the address of the array on the heap.
+When the function returns, its frame disappears, but the array stays, so the caller can still use it.
+
+<ArrayFigure values="1, 4, 9, 16, 25" from="0" to="4" label="the array on the heap" />
+
+<Callout kind="warning">
+In C, never return the address of a local array, such as int result[10]. It lives on the stack and is gone after the function returns. Use malloc for anything you hand back, and make sure someone calls free.
+</Callout>

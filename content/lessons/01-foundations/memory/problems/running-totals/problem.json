@@ -1,0 +1,51 @@
+{
+  "id": "running-totals",
+  "title": "Running totals",
+  "difficulty": "easy",
+  "lesson": "memory",
+  "statement": "You get a list of whole numbers. Return a new list of the same length. Item i of the new list is the total of the first i + 1 values. Do not change the list you were given.",
+  "examples": [
+    { "input": "nums = [3, 1, 4, 1, 5]", "output": "[3, 4, 8, 9, 14]", "explain": "3, then 3 + 1, then 3 + 1 + 4, and so on." },
+    { "input": "nums = []", "output": "[]", "explain": "An empty list gives an empty list." }
+  ],
+  "constraints": ["0 ≤ length ≤ 100000", "-10000 ≤ each value ≤ 10000, so every total fits in an int."],
+  "clues": ["a new list of the same size", "each answer builds on the one before", "do not change the input"],
+  "hints": [
+    "Where will the new list live, and how big must it be?",
+    "Make a new list of length n (in C, use malloc so it lives on the heap). Keep one running total as you walk.",
+    "total = 0. For each i: total += nums[i], then result[i] = total. Return result."
+  ],
+  "walkthrough": {
+    "restate": "Make a list of the totals so far, one for each position.",
+    "smallExamples": ["[2, 2, 2] gives [2, 4, 6].", "[5, -2] gives [5, 3]."],
+    "edgeCases": ["Empty list.", "Negative values.", "In C, an empty input still needs a valid pointer for the caller to free."],
+    "bruteForce": { "idea": "For each position i, add up nums[0] to nums[i] from scratch.", "cost": "O(n²) time." },
+    "wastedWork": "The total at position i is the total at i − 1 plus one more value. Adding everything again is wasted work.",
+    "pattern": "Running total (this is the same idea as prefix sums, a later lesson).",
+    "improveSteps": ["Keep one running total.", "Write it into the new list at each step."],
+    "dryRun": [
+      { "step": "i = 0", "state": "total 3, result [3]" },
+      { "step": "i = 1", "state": "total 4, result [3, 4]" },
+      { "step": "i = 2", "state": "total 8, result [3, 4, 8]" }
+    ],
+    "testPlan": ["Normal list.", "Empty list.", "One value.", "Negative values.", "Large list."],
+    "complexity": { "time": "O(n)", "space": "O(n)", "reason": "One pass, and the new list holds n values." }
+  },
+  "whyNotOthers": [
+    { "approach": "In C, return a local array like int result[100000]", "reason": "A local array lives on the stack and disappears when the function returns. The caller would get an address to memory that is no longer valid." },
+    { "approach": "Write the totals into the input list", "reason": "The task says not to change the caller's list." }
+  ],
+  "spotNextTime": "When a function must hand back a new collection, create it on the heap (malloc in C, new in Java), sized for the answer.",
+  "program": {
+    "id": "running-totals",
+    "title": "Running totals",
+    "dir": "code",
+    "signature": { "name": "runningTotals", "params": [{ "name": "nums", "type": "int[]" }], "returns": "int[]" },
+    "reference": "running-totals"
+  },
+  "followUps": [
+    "How would you find the sum of nums[a..b] quickly, using these totals?",
+    "Who must free the result in C?",
+    "How would you change the code if the values could be up to one billion?"
+  ]
+}

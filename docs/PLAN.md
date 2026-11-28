@@ -598,3 +598,9 @@ These small changes differ from the plan above. They do not change the overall d
 - **Group 1 is split into three parts** (5a, 5b, 5c), because each lesson needs a tested program in four languages, an animation, a quiz, and three practice problems.
 - **Whole programs.** Lessons can now include programs that read input and print output (`"kind": "io"`). Tests give the input text and the expected printed text. The browser runs them once per test case.
 - **Lesson tables scroll sideways** on small screens instead of widening the page.
+
+## 16. Changes made during Stage 5b
+
+- **Two-meaning glossary words.** "stack" and "heap" now explain both meanings (data structure and part of memory), because a tooltip cannot tell which one a sentence means.
+- **Code blocks in lesson text** now have their own scroll box and background, so they never widen the page on phones.
+- **Runner tests** got a longer time limit per test, because they start a real compiler for every program and there are now 45 programs.

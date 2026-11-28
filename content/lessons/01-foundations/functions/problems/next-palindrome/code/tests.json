@@ -1,0 +1,17 @@
+{
+  "cases": [
+    { "name": "123 → 131", "category": "normal", "input": [123], "expected": 131 },
+    { "name": "a palindrome itself does not count", "category": "normal", "input": [808], "expected": 818 },
+    { "name": "the number of digits grows", "category": "normal", "input": [999], "expected": 1001 },
+    { "name": "9 → 11", "category": "normal", "input": [9], "expected": 11 },
+    { "name": "zero: the next one is 1", "category": "empty", "input": [0], "expected": 1 },
+    { "name": "one digit", "category": "single", "input": [4], "expected": 5 },
+    { "name": "every digit the same", "category": "duplicates", "input": [777], "expected": 787 },
+    { "name": "the largest int (the answer needs a long)", "category": "large", "input": [2147483647], "expected": 2147557412 },
+    { "name": "a random large number", "category": "large", "generate": { "gen": "random-int", "n": 1, "seed": 271, "min": 1000000000, "max": 2147483647 } },
+    { "name": "just below a long gap", "category": "large", "input": [1234554321], "expected": 1234664321 }
+  ],
+  "notApplicable": [
+    { "category": "negative", "reason": "The problem is defined for numbers 0 and above. Negative numbers are never palindromes because of the minus sign." }
+  ]
+}

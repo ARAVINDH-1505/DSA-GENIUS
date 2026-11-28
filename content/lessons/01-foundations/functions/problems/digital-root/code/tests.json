@@ -1,0 +1,14 @@
+{
+  "cases": [
+    { "name": "two rounds: 38 → 11 → 2", "category": "normal", "input": [38], "expected": 2 },
+    { "name": "a multiple of 9 gives 9", "category": "normal", "input": [999], "expected": 9 },
+    { "name": "zero", "category": "empty", "input": [0], "expected": 0 },
+    { "name": "one digit stays the same", "category": "single", "input": [7], "expected": 7 },
+    { "name": "every digit the same", "category": "duplicates", "input": [55555], "expected": 7 },
+    { "name": "the largest int", "category": "large", "input": [2147483647], "expected": 1 },
+    { "name": "a random large number", "category": "large", "generate": { "gen": "random-int", "n": 1, "seed": 261, "min": 1000000000, "max": 2147483647 } }
+  ],
+  "notApplicable": [
+    { "category": "negative", "reason": "The problem is defined for numbers 0 and above." }
+  ]
+}

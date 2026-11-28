@@ -1,0 +1,102 @@
+{
+  "id": "functions",
+  "group": "01-foundations",
+  "title": "Functions",
+  "level": "basic",
+  "prerequisites": ["loops"],
+  "terms": ["function", "parameter", "return-value", "helper-function", "call-stack", "stack-frame", "palindrome", "overflow"],
+  "visualisers": [
+    { "tracer": "count-palindromes", "title": "A main function calls a helper", "program": "count-palindromes", "defaultInput": "121, 12, 7, 1331, 10" }
+  ],
+  "programs": [
+    {
+      "id": "count-palindromes",
+      "title": "Count palindromes with a helper function",
+      "dir": "code/count-palindromes",
+      "signature": { "name": "countPalindromes", "params": [{ "name": "nums", "type": "int[]" }], "returns": "int" },
+      "reference": "count-palindromes"
+    }
+  ],
+  "complexity": [
+    {
+      "label": "Count palindromes with a helper function",
+      "time": { "best": "O(n)", "average": "O(n × d)", "worst": "O(n × d)" },
+      "space": "O(1)",
+      "timeReason": "The helper is called once for each of the n values, and it reads each of their d digits. For ints, d is at most 10. Negative values return at once.",
+      "spaceReason": "At most two stack frames exist at a time: the main function and one helper call."
+    }
+  ],
+  "mistakes": [
+    { "mistake": "Forgetting to return a value from a function that should return one.", "fix": "Every path through the function must reach a return statement with the right type." },
+    { "mistake": "Expecting a function to change the caller's int.", "fix": "Simple values are copied into the function. Return the new value instead, and assign it in the caller." },
+    { "mistake": "Making one huge function that does everything.", "fix": "Give each job its own small function with a clear name, such as isPalindrome." },
+    { "mistake": "Using an int to build a reversed number.", "fix": "2147483647 written backwards is 7463847412, which overflows an int. Use a long." },
+    { "mistake": "Calling a function before it is declared in C.", "fix": "Write the helper above the function that uses it, or declare it first with a prototype." }
+  ],
+  "edgeCases": [
+    { "input": "[]", "expected": "0", "why": "The loop never calls the helper." },
+    { "input": "[0]", "expected": "1", "why": "0 reads the same both ways. The helper's loop never runs, and 0 equals 0." },
+    { "input": "[-121]", "expected": "0", "why": "The minus sign is only on the left, so a negative number is never a palindrome." },
+    { "input": "[2147483647]", "expected": "0", "why": "Reversing it needs a long, or the helper overflows and gives a wrong answer." }
+  ],
+  "patterns": [
+    { "name": "Helper for one item", "clue": "Every item needs the same check or change.", "example": "isPalindrome(x), clamp(x, lo, hi), digitSum(n)." },
+    { "name": "Repeat a helper until done", "clue": "\"Do X, and keep doing X until ...\"", "example": "Call digitSum in a loop until one digit is left." },
+    { "name": "Search with a yes/no helper", "clue": "Find the first value that passes a test.", "example": "Try n + 1, n + 2, ... until isPalindrome says yes." }
+  ],
+  "problems": {
+    "easy": ["clamp-all"],
+    "medium": ["digital-root"],
+    "hard": ["next-palindrome"]
+  },
+  "quiz": [
+    {
+      "q": "What is a return value?",
+      "options": ["The name of a function", "The result a function hands back to its caller", "The first parameter", "A value printed on the screen"],
+      "answer": 1,
+      "why": "A function sends its result back to the code that called it with a return statement."
+    },
+    {
+      "q": "A function sets its int parameter x to 99. What happens to the caller's variable that was passed in?",
+      "options": ["It becomes 99", "It does not change", "It becomes 0", "The program stops"],
+      "answer": 1,
+      "why": "The function got a copy of the value. Changing the copy does not change the caller's variable."
+    },
+    {
+      "q": "The main function calls a helper. Where is the helper's stack frame?",
+      "options": ["Below the main function's frame", "On top of the main function's frame", "In a file", "It has no frame"],
+      "answer": 1,
+      "why": "The newest call is always on top of the call stack. It is removed when the call ends."
+    },
+    {
+      "q": "Why is isPalindrome a good helper function?",
+      "options": [
+        "It makes the program run faster",
+        "It does one clear job that can be tested on its own",
+        "Functions are required in every program",
+        "It uses less memory"
+      ],
+      "answer": 1,
+      "why": "Small functions with one job are easy to read, test, and reuse."
+    },
+    {
+      "q": "Which number is NOT a palindrome?",
+      "options": ["0", "7", "1331", "10"],
+      "answer": 3,
+      "why": "10 backwards is 01, which is 1, not 10."
+    }
+  ],
+  "summary": [
+    "A function is a named block of code that does one job.",
+    "It takes inputs called parameters and can hand back a return value.",
+    "Each call gets its own stack frame, and the newest call is on top of the call stack.",
+    "Simple values like ints are copied in, so a function cannot change the caller's variable.",
+    "Split big jobs into small helper functions that you can test one by one."
+  ],
+  "cheatSheet": [
+    "C/Java: int f(int x) { return ...; }   Python: def f(x): return ...",
+    "parameters in, one return value out",
+    "each call = one stack frame, newest on top",
+    "ints are copied (pass by value)"
+  ]
+}

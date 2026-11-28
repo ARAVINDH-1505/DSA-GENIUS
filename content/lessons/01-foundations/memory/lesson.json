@@ -1,0 +1,102 @@
+{
+  "id": "memory",
+  "group": "01-foundations",
+  "title": "Memory: Stack and Heap",
+  "level": "basic",
+  "prerequisites": ["functions"],
+  "terms": ["memory", "stack", "heap", "stack-frame", "local-variable", "memory-address", "memory-leak", "dynamic-array", "space-complexity"],
+  "visualisers": [
+    { "tracer": "build-squares", "title": "Locals on the stack, the array on the heap", "program": "build-squares", "defaultInput": "5" }
+  ],
+  "programs": [
+    {
+      "id": "build-squares",
+      "title": "Build an array of squares on the heap",
+      "dir": "code/build-squares",
+      "signature": { "name": "buildSquares", "params": [{ "name": "n", "type": "int" }], "returns": "int[]" },
+      "reference": "build-squares"
+    }
+  ],
+  "complexity": [
+    {
+      "label": "Build an array of squares",
+      "time": { "best": "O(n)", "average": "O(n)", "worst": "O(n)" },
+      "space": "O(n)",
+      "timeReason": "The loop writes each of the n places once.",
+      "spaceReason": "The new array on the heap holds n values. The stack frame only holds a few local variables."
+    }
+  ],
+  "mistakes": [
+    { "mistake": "Returning the address of a local array in C.", "fix": "Local arrays live on the stack and vanish when the function returns. Use malloc, and return that pointer." },
+    { "mistake": "Forgetting to call free in C.", "fix": "Every malloc needs exactly one free, after the last use. Otherwise the program leaks memory." },
+    { "mistake": "Using memory after calling free.", "fix": "After free, the memory belongs to the system again. Do not read or write it." },
+    { "mistake": "Thinking a variable holds the whole array.", "fix": "In Java, Python, and JavaScript, an array variable holds a reference to the array on the heap. Two variables can refer to the same array." },
+    { "mistake": "Using a growing counter in an int when it can double past the limit.", "fix": "Doubling 2^30 overflows an int. Use a long when values can grow quickly." }
+  ],
+  "edgeCases": [
+    { "input": "n = 0", "expected": "[]", "why": "An empty array. In C, we still return a valid pointer that the caller can free." },
+    { "input": "n = -3", "expected": "[]", "why": "A negative size makes no sense, so we treat it as 0." },
+    { "input": "n = 46340", "expected": "squares up to 2147395600", "why": "This is the largest n whose square still fits in an int." },
+    { "input": "n = 1", "expected": "[1]", "why": "The smallest array that is not empty." }
+  ],
+  "patterns": [
+    { "name": "Return new data from the heap", "clue": "A function must hand back a collection.", "example": "malloc in C, new in Java, a new list in Python." },
+    { "name": "Count, then allocate", "clue": "The result size is not known in advance and the array cannot grow.", "example": "Two passes: count, then fill an array of the exact size." },
+    { "name": "Doubling growth", "clue": "Items are added one by one with no size known in advance.", "example": "A dynamic array doubles when full, so each push costs O(1) on average." }
+  ],
+  "problems": {
+    "easy": ["running-totals"],
+    "medium": ["remove-value"],
+    "hard": ["doubling-copies"]
+  },
+  "quiz": [
+    {
+      "q": "Where do a function's local variables live?",
+      "options": ["On the heap", "In that call's stack frame", "In a file", "In the glossary"],
+      "answer": 1,
+      "why": "Each call gets a stack frame that holds its parameters and local variables."
+    },
+    {
+      "q": "A C function must return a new array. Where should the array come from?",
+      "options": ["A local array like int a[100]", "malloc (the heap)", "A global variable", "It is not possible"],
+      "answer": 1,
+      "why": "Heap memory from malloc stays valid after the function returns. A local array does not."
+    },
+    {
+      "q": "What is a memory leak?",
+      "options": [
+        "Memory that was asked for but never given back",
+        "A bug that deletes data",
+        "A slow loop",
+        "Memory shared by two variables"
+      ],
+      "answer": 0,
+      "why": "If a program keeps asking for heap memory and never frees it, the memory stays used for nothing."
+    },
+    {
+      "q": "In Java, int[] a = new int[5]; int[] b = a; b[0] = 9; What is a[0]?",
+      "options": ["0", "9", "5", "An error"],
+      "answer": 1,
+      "why": "a and b refer to the same array on the heap. A change through b is seen through a."
+    },
+    {
+      "q": "A dynamic array starts at size 1 and doubles when full. About how many item copies happen while adding n items?",
+      "options": ["About n × n", "Less than 2n", "Exactly n", "None"],
+      "answer": 1,
+      "why": "The copies are 1 + 2 + 4 + ..., which adds up to less than 2n. So each push costs O(1) on average."
+    }
+  ],
+  "summary": [
+    "A running program keeps data in two places: the stack and the heap.",
+    "The stack holds each call's local variables, and they disappear when the call ends.",
+    "The heap holds data that must live longer, such as arrays that a function returns.",
+    "In C you manage the heap with malloc and free. Java, Python, and JavaScript free unused memory for you.",
+    "A new array of n items costs O(n) extra space, and that is what space complexity measures."
+  ],
+  "cheatSheet": [
+    "stack: locals, fast, freed when the call ends",
+    "heap: long-lived data, malloc/free in C, new in Java",
+    "never return the address of a local array in C",
+    "array variables hold references (Java, Python, JS)"
+  ]
+}

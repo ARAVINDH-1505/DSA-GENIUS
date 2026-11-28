@@ -1,0 +1,56 @@
+{
+  "id": "sort-three-colours",
+  "title": "Sort three colours in one pass",
+  "difficulty": "hard",
+  "lesson": "pointers-references",
+  "statement": "You get a list that holds only the values 0, 1, and 2. Think of them as red, white, and blue balls. Return the list sorted, so all 0s come first, then all 1s, then all 2s. Do it in one pass through the list, by swapping values, without counting first.",
+  "examples": [
+    { "input": "nums = [2, 0, 2, 1, 1, 0]", "output": "[0, 0, 1, 1, 2, 2]", "explain": "All 0s, then all 1s, then all 2s." },
+    { "input": "nums = [2, 1, 2]", "output": "[1, 2, 2]", "explain": "After swapping a 2 to the back, the value that comes forward must be checked too." }
+  ],
+  "constraints": ["0 ≤ length ≤ 100000", "Every value is 0, 1, or 2."],
+  "clues": ["only three different values", "one pass", "swap into place"],
+  "hints": [
+    "Picture three zones: 0s at the front, 2s at the back, and 1s in the middle. What positions do you need to remember?",
+    "Use three positions: low (the end of the 0 zone), mid (the value you are checking), and high (the start of the 2 zone).",
+    "While mid ≤ high: a 0 swaps with low (move low and mid on). A 1 just moves mid on. A 2 swaps with high and moves high back, but mid stays, because the swapped-in value is new."
+  ],
+  "walkthrough": {
+    "restate": "Rearrange the 0s, 1s, and 2s into order with one walk and swaps.",
+    "smallExamples": ["[2, 0, 1] gives [0, 1, 2].", "[2, 1, 2] gives [1, 2, 2]."],
+    "edgeCases": ["Empty list.", "Only one colour.", "A 2 swapped with another 2 from the back.", "Already sorted."],
+    "bruteForce": { "idea": "Use a general sort.", "cost": "O(n log n) time." },
+    "wastedWork": "There are only three values, so comparing items with each other like a general sort does is more work than needed.",
+    "pattern": "Three pointers that grow three zones (often called the Dutch national flag method).",
+    "improveSteps": [
+      "Keep 0s before low and 2s after high.",
+      "Check the value at mid and swap it into its zone.",
+      "After swapping with high, check the new value at mid before moving on."
+    ],
+    "dryRun": [
+      { "step": "[2, 1, 2], low 0, mid 0, high 2", "state": "a[mid] = 2: swap with high → [2, 1, 2], high 1" },
+      { "step": "mid 0, high 1", "state": "a[mid] = 2: swap with high → [1, 2, 2], high 0" },
+      { "step": "mid 0, high 0", "state": "a[mid] = 1: mid 1" },
+      { "step": "mid 1 > high 0", "state": "stop. Answer [1, 2, 2]" }
+    ],
+    "testPlan": ["Mixed colours.", "A 2 swapped with a 2.", "Already sorted.", "Reverse order.", "Empty list."],
+    "complexity": { "time": "O(n)", "space": "O(n) for the copy", "reason": "Each step either moves mid forward or moves high back, so there are at most n steps. In place, extra space would be O(1)." }
+  },
+  "whyNotOthers": [
+    { "approach": "Move mid forward after swapping with high", "reason": "The value that came from the back has not been checked. If it is a 0 or a 2, it ends up in the wrong zone." },
+    { "approach": "Count the 0s, 1s, and 2s, then write them out", "reason": "It also takes O(n), but it needs two passes. The task asks for one pass with swaps." }
+  ],
+  "spotNextTime": "When values fall into a few groups that must be put in order, keep one pointer per boundary and swap items into their zone.",
+  "program": {
+    "id": "sort-three-colours",
+    "title": "Sort three colours in one pass",
+    "dir": "code",
+    "signature": { "name": "sortColours", "params": [{ "name": "nums", "type": "int[]" }], "returns": "int[]" },
+    "reference": "sort-colours"
+  },
+  "followUps": [
+    "Why does mid not move after a swap with high?",
+    "How would you split a list into negatives and non-negatives in one pass?",
+    "Is this method stable? (Do equal values keep their order?)"
+  ]
+}

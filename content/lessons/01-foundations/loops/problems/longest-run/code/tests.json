@@ -1,0 +1,14 @@
+{
+  "cases": [
+    { "name": "the longest run is in the middle", "category": "normal", "input": [[1, 1, 2, 2, 2, 3]], "expected": 3 },
+    { "name": "the longest run is at the end", "category": "normal", "input": [[4, 5, 5, 6, 6, 6, 6]], "expected": 4 },
+    { "name": "no two neighbours are equal", "category": "normal", "input": [[1, 2, 1, 2]], "expected": 1 },
+    { "name": "empty list", "category": "empty", "input": [[]], "expected": 0 },
+    { "name": "one value", "category": "single", "input": [[9]], "expected": 1 },
+    { "name": "equal values that are not neighbours do not count", "category": "duplicates", "input": [[7, 8, 7, 8, 7]], "expected": 1 },
+    { "name": "every value the same", "category": "duplicates", "input": [[3, 3, 3, 3]], "expected": 4 },
+    { "name": "negative values", "category": "negative", "input": [[-1, -1, 0, -1]], "expected": 2 },
+    { "name": "100000 values from 0 to 2 (long runs happen)", "category": "large", "generate": { "gen": "random-int-array", "n": 100000, "seed": 221, "min": 0, "max": 2 } },
+    { "name": "100000 copies of one value", "category": "large", "generate": { "gen": "constant-int-array", "n": 100000, "value": -4 } }
+  ]
+}

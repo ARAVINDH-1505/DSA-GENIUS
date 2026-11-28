@@ -40,6 +40,14 @@ export function generate(g: Generator): unknown[] {
         ),
       ];
 
+    case "sorted-random-int-array":
+      // Random values, sorted from smallest to largest (repeats are likely).
+      return [Array.from({ length: g.n }, () => randomInt(rand, min, max)).sort((a, b) => a - b)];
+
+    case "array-and-ints":
+      // A random array, then the whole numbers listed in "extra" as more arguments.
+      return [Array.from({ length: g.n }, () => randomInt(rand, min, max)), ...(g.extra ?? [])];
+
     case "array-and-int":
       // A random array and one extra whole number (given as "value").
       return [Array.from({ length: g.n }, () => randomInt(rand, min, max)), g.value ?? 0];

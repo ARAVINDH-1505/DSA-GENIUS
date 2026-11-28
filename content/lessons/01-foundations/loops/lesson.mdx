@@ -1,0 +1,50 @@
+## Real-life example
+
+Imagine you are looking for your friend's name on a long class list. You start at the top. You read a name and ask: "Is this my friend?" If not, you move down one line and ask again.
+
+You stop as soon as you find the name, or when you reach the end of the list.
+That is a loop: the same small job, done again and again, until a condition tells you to stop.
+
+## Simple definition
+
+A loop repeats a block of code while a condition is true. Every loop has three parts:
+
+1. a start value, such as i = 0,
+2. a condition that is checked before each round, such as i < n,
+3. an update that moves things forward, such as i = i + 1.
+
+A for loop puts all three parts on one line. A while loop spreads them out, which is useful when you do not know in advance how many rounds you need.
+
+## Why it exists
+
+Computers are fast at doing the same thing many times. Without loops, you would have to write the same line a thousand times.
+
+Almost every algorithm on this site uses loops: walking through an array, reading input, searching, sorting, and building tables.
+Knowing exactly when a loop starts, how it moves, and when it stops prevents the most common bugs, such as off-by-one errors and infinite loops.
+
+## Visual explanation
+
+Here is our example: find the first value bigger than 5 in [3, 8, 2, 9].
+
+| Round | i | Condition i < 4? | nums[i] > 5? | What happens |
+|---|---|---|---|---|
+| 1 | 0 | yes | 3 > 5? no | i becomes 1 |
+| 2 | 1 | yes | 8 > 5? yes | return 1, stop early |
+
+The loop stops after only two rounds, because we found the answer. This early stop is often written with return or break.
+
+<ArrayFigure values="3, 8, 2, 9" from="1" to="1" label="the first value bigger than 5" />
+
+Here is the same loop written in the three common forms.
+
+| Form | How it looks | Best for |
+|---|---|---|
+| for loop | `for (int i = 0; i < n; i++)` | A known number of rounds |
+| while loop | `while (i < n) { ...; i++; }` | Unknown number of rounds |
+| for-each loop | `for x in nums:` (Python) | Visiting every item, no index needed |
+
+A loop inside another loop is a nested loop. If the outer loop runs n times and the inner loop runs n times for each, the inner body runs n × n times.
+
+<Callout kind="warning">
+If the update never makes the condition false, the loop never ends. This is an infinite loop. Always ask: "What makes this loop stop?"
+</Callout>

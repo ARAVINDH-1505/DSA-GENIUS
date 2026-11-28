@@ -1,0 +1,105 @@
+{
+  "id": "loops",
+  "group": "01-foundations",
+  "title": "Loops",
+  "level": "basic",
+  "prerequisites": ["syntax-side-by-side"],
+  "terms": ["loop", "iteration", "condition", "nested-loop", "infinite-loop", "off-by-one", "index", "overflow"],
+  "visualisers": [
+    { "tracer": "first-above", "title": "A while loop: start, condition, update", "program": "first-above", "defaultInput": "3, 8, 2, 9; 5" }
+  ],
+  "programs": [
+    {
+      "id": "first-above",
+      "title": "Find the first value above a limit",
+      "dir": "code/first-above",
+      "signature": {
+        "name": "firstAbove",
+        "params": [
+          { "name": "nums", "type": "int[]" },
+          { "name": "limit", "type": "int" }
+        ],
+        "returns": "int"
+      },
+      "reference": "first-above"
+    }
+  ],
+  "complexity": [
+    {
+      "label": "Find the first value above a limit",
+      "time": { "best": "O(1)", "average": "O(n)", "worst": "O(n)" },
+      "space": "O(1)",
+      "timeReason": "If the first value is bigger, the loop stops at once. If no value is bigger, the loop checks all n values.",
+      "spaceReason": "Only the loop counter i is kept."
+    }
+  ],
+  "mistakes": [
+    { "mistake": "Writing i <= n instead of i < n.", "fix": "Valid indexes go from 0 to n − 1. With i <= n, the last round reads past the end of the array. This is an off-by-one error." },
+    { "mistake": "Forgetting the update in a while loop.", "fix": "Without i = i + 1, the condition never changes, and the loop never ends." },
+    { "mistake": "Changing the loop counter inside the body as well as in the update.", "fix": "Change the counter in one place only, or the loop will skip or repeat items." },
+    { "mistake": "Using a for loop with a fixed count when the number of rounds is unknown.", "fix": "Use a while loop with a stop condition, such as \"until n becomes 1\"." },
+    { "mistake": "Returning -1 inside the loop on the first value that does not match.", "fix": "Only return \"not found\" after the loop has checked every value." }
+  ],
+  "edgeCases": [
+    { "input": "[] with limit 0", "expected": "-1", "why": "The condition 0 < 0 is false at once, so the body never runs." },
+    { "input": "[7] with limit 6", "expected": "0", "why": "The loop finds it in the first round." },
+    { "input": "[5, 5, 5] with limit 5", "expected": "-1", "why": "Equal is not bigger, so no value counts." },
+    { "input": "[-5, -3, -1] with limit -4", "expected": "1", "why": "Comparisons work the same way for negative values." }
+  ],
+  "patterns": [
+    { "name": "Stop early", "clue": "You only need the first match.", "example": "Return as soon as the condition is met. The worst case is still the full list." },
+    { "name": "Loop until a condition", "clue": "The number of rounds is not known in advance.", "example": "Halve a number until it is 0, or follow a rule until you reach 1." },
+    { "name": "Running counter", "clue": "You need the longest or best stretch of neighbours.", "example": "Grow a counter while the run goes on, and reset it when it breaks." },
+    { "name": "Nested loops", "clue": "You must look at every pair.", "example": "Compare each item with every later item. The cost is about n × n ÷ 2." }
+  ],
+  "problems": {
+    "easy": ["digit-sum"],
+    "medium": ["longest-run"],
+    "hard": ["collatz-steps"]
+  },
+  "quiz": [
+    {
+      "q": "What are the three parts of a loop?",
+      "options": ["Start value, condition, update", "Input, output, return", "Array, index, value", "If, else, end"],
+      "answer": 0,
+      "why": "The start value sets things up, the condition decides if another round runs, and the update moves things forward."
+    },
+    {
+      "q": "An array has 5 items. Which condition visits every index exactly once, starting at i = 0?",
+      "options": ["i <= 5", "i < 5", "i < 4", "i <= 6"],
+      "answer": 1,
+      "why": "The indexes are 0 to 4, so the loop must stop before 5."
+    },
+    {
+      "q": "What happens if a while loop never changes the value in its condition?",
+      "options": ["It runs once", "It never runs", "It may never stop", "The computer fixes it"],
+      "answer": 2,
+      "why": "If the condition stays true forever, the loop is an infinite loop."
+    },
+    {
+      "q": "An outer loop runs 10 times. An inner loop runs 10 times for each outer round. How many times does the inner body run?",
+      "options": ["10", "20", "100", "1000"],
+      "answer": 2,
+      "why": "For each of the 10 outer rounds, the inner body runs 10 times: 10 × 10 = 100."
+    },
+    {
+      "q": "Which loop fits \"halve n until it reaches 1\" best?",
+      "options": ["A for loop that runs 10 times", "A while loop with the condition n > 1", "A for-each loop over an array", "No loop is needed"],
+      "answer": 1,
+      "why": "You do not know the number of rounds in advance, so a while loop with a stop condition fits best."
+    }
+  ],
+  "summary": [
+    "A loop repeats code while a condition is true.",
+    "Every loop has a start value, a condition, and an update.",
+    "Use a for loop for a known number of rounds, and a while loop when you stop on a condition.",
+    "Stop early with return or break when you have the answer.",
+    "Check the edges: i < n (not i <= n), and make sure the loop can always stop."
+  ],
+  "cheatSheet": [
+    "for (int i = 0; i < n; i++)  →  indexes 0 to n − 1",
+    "while (condition) { ...; update; }",
+    "nested loops over n items: about n² rounds",
+    "Ask: what makes this loop stop?"
+  ]
+}

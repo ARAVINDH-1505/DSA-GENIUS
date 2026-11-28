@@ -1,0 +1,15 @@
+{
+  "cases": [
+    { "name": "mixed colours", "category": "normal", "input": [[2, 0, 2, 1, 1, 0]], "expected": [0, 0, 1, 1, 2, 2] },
+    { "name": "a 2 swapped back with another 2", "category": "normal", "input": [[2, 1, 2]], "expected": [1, 2, 2] },
+    { "name": "already sorted", "category": "normal", "input": [[0, 1, 2]], "expected": [0, 1, 2] },
+    { "name": "empty list", "category": "empty", "input": [[]], "expected": [] },
+    { "name": "one value", "category": "single", "input": [[1]], "expected": [1] },
+    { "name": "only one colour", "category": "duplicates", "input": [[2, 2, 2]], "expected": [2, 2, 2] },
+    { "name": "reverse order", "category": "duplicates", "input": [[2, 2, 1, 1, 0, 0]], "expected": [0, 0, 1, 1, 2, 2] },
+    { "name": "100000 random colours", "category": "large", "generate": { "gen": "random-int-array", "n": 100000, "seed": 341, "min": 0, "max": 2 } }
+  ],
+  "notApplicable": [
+    { "category": "negative", "reason": "The list holds only the values 0, 1, and 2, so negative values cannot appear." }
+  ]
+}

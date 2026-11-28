@@ -1,0 +1,55 @@
+{
+  "id": "next-palindrome",
+  "title": "The next palindrome",
+  "difficulty": "hard",
+  "lesson": "functions",
+  "statement": "You get a whole number n that is 0 or more. A palindrome number reads the same forwards and backwards, like 131 or 7. Return the smallest palindrome that is strictly bigger than n. The answer may be bigger than the largest 32-bit int.",
+  "examples": [
+    { "input": "n = 123", "output": "131", "explain": "124 to 130 are not palindromes. 131 is." },
+    { "input": "n = 999", "output": "1001", "explain": "The next palindrome has one more digit." }
+  ],
+  "constraints": ["0 ≤ n ≤ 2147483647", "Return a long, because the answer for n = 2147483647 is 2147557412."],
+  "clues": ["smallest value bigger than n", "a yes/no test on each number", "the answer can pass the int limit"],
+  "hints": [
+    "Split the job in two: a helper that answers \"is this a palindrome?\", and a loop that tries the next numbers.",
+    "Try candidate = n + 1, n + 2, ... and stop at the first palindrome. Ask yourself how far you may have to go.",
+    "For a 10-digit number, the next palindrome is at most 110000 away, so trying one by one is fast enough. Use a long for the candidate, since n + 1 may not fit in an int."
+  ],
+  "walkthrough": {
+    "restate": "Find the first palindrome after n.",
+    "smallExamples": ["9 gives 11.", "123 gives 131.", "808 gives 818, because the answer must be bigger than n."],
+    "edgeCases": ["0 gives 1.", "999 gives 1001, with one more digit.", "2147483647 gives 2147557412, which needs a long."],
+    "bruteForce": { "idea": "Try every number above n and test each one with a helper function.", "cost": "O(g × d) time, where g is the gap to the next palindrome and d is the number of digits." },
+    "wastedWork": "We test many numbers that cannot be palindromes. A cleverer method builds the answer from the left half of n's digits. But first, check whether the simple method is already fast enough.",
+    "pattern": "Helper function + search upward, after checking how far the search can go.",
+    "improveSteps": [
+      "Write isPalindrome(x) and test it.",
+      "Bound the gap: a 10-digit palindrome is fixed by its first 5 digits. Adding 1 to the fifth digit moves the number by 100000 + 10000 = 110000 at most.",
+      "So the loop runs at most about 110000 times, which is fast.",
+      "Use a long, because n + 1 and the answer can pass the int limit."
+    ],
+    "dryRun": [
+      { "step": "n = 123", "state": "try 124, 125, ..., 130: not palindromes" },
+      { "step": "try 131", "state": "131 backwards is 131. Return 131." }
+    ],
+    "testPlan": ["123 gives 131.", "A palindrome input.", "999 gives 1001.", "0 gives 1.", "The largest int."],
+    "complexity": { "time": "O(g × d)", "space": "O(1)", "reason": "Each test reads d ≤ 10 digits, and the gap g is at most about 110000 here." }
+  },
+  "whyNotOthers": [
+    { "approach": "Start the search at n", "reason": "If n is already a palindrome, you would return n, but the answer must be strictly bigger." },
+    { "approach": "Keep the candidate in an int", "reason": "For n = 2147483647, n + 1 overflows, and the answer 2147557412 does not fit either." }
+  ],
+  "spotNextTime": "Before writing a clever method, estimate how many tries the simple method needs. If the number is small, the simple method with a clean helper is the best answer.",
+  "program": {
+    "id": "next-palindrome",
+    "title": "The next palindrome",
+    "dir": "code",
+    "signature": { "name": "nextPalindrome", "params": [{ "name": "n", "type": "int" }], "returns": "long" },
+    "reference": "next-palindrome"
+  },
+  "followUps": [
+    "How would you build the next palindrome directly from the left half of the digits?",
+    "What is the largest gap between two 6-digit palindromes?",
+    "How would you find the previous palindrome instead?"
+  ]
+}

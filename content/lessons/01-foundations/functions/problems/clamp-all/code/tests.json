@@ -1,0 +1,11 @@
+{
+  "cases": [
+    { "name": "values below, inside, and above", "category": "normal", "input": [[-5, 3, 12, 7], 0, 10], "expected": [0, 3, 10, 7] },
+    { "name": "a range of one value", "category": "normal", "input": [[1, 5, 9], 5, 5], "expected": [5, 5, 5] },
+    { "name": "empty list", "category": "empty", "input": [[], 0, 1], "expected": [] },
+    { "name": "one value inside the range", "category": "single", "input": [[4], 0, 10], "expected": [4] },
+    { "name": "repeated values", "category": "duplicates", "input": [[20, 20, 20], 0, 10], "expected": [10, 10, 10] },
+    { "name": "a negative range", "category": "negative", "input": [[-10, -5, 0], -7, -3], "expected": [-7, -5, -3] },
+    { "name": "100000 values", "category": "large", "generate": { "gen": "array-and-ints", "n": 100000, "seed": 251, "min": -1000000000, "max": 1000000000, "extra": [-500000000, 500000000] } }
+  ]
+}

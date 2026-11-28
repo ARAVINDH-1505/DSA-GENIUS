@@ -1,0 +1,58 @@
+{
+  "id": "remove-value",
+  "title": "Take out one value",
+  "difficulty": "medium",
+  "lesson": "memory",
+  "statement": "You get a list of whole numbers and a value val. Return a new list that keeps every number except the copies of val, in the same order. In C and Java, the new array must be exactly the right size.",
+  "examples": [
+    { "input": "nums = [3, 2, 2, 3, 4], val = 3", "output": "[2, 2, 4]", "explain": "Both 3s are taken out." },
+    { "input": "nums = [7, 7, 7], val = 7", "output": "[]", "explain": "Nothing is left." }
+  ],
+  "constraints": ["0 ≤ length ≤ 100000"],
+  "clues": ["the result size is not known in advance", "keep the order", "a new list"],
+  "hints": [
+    "Before you can make the new array in C or Java, you need its size. How can you find it?",
+    "Walk the list twice. The first pass counts the values to keep. The second pass copies them into an array of exactly that size.",
+    "In Python and JavaScript, a list grows by itself, so one pass with append (or push) is enough."
+  ],
+  "walkthrough": {
+    "restate": "Copy every value that is not val into a new, correctly sized list.",
+    "smallExamples": ["[3, 2, 2, 3, 4] without 3 is [2, 2, 4].", "[1, 2, 3] without 9 stays [1, 2, 3]."],
+    "edgeCases": ["Empty list.", "Every value is removed.", "The value does not appear."],
+    "bruteForce": { "idea": "Make an array as big as the input, copy the kept values, and then copy them again into a smaller array of the right size.", "cost": "O(n) time, but it uses about twice the memory and an extra copy." },
+    "wastedWork": "The big temporary array is not needed once we know the count.",
+    "pattern": "Count first, then allocate exactly (two passes).",
+    "improveSteps": ["First pass: count the kept values.", "Allocate exactly that many places.", "Second pass: copy the kept values in order."],
+    "dryRun": [
+      { "step": "First pass", "state": "keep = 3" },
+      { "step": "Allocate", "state": "an array with 3 places" },
+      { "step": "Second pass", "state": "copy 2, 2, 4" }
+    ],
+    "testPlan": ["Some removed.", "None removed.", "All removed.", "Empty list.", "Large list."],
+    "complexity": { "time": "O(n)", "space": "O(k)", "reason": "Two passes over n values, and the new array holds the k values we keep." }
+  },
+  "whyNotOthers": [
+    { "approach": "Remove items from the list one by one while looping over it", "reason": "Each removal shifts the rest of the list, so it costs O(n) every time, and it is easy to skip items by mistake." },
+    { "approach": "Allocate the full input size and return it", "reason": "In C and Java the caller would get an array with unused places at the end. It would have no way to know where the real values stop." }
+  ],
+  "spotNextTime": "When the size of a result is not known in advance and the array cannot grow, count first, then allocate.",
+  "program": {
+    "id": "remove-value",
+    "title": "Take out one value",
+    "dir": "code",
+    "signature": {
+      "name": "removeValue",
+      "params": [
+        { "name": "nums", "type": "int[]" },
+        { "name": "val", "type": "int" }
+      ],
+      "returns": "int[]"
+    },
+    "reference": "remove-value"
+  },
+  "followUps": [
+    "How would you do this in place, with no new array?",
+    "Why can a Python list grow, but a C array cannot?",
+    "What is the space cost of each approach?"
+  ]
+}

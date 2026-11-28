@@ -1,0 +1,54 @@
+## Real-life example
+
+Think of a friend's house. You can describe it with a photo, or you can give its address.
+
+If you give someone a photo and they draw on it, your friend's house does not change. If you give someone the address, they can walk there and paint the front door.
+A copy of a value is like the photo. A pointer or a reference is like the address.
+
+## Simple definition
+
+Every value in memory has a memory address: a number that says where it sits.
+
+- In C, a pointer is a variable that holds an address. The & sign gives the address of a variable, and the * sign follows an address to the value there.
+- In Java, Python, and JavaScript, arrays and objects are reached through references. A variable does not hold the array itself. It holds a reference to the array on the heap.
+
+When a function gets a copy, it cannot change the caller's data. This is pass by value. When it gets an address or a reference, it can reach the caller's data and change it. This is how pass by reference works.
+
+## Why it exists
+
+Pointers and references let functions change data in place, which saves copying big arrays.
+They are also the building blocks of linked lists, trees, and graphs, where each node points to other nodes.
+
+They explain some common surprises:
+
+- A swap function in C only works if it gets the addresses of the two values.
+- In Java or Python, two variables can refer to the same array, so a change through one is seen through the other.
+- A pointer that points to nothing is null. Following it crashes the program.
+
+## Visual explanation
+
+Here is a swap in C. The helper receives two addresses and changes the values stored there.
+
+```c
+void swap(int* a, int* b) {  // a and b hold addresses
+    int temp = *a;           // *a: the value at address a
+    *a = *b;
+    *b = temp;
+}
+swap(&x, &y);                // &x: the address of x
+```
+
+| Language | How a function can change the caller's data |
+|---|---|
+| C | Pass a pointer: f(&x). Inside, change *p. |
+| Java | Pass an array or object. Change its items or fields. |
+| Python | Pass a list or object. Change its items in place. |
+| JavaScript | Pass an array or object. Change its items or properties. |
+
+In the animation, two positions move through an array. They act like pointers. "read" looks at every value, and "write" marks where the next non-zero value goes.
+
+<ArrayFigure values="1, 3, 12, 0, 0" from="0" to="2" label="non-zero values moved to the front" />
+
+<Callout kind="warning">
+In Java and Python, giving a new value to a parameter (such as nums = new int[5]) only changes the function's own variable. It does not change the caller's. Changing an item, such as nums[0] = 5, does reach the caller's array.
+</Callout>

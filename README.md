@@ -8,7 +8,7 @@ A free website that teaches Data Structures and Algorithms (DSA) from zero to in
 
 The full plan is in [docs/PLAN.md](docs/PLAN.md). The rules for contributors are in [CLAUDE.md](CLAUDE.md).
 
-**Current stage: 5a (Foundations, part 1).** Six full lessons exist: how to think about problems, how a computer stores data, C/Java/Python side by side, input and output, Kadane's algorithm, and tree traversals. Students can write and run code on every practice problem and in the Playground.
+**Current stage: 5b (Foundations, part 2).** Ten full lessons exist: eight Foundations lessons (thinking about problems, data storage, C/Java/Python side by side, input and output, loops, functions, memory, pointers and references), Kadane's algorithm, and tree traversals. Students can write and run code on every practice problem and in the Playground.
 
 ## Running student code
 

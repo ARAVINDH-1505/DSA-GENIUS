@@ -1,0 +1,52 @@
+{
+  "id": "collatz-steps",
+  "title": "Steps to reach 1",
+  "difficulty": "hard",
+  "lesson": "loops",
+  "statement": "Start with a whole number n, where n is at least 1. Repeat this step until n becomes 1: if n is even, halve it; if n is odd, change it to 3 × n + 1. Return how many steps it takes. For every n in the allowed range, this is known to reach 1.",
+  "examples": [
+    { "input": "n = 6", "output": "8", "explain": "6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1 is 8 steps." },
+    { "input": "n = 1", "output": "0", "explain": "We are already at 1." }
+  ],
+  "constraints": ["1 ≤ n ≤ 1000000", "On the way, n can grow far bigger than 2147483647."],
+  "clues": ["repeat until a condition", "the number of steps is not known in advance", "values can grow large"],
+  "hints": [
+    "You do not know how many steps there will be. Which kind of loop fits that?",
+    "Use a while loop that runs while n is not 1, and count the steps. Check the even or odd rule inside.",
+    "Watch the size: from 704511 the value climbs to 56991483520. Keep n in a long (C: long long) so it does not overflow."
+  ],
+  "walkthrough": {
+    "restate": "Follow the even-halve, odd-triple-plus-one rule from n and count steps until 1.",
+    "smallExamples": ["6 gives 8.", "1024 gives 10 (it only halves).", "27 gives 111."],
+    "edgeCases": ["n = 1 gives 0, so the loop must not run.", "Starts whose path climbs past the int limit."],
+    "bruteForce": { "idea": "Simulate the rule exactly as written and count the steps. This is the expected answer, because no shortcut is known.", "cost": "O(s) time, where s is the number of steps. For n up to one million, s stays in the hundreds." },
+    "wastedWork": "Nothing is wasted for one n. The real trap is the data type, not the speed.",
+    "pattern": "A while loop with a stop condition, plus care with integer size.",
+    "improveSteps": ["Use while (n != 1), not a for loop with a fixed count.", "Store n in a 64-bit type before the loop.", "Count one step per change of n."],
+    "dryRun": [
+      { "step": "n = 6", "state": "even → 3, steps 1" },
+      { "step": "n = 3", "state": "odd → 10, steps 2" },
+      { "step": "n = 10, 5, 16, 8, 4, 2", "state": "→ 5, 16, 8, 4, 2, 1, steps 8" },
+      { "step": "n = 1", "state": "stop, return 8" }
+    ],
+    "testPlan": ["6 and 27 checked by hand.", "n = 1.", "A power of two.", "704511, which climbs past the int limit.", "One million."],
+    "complexity": { "time": "O(s)", "space": "O(1)", "reason": "One loop step per rule step, and only n and a counter are kept." }
+  },
+  "whyNotOthers": [
+    { "approach": "Keep n in an int", "reason": "3 × n + 1 overflows for some starts below one million, so n turns negative and the loop never reaches 1." },
+    { "approach": "Use a for loop with a fixed number of rounds", "reason": "The number of steps is different for every n, so a fixed count is wrong." }
+  ],
+  "spotNextTime": "When you repeat a rule until something happens, use a while loop. When a value can grow, check that its data type is big enough.",
+  "program": {
+    "id": "collatz-steps",
+    "title": "Steps to reach 1",
+    "dir": "code",
+    "signature": { "name": "collatzSteps", "params": [{ "name": "n", "type": "int" }], "returns": "int" },
+    "reference": "collatz-steps"
+  },
+  "followUps": [
+    "Which start below 100 needs the most steps?",
+    "How could you save answers you already found, to speed up many starts at once?",
+    "What happens if you start at 0?"
+  ]
+}

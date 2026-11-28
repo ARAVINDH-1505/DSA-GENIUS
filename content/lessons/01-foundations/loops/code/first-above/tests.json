@@ -1,0 +1,13 @@
+{
+  "cases": [
+    { "name": "found in the middle", "category": "normal", "input": [[3, 8, 2, 9], 5], "expected": 1 },
+    { "name": "nothing is bigger", "category": "normal", "input": [[1, 2, 3], 10], "expected": -1 },
+    { "name": "equal is not bigger", "category": "normal", "input": [[4, 5, 6], 5], "expected": 2 },
+    { "name": "empty list", "category": "empty", "input": [[], 0], "expected": -1 },
+    { "name": "one value that is bigger", "category": "single", "input": [[7], 6], "expected": 0 },
+    { "name": "all the same and bigger: the first one wins", "category": "duplicates", "input": [[5, 5, 5], 4], "expected": 0 },
+    { "name": "all the same and not bigger", "category": "duplicates", "input": [[5, 5, 5], 5], "expected": -1 },
+    { "name": "negative values and limit", "category": "negative", "input": [[-5, -3, -1], -4], "expected": 1 },
+    { "name": "100000 values, a high limit", "category": "large", "generate": { "gen": "array-and-int", "n": 100000, "seed": 201, "min": -1000000000, "max": 1000000000, "value": 999990000 } }
+  ]
+}

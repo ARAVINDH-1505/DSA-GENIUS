@@ -1,0 +1,52 @@
+{
+  "id": "min-max",
+  "title": "Smallest and largest in one pass",
+  "difficulty": "easy",
+  "lesson": "pointers-references",
+  "statement": "You get a list of whole numbers. Return a list with two values: the smallest and the largest. If the list is empty, return an empty list. Use a helper function that finds both values in a single walk through the list.",
+  "examples": [
+    { "input": "nums = [4, 9, 1, 7]", "output": "[1, 9]", "explain": "1 is the smallest and 9 is the largest." },
+    { "input": "nums = [6]", "output": "[6, 6]", "explain": "One value is both the smallest and the largest." }
+  ],
+  "constraints": ["0 ≤ length ≤ 100000"],
+  "clues": ["two answers from one helper", "one pass", "out parameters"],
+  "hints": [
+    "A helper must give back two numbers. How can a function hand back more than one value in your language?",
+    "C: pass the addresses of two variables (out parameters) and write through them. Java: pass a small array and fill it. Python: return a pair. JavaScript: return an object.",
+    "Start lo and hi at the first value. For each value, update lo if it is smaller and hi if it is bigger."
+  ],
+  "walkthrough": {
+    "restate": "Find the minimum and the maximum together, in one walk, and return them.",
+    "smallExamples": ["[4, 9, 1, 7] gives [1, 9].", "[3, 3, 3] gives [3, 3]."],
+    "edgeCases": ["Empty list: there is no first value, so return [] before the helper runs.", "One value.", "The int limits."],
+    "bruteForce": { "idea": "Walk the list once to find the minimum, then walk it again to find the maximum.", "cost": "O(n) time, but two passes." },
+    "wastedWork": "Both answers come from looking at the same values, so one pass can update both.",
+    "pattern": "Hand back several values: pointers (C), a filled array (Java), a pair (Python), an object (JavaScript).",
+    "improveSteps": ["Start lo and hi at the first value, not at 0.", "Update both in the same loop.", "Return both through out parameters or a small container."],
+    "dryRun": [
+      { "step": "Start", "state": "lo = 4, hi = 4" },
+      { "step": "x = 9", "state": "hi = 9" },
+      { "step": "x = 1", "state": "lo = 1" },
+      { "step": "x = 7", "state": "no change. Answer [1, 9]" }
+    ],
+    "testPlan": ["Mixed values.", "Empty list.", "One value.", "All negative.", "The int limits."],
+    "complexity": { "time": "O(n)", "space": "O(1)", "reason": "One pass, and only two values are kept." }
+  },
+  "whyNotOthers": [
+    { "approach": "Start lo and hi at 0", "reason": "For all-negative values, hi would stay 0, which is not in the list. Start from the first value." },
+    { "approach": "In C, pass lo and hi as plain ints", "reason": "The helper would only change its own copies. The caller's variables would stay unchanged." }
+  ],
+  "spotNextTime": "When a helper must give back more than one result, use out parameters in C, or return a small container in other languages.",
+  "program": {
+    "id": "min-max",
+    "title": "Smallest and largest in one pass",
+    "dir": "code",
+    "signature": { "name": "minMax", "params": [{ "name": "nums", "type": "int[]" }], "returns": "int[]" },
+    "reference": "min-max"
+  },
+  "followUps": [
+    "What does const mean in const int* nums?",
+    "Can you find both with fewer than 2n comparisons?",
+    "Why can Java not pass the address of an int?"
+  ]
+}

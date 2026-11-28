@@ -1,0 +1,12 @@
+{
+  "cases": [
+    { "name": "five squares", "category": "normal", "input": [5], "expected": [1, 4, 9, 16, 25] },
+    { "name": "zero: an empty array", "category": "empty", "input": [0], "expected": [] },
+    { "name": "one square", "category": "single", "input": [1], "expected": [1] },
+    { "name": "a negative n gives an empty array", "category": "negative", "input": [-3], "expected": [] },
+    { "name": "the largest n whose square fits in an int", "category": "large", "generate": { "gen": "random-int", "n": 1, "seed": 1, "min": 46340, "max": 46340 } }
+  ],
+  "notApplicable": [
+    { "category": "duplicates", "reason": "The input is one number, and every square in the answer is different." }
+  ]
+}

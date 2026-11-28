@@ -1,0 +1,12 @@
+{
+  "cases": [
+    { "name": "a mix", "category": "normal", "input": [[4, 9, 1, 7]], "expected": [1, 9] },
+    { "name": "smallest and largest at the ends", "category": "normal", "input": [[1, 5, 3, 10]], "expected": [1, 10] },
+    { "name": "empty list", "category": "empty", "input": [[]], "expected": [] },
+    { "name": "one value is both", "category": "single", "input": [[6]], "expected": [6, 6] },
+    { "name": "all the same", "category": "duplicates", "input": [[3, 3, 3]], "expected": [3, 3] },
+    { "name": "negative values", "category": "negative", "input": [[-4, -9, -1]], "expected": [-9, -1] },
+    { "name": "the int limits", "category": "negative", "input": [[0, -2147483648, 2147483647]], "expected": [-2147483648, 2147483647] },
+    { "name": "100000 values", "category": "large", "generate": { "gen": "random-int-array", "n": 100000, "seed": 321, "min": -1000000000, "max": 1000000000 } }
+  ]
+}

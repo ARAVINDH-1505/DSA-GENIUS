@@ -12,7 +12,11 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+// These tests start real compilers and Python once per program. With many programs,
+// one test can take more than the default 5 seconds, so we allow up to 2 minutes each.
+vi.setConfig({ testTimeout: 120_000 });
 import { loadAllLessons, programFiles } from "@/content/lessons";
 import { browserTests } from "@/content/browserTests";
 import { normaliseOutput, type Program, type Signature } from "@/content/lessonSchema";

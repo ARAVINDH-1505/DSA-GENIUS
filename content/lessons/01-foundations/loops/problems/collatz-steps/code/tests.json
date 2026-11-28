@@ -1,0 +1,16 @@
+{
+  "cases": [
+    { "name": "6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1", "category": "normal", "input": [6], "expected": 8 },
+    { "name": "27 takes a long road", "category": "normal", "input": [27], "expected": 111 },
+    { "name": "a power of two only halves", "category": "normal", "input": [1024], "expected": 10 },
+    { "name": "start at 1: no steps", "category": "single", "input": [1], "expected": 0 },
+    { "name": "704511 climbs past the int limit", "category": "large", "generate": { "gen": "random-int", "n": 1, "seed": 1, "min": 704511, "max": 704511 } },
+    { "name": "one million", "category": "large", "input": [1000000], "expected": 152 },
+    { "name": "a random start up to one million", "category": "large", "generate": { "gen": "random-int", "n": 1, "seed": 231, "min": 500000, "max": 1000000 } }
+  ],
+  "notApplicable": [
+    { "category": "empty", "reason": "The input is one whole number of at least 1, so there is no empty input." },
+    { "category": "duplicates", "reason": "The input is a single number, so repeated values cannot happen." },
+    { "category": "negative", "reason": "The rule is only defined here for n of 1 or more. With 0 or a negative start, the loop would never reach 1." }
+  ]
+}

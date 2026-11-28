@@ -93,6 +93,8 @@ export const generatorSchema = z.object({
     "random-int",
     "shuffled-range",
     "array-and-int",
+    "sorted-random-int-array",
+    "array-and-ints",
     // Input text for "io" programs:
     "io-count-then-numbers",
     "io-pairs",
@@ -105,6 +107,8 @@ export const generatorSchema = z.object({
   value: z.number().int().optional(),
   /** Number of columns, for "io-matrix". */
   cols: z.number().int().positive().optional(),
+  /** Extra whole numbers that follow the array, for "array-and-ints". */
+  extra: z.array(z.number().int()).optional(),
 });
 export type Generator = z.infer<typeof generatorSchema>;
 

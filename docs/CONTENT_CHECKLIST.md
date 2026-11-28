@@ -181,3 +181,64 @@ Copy this block for each new lesson.
 - [ ] Five-line summary and cheat sheet are accurate.
 - [ ] Automated tests pass in all languages (npm run check).
 - Note to check (Input and Output): the speed advice (BufferedReader over Scanner, reading all input at once) is general guidance. I did not measure exact speed differences.
+
+---
+
+## Stage 5b lessons (Foundations, part 2)
+
+### Lesson: Loops (loops)
+- [ ] Real-life example fits the idea and is not misleading.
+- [ ] Definition is correct and simple.
+- [ ] "Why it exists" gives real uses, with no promises.
+- [ ] Animation captions are correct on the default input and on each sample button.
+- [ ] Highlighted code line matches each step in C, Java, and Python.
+- [ ] Code in all languages is correct, readable, and commented.
+- [ ] Complexity values and reasons are correct.
+- [ ] Mistakes, edge cases, and patterns are correct.
+- [ ] Practice problems (digit-sum, longest-run, collatz-steps): statements original, examples correct, hints and walkthroughs correct.
+- [ ] Quiz answers and explanations are correct.
+- [ ] Five-line summary and cheat sheet are accurate.
+- [ ] Automated tests pass in all languages (npm run check).
+
+### Lesson: Functions (functions)
+- [ ] Real-life example fits the idea and is not misleading.
+- [ ] Definition is correct and simple.
+- [ ] "Why it exists" gives real uses, with no promises.
+- [ ] Animation captions are correct on the default input and on each sample button.
+- [ ] Highlighted code line matches each step in C, Java, and Python.
+- [ ] Code in all languages is correct, readable, and commented.
+- [ ] Complexity values and reasons are correct.
+- [ ] Mistakes, edge cases, and patterns are correct.
+- [ ] Practice problems (clamp-all, digital-root, next-palindrome): statements original, examples correct, hints and walkthroughs correct.
+- [ ] Quiz answers and explanations are correct.
+- [ ] Five-line summary and cheat sheet are accurate.
+- [ ] Automated tests pass in all languages (npm run check).
+
+### Lesson: Memory: Stack and Heap (memory)
+- [ ] Real-life example fits the idea and is not misleading.
+- [ ] Definition is correct and simple.
+- [ ] "Why it exists" gives real uses, with no promises.
+- [ ] Animation captions are correct on the default input and on each sample button.
+- [ ] Highlighted code line matches each step in C, Java, and Python.
+- [ ] Code in all languages is correct, readable, and commented.
+- [ ] Complexity values and reasons are correct.
+- [ ] Mistakes, edge cases, and patterns are correct.
+- [ ] Practice problems (running-totals, remove-value, doubling-copies): statements original, examples correct, hints and walkthroughs correct.
+- [ ] Quiz answers and explanations are correct.
+- [ ] Five-line summary and cheat sheet are accurate.
+- [ ] Automated tests pass in all languages (npm run check).
+
+### Lesson: Pointers and References (pointers-references)
+- [ ] Real-life example fits the idea and is not misleading.
+- [ ] Definition is correct and simple.
+- [ ] "Why it exists" gives real uses, with no promises.
+- [ ] Animation captions are correct on the default input and on each sample button.
+- [ ] Highlighted code line matches each step in C, Java, and Python.
+- [ ] Code in all languages is correct, readable, and commented.
+- [ ] Complexity values and reasons are correct.
+- [ ] Mistakes, edge cases, and patterns are correct.
+- [ ] Practice problems (min-max, remove-duplicates-sorted, sort-three-colours): statements original, examples correct, hints and walkthroughs correct.
+- [ ] Quiz answers and explanations are correct.
+- [ ] Five-line summary and cheat sheet are accurate.
+- [ ] Automated tests pass in all languages (npm run check).
+- Facts checked by computation (not from memory): the Collatz peak from 704511 is 56991483520 and 432 starts below one million overflow an int; the largest gap between palindromes up to the int limit is 110000.
