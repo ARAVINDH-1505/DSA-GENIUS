@@ -8,7 +8,21 @@ A free website that teaches Data Structures and Algorithms (DSA) from zero to in
 
 The full plan is in [docs/PLAN.md](docs/PLAN.md). The rules for contributors are in [CLAUDE.md](CLAUDE.md).
 
-**Current stage: 3 (visualiser engine).** Two full lessons exist: Kadane's algorithm and tree traversals. The in-browser code runner arrives in Stage 4.
+**Current stage: 4 (code runner).** Two full lessons exist (Kadane's algorithm and tree traversals). Students can write and run code on every practice problem and in the Playground.
+
+## Running student code
+
+| Language | Where it runs | Notes |
+|---|---|---|
+| Python | In the browser, with Pyodide (Python compiled to WebAssembly), in a Web Worker | The first run downloads about 13 MB (12.9 MiB measured for Pyodide 314.0.8). The browser then keeps it. Time limit 8 s. |
+| JavaScript | In the browser, in a Web Worker | Time limit 5 s. |
+| C and Java | Only on an optional Judge0 CE server | Off by default. The student turns it on in Settings and gives the server address (and a key, if the server needs one). The code is then sent to that server. |
+
+- A run that goes over the time limit is stopped by ending its worker, so the page never freezes.
+- Practice problems run the small test cases from `tests.json` in the browser. Large generated cases run only in `npm run check`.
+- Pyodide and the Monaco editor are copied from `node_modules` into `public/vendor/` by `npm run vendor` (part of `dev` and `build`). They are served by this site, not by a CDN, and are not stored in git.
+- On touch screens the editor is a simple text box, because Monaco works poorly on phones. Students can change this in Settings.
+- About Judge0: its public documents (checked on 2026-11-28) do not state rate limits, CORS rules, or terms for the public server. The site does not promise any. It reads the language list at run time and picks C (GCC) and Java (OpenJDK) by name. You can self-host Judge0 CE with Docker on Linux (see its README).
 
 ---
 
@@ -48,7 +62,7 @@ This runs, in order:
 | Readability | `npm run readability` | Student text, including every animation caption: average sentence ≤ 15 words, any sentence ≤ 25 words, grade level ≤ 8, no words from the hard-words list. |
 | Search index | `npm run search-index` | Builds `public/search-index.json`. |
 | Types | `npm run typecheck` | TypeScript finds no errors. |
-| Unit tests | `npm run test` | Storage, streaks, quizzes, mistakes, backups, roadmap, tooltips, readability maths, colour contrast, reference answers against brute force, and every animation against the tested answers. |
+| Unit tests | `npm run test` | Storage, streaks, quizzes, mistakes, backups, roadmap, tooltips, readability maths, colour contrast, reference answers against brute force, every animation against the tested answers, and the code runner: the browser's JavaScript and Python test paths on every solution, the one-file C and Java programs for Judge0 compiled with real gcc and javac, starter code, and the Judge0 client against a fake server. |
 | Algorithm tests | `npm run test:algos` | Runs every solution in C, Java, Python, and JavaScript on normal, empty, single-item, duplicate, large, and negative inputs. |
 
 If any step fails, the command fails.

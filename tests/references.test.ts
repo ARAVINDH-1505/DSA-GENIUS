@@ -3,7 +3,7 @@
  * on many random small inputs. If they ever disagree, a reference is wrong.
  */
 import { describe, expect, it } from "vitest";
-import { randomInt, seededRandom } from "../scripts/algo-tests/codec";
+import { randomInt, seededRandom } from "@/lib/algo/codec";
 import { generate } from "../scripts/algo-tests/generators";
 import {
   buildPostorder,

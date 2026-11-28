@@ -10,8 +10,7 @@
  *   long          C: long long                   Java: long
  *   bool          C: bool (stdbool.h)            Java: boolean
  */
-import { pathToFileURL } from "node:url";
-import type { ReturnType, Signature } from "../../src/content/lessonSchema";
+import type { ReturnType, Signature } from "@/content/lessonSchema";
 
 export function snakeCase(name: string): string {
   return name.replace(/([A-Z])/g, "_$1").toLowerCase();
@@ -21,7 +20,15 @@ const usesTree = (s: Signature) => s.params.some((p) => p.type === "tree");
 
 // ---------- Python ----------
 
-export function pythonDriver(sig: Signature, solutionDir: string): string {
+/**
+ * Options used when the driver runs in the browser (Pyodide):
+ *   inputText   - the test input, written into the program instead of read from standard input
+ *   resultFile  - write answers to this file, so the student's own print() output stays separate
+ *   catchErrors - an error in one case is reported as "ERROR: ..." and the other cases still run
+ */
+export type PythonDriverOptions = { inputText?: string; resultFile?: string; catchErrors?: boolean };
+
+export function pythonDriver(sig: Signature, solutionDir: string, opts: PythonDriverOptions = {}): string {
   const reads = sig.params
     .map((p, i) => {
       switch (p.type) {
@@ -49,7 +56,7 @@ sys.setrecursionlimit(100000)
 sys.path.insert(0, ${JSON.stringify(solutionDir)})
 import solution as S
 
-TOKENS = sys.stdin.read().split()
+TOKENS = (${opts.inputText !== undefined ? JSON.stringify(opts.inputText) : "sys.stdin.read()"}).split()
 POS = 0
 
 def nxt():
@@ -84,9 +91,22 @@ def main():
     out = []
     for _ in range(int(nxt())):
 ${reads}
-        r = S.${snakeCase(sig.name)}(${args})
-        out.append(${fmt[sig.returns]})
-    sys.stdout.write("\\n".join(out) + "\\n")
+${
+  opts.catchErrors
+    ? `        try:
+            r = S.${snakeCase(sig.name)}(${args})
+            out.append(${fmt[sig.returns]})
+        except Exception as e:
+            out.append("ERROR: " + type(e).__name__ + ": " + str(e).replace("\\n", " "))`
+    : `        r = S.${snakeCase(sig.name)}(${args})
+        out.append(${fmt[sig.returns]})`
+}
+${
+  opts.resultFile
+    ? `    with open(${JSON.stringify(opts.resultFile)}, "w") as f:
+        f.write("\\n".join(out) + "\\n")`
+    : `    sys.stdout.write("\\n".join(out) + "\\n")`
+}
 
 main()
 `;
@@ -94,7 +114,8 @@ main()
 
 // ---------- JavaScript ----------
 
-export function jsDriver(sig: Signature, solutionFile: string): string {
+/** solutionUrl is a file:// URL to the solution module (the caller makes it with pathToFileURL). */
+export function jsDriver(sig: Signature, solutionUrl: string): string {
   const reads = sig.params
     .map((p, i) => {
       switch (p.type) {
@@ -118,7 +139,7 @@ export function jsDriver(sig: Signature, solutionFile: string): string {
     "int[]": '[r.length, ...r].join(" ")',
   };
   return `import { readFileSync } from "node:fs";
-import * as S from ${JSON.stringify(pathToFileURL(solutionFile).href)};
+import * as S from ${JSON.stringify(solutionUrl)};
 
 const T = readFileSync(0, "utf8").split(/\\s+/).filter(Boolean);
 let pos = 0;
@@ -247,7 +268,11 @@ ${reads}
 
 // ---------- C ----------
 
-export function cDriver(sig: Signature, solutionFile: string): string {
+/**
+ * solutionFile: path to include. Pass null to leave out the #include line; then the caller puts
+ * the solution code in front of the driver (used for a code-run server that takes one file).
+ */
+export function cDriver(sig: Signature, solutionFile: string | null): string {
   const decls: string[] = [];
   const callArgs: string[] = [];
   const frees: string[] = [];
@@ -298,7 +323,7 @@ export function cDriver(sig: Signature, solutionFile: string): string {
 
   const needsArray = sig.params.some((p) => p.type === "int[]");
   return `/* Test driver. It includes the solution file directly. */
-#include ${JSON.stringify(solutionFile.replace(/\\/g, "/"))}
+${solutionFile === null ? "/* The solution code is placed above this driver. */" : `#include ${JSON.stringify(solutionFile.replace(/\\/g, "/"))}`}
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

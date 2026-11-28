@@ -11,3 +11,6 @@ src/generated/
 
 # Algorithm test work folder
 .algo-tests/
+
+# Copied from node_modules at build time (scripts/copy-vendor.ts)
+public/vendor/

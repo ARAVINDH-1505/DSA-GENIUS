@@ -1,6 +1,6 @@
 {
   "name": "dsa-genius",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "A free, static website that teaches Data Structures and Algorithms from zero to interview level.",
   "type": "module",
@@ -8,7 +8,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "dev": "npm run content && next dev",
+    "dev": "npm run vendor && npm run content && next dev",
     "content": "tsx scripts/validate-content.ts && tsx scripts/check-readability.ts && tsx scripts/build-search-index.ts",
     "validate": "tsx scripts/validate-content.ts",
     "readability": "tsx scripts/check-readability.ts",
@@ -16,18 +16,22 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check": "npm run content && npm run typecheck && npm run test && npm run test:algos",
-    "build": "npm run check && next build && tsx scripts/flatten-rsc.ts",
+    "build": "npm run check && npm run vendor && next build && tsx scripts/flatten-rsc.ts",
     "preview": "tsx scripts/serve-out.ts",
-    "test:algos": "tsx scripts/algo-tests/run.ts"
+    "test:algos": "tsx scripts/algo-tests/run.ts",
+    "vendor": "tsx scripts/copy-vendor.ts"
   },
   "dependencies": {
+    "@monaco-editor/react": "4.7.0",
     "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.2",
     "framer-motion": "14.14.0",
     "lucide-react": "1.83.0",
     "minisearch": "7.2.0",
+    "monaco-editor": "0.58.0",
     "next": "16.4.6",
     "next-mdx-remote": "6.0.0",
+    "pyodide": "314.0.8",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remark-gfm": "4.0.1",

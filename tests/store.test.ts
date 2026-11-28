@@ -219,3 +219,24 @@ describe("quizzes, mistakes, and problems", () => {
     expect(d.problems.p).toEqual({ status: "solved", hintsUsed: 2, attempts: 1 });
   });
 });
+
+describe("student code and backups", () => {
+  it("saves, caps, and removes code", async () => {
+    const { setCode, MAX_CODE_LENGTH } = await import("@/storage/store");
+    let d = setCode(defaultData(), "p:python", "print(1)");
+    expect(d.code["p:python"]).toBe("print(1)");
+    d = setCode(d, "p:python", "x".repeat(MAX_CODE_LENGTH + 5));
+    expect(d.code["p:python"]?.length).toBe(MAX_CODE_LENGTH);
+    expect(setCode(d, "p:python", "  ").code["p:python"]).toBeUndefined();
+  });
+
+  it("leaves the code-run server key out of backup files", () => {
+    const d = updateSettings(defaultData(), {
+      judge0: { enabled: true, url: "https://example.test", authHeader: "X-Auth-Token", authValue: "secret" },
+    });
+    const text = exportData(d);
+    expect(text).not.toContain("secret");
+    const back = importData(text);
+    expect(back.ok && back.data.settings.judge0.url).toBe("https://example.test");
+  });
+});

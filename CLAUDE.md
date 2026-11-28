@@ -76,6 +76,12 @@ Every practice problem has: the "Think like a genius" walkthrough (restate, smal
 - Content `.js` files are ES modules (`export function ...`) because package.json has `"type": "module"`.
 - Problem statements are original wording. The "empty array returns 0" rule for Kadane-style problems is a stated agreement, not a universal rule — keep saying so.
 
+- Code runner (Stage 4): `src/runner/` (runner.ts, judge0.ts, combine.ts, starter.ts, types.ts) and plain-JS workers in `public/runner/` (python-worker.mjs, js-worker.mjs, js-harness.mjs). Workers are plain JS on purpose (no bundler surprises); js-harness.mjs is shared with tests/runner.test.ts.
+- Pyodide + Monaco are self-hosted: `scripts/copy-vendor.ts` copies them to `public/vendor/` (gitignored). Monaco is loaded via `loader.config({ paths: { vs: "/vendor/monaco/vs" } })`.
+- Drivers and codec live in `src/lib/algo/` (pure, browser-safe). `pythonDriver` options: inputText, resultFile, catchErrors (browser mode). `cDriver(sig, null)` leaves out the #include for one-file Judge0 runs.
+- Judge0: no rate limits/CORS/terms are stated in its public docs (checked 2026-11-28) — never claim any. Off by default; key is never written to backup files.
+- Saved student code: `data.code["<page>:<lang>"]`.
+
 ## Environment notes (Windows machine)
 
 - Node 24, Python 3.11, Java 20 are installed. GCC 12.1 exists at `C:\msys64\mingw64\bin\gcc.exe` (not on PATH); the test runner finds it automatically.
