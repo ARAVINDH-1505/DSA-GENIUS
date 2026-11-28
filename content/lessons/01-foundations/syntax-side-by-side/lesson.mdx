@@ -1,0 +1,48 @@
+## Real-life example
+
+Think of a recipe written in three languages: English, Tamil, and Hindi. The steps are the same: wash, cut, cook, serve. Only the words and the grammar change.
+
+Programming languages are like this. The idea "add up every number in a list" is the same in C, Java, and Python. Only the way you write it changes.
+Once you know the idea in one language, learning it in another is mostly learning new spelling.
+
+## Simple definition
+
+The syntax of a language is its set of spelling and grammar rules. It says how to write a variable, a loop, a condition, or a function.
+
+C, Java, and Python share the same basic building blocks. Each one writes them a little differently.
+
+## Why it exists
+
+Interviews and coding tests often let you pick a language. Reading the same idea in three languages helps you to:
+
+- understand code that is not in your favourite language,
+- spot traps that exist in only one language, such as how % works with negative numbers,
+- focus on the idea, which is what DSA is really about.
+
+On this site, every algorithm is shown in C, Java, and Python. JavaScript is shown too, because it runs inside your browser.
+
+## Visual explanation
+
+Here are the same basics in each language.
+
+| Idea | C | Java | Python |
+|---|---|---|---|
+| Whole number variable | `int x = 5;` | `int x = 5;` | `x = 5` |
+| Big whole number | `long long s = 0;` | `long s = 0;` | `s = 0` (no limit) |
+| Array or list | `int a[3] = {1, 2, 3};` | `int[] a = {1, 2, 3};` | `a = [1, 2, 3]` |
+| Length | pass it in as `n` | `a.length` | `len(a)` |
+| If | `if (x > 0) { ... }` | `if (x > 0) { ... }` | `if x > 0:` |
+| Counting loop | `for (int i = 0; i < n; i++)` | `for (int i = 0; i < n; i++)` | `for i in range(n):` |
+| Loop over items | (use the counting loop) | `for (int v : a)` | `for v in a:` |
+| Whole-number division | `7 / 2` is 3 | `7 / 2` is 3 | `7 // 2` is 3 |
+| Remainder of -7 ÷ 2 | `-7 % 2` is -1 | `-7 % 2` is -1 | `-7 % 2` is 1 |
+
+Notice three big differences:
+
+1. C and Java need a data type for each variable. Python works it out by itself.
+2. C and Java use braces { } for blocks. Python uses indentation, so spaces matter.
+3. A C array does not know its own length, so you pass the length to every function.
+
+<Callout kind="warning">
+The remainder of a negative number is different in Python. In C, Java, and JavaScript, -7 % 2 is -1. In Python it is 1. To test for an even number, compare with 0: x % 2 == 0 works everywhere.
+</Callout>

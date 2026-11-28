@@ -1,0 +1,13 @@
+{
+  "cases": [
+    { "name": "a value repeats far apart", "category": "normal", "input": [[1, 2, 3, 1]], "expected": true },
+    { "name": "all values are different", "category": "normal", "input": [[1, 2, 3, 4]], "expected": false },
+    { "name": "empty list", "category": "empty", "input": [[]], "expected": false },
+    { "name": "one value", "category": "single", "input": [[5]], "expected": false },
+    { "name": "every value the same", "category": "duplicates", "input": [[7, 7, 7]], "expected": true },
+    { "name": "negative repeat", "category": "negative", "input": [[-1, -2, -1]], "expected": true },
+    { "name": "negative, all different", "category": "negative", "input": [[-3, -2, -1, 0]], "expected": false },
+    { "name": "3000 different values (brute force is slow, so n is smaller)", "category": "large", "generate": { "gen": "shuffled-range", "n": 3000, "seed": 3 } },
+    { "name": "3000 copies of one value", "category": "large", "generate": { "gen": "constant-int-array", "n": 3000, "value": 9 } }
+  ]
+}

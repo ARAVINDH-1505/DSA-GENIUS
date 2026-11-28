@@ -1,0 +1,14 @@
+{
+  "cases": [
+    { "name": "a value repeats far apart", "category": "normal", "input": [[1, 2, 3, 1]], "expected": true },
+    { "name": "all values are different", "category": "normal", "input": [[1, 2, 3, 4]], "expected": false },
+    { "name": "repeat among numbers with different lengths", "category": "normal", "input": [[10, 9, 100, 10]], "expected": true },
+    { "name": "empty list", "category": "empty", "input": [[]], "expected": false },
+    { "name": "one value", "category": "single", "input": [[5]], "expected": false },
+    { "name": "every value the same", "category": "duplicates", "input": [[7, 7, 7]], "expected": true },
+    { "name": "negative repeat", "category": "negative", "input": [[-1, -2, -1]], "expected": true },
+    { "name": "smallest and largest int, different", "category": "negative", "input": [[-2147483648, 2147483647, 0]], "expected": false },
+    { "name": "100000 different values", "category": "large", "generate": { "gen": "shuffled-range", "n": 100000, "seed": 4 } },
+    { "name": "100000 random values", "category": "large", "generate": { "gen": "random-int-array", "n": 100000, "seed": 5, "min": -1000000000, "max": 1000000000 } }
+  ]
+}

@@ -39,16 +39,45 @@ export type Language = keyof typeof LANGUAGE_FILES;
 export const LANGUAGES = Object.keys(LANGUAGE_FILES) as Language[];
 export const LANGUAGE_LABEL: Record<Language, string> = { c: "C", java: "Java", python: "Python", js: "JavaScript" };
 
-export const programSchema = z.object({
-  id: idSchema,
-  title: z.string().min(2),
-  /** Folder with the four code files and tests.json, relative to the lesson or problem folder. */
-  dir: z.string().min(1),
-  signature: signatureSchema,
-  /** Id of the trusted reference function in scripts/algo-tests/references.ts. */
-  reference: idSchema,
-});
+/**
+ * A program is one of two kinds:
+ * - "function" (default): a function with a signature. Tests call it with arguments.
+ * - "io": a whole program that reads standard input and prints to standard output.
+ *   Tests give the input text and the expected printed text. In Java the class is
+ *   still called Solution and has a main method.
+ */
+export const programSchema = z
+  .object({
+    id: idSchema,
+    title: z.string().min(2),
+    kind: z.enum(["function", "io"]).default("function"),
+    /** Folder with the four code files and tests.json, relative to the lesson or problem folder. */
+    dir: z.string().min(1),
+    signature: signatureSchema.optional(),
+    /** Id of the trusted reference in scripts/algo-tests/references.ts (or IO_REFERENCES for "io"). */
+    reference: idSchema,
+  })
+  .refine((p) => p.kind === "io" || p.signature !== undefined, "A function program needs a signature.");
 export type Program = z.infer<typeof programSchema>;
+
+/** The signature of a function program. Throws for an "io" program, which has none. */
+export function signatureOf(p: Program): Signature {
+  if (!p.signature) throw new Error(`Program "${p.id}" is an input/output program and has no function signature.`);
+  return p.signature;
+}
+
+/**
+ * Compares printed output fairly: spaces at the end of each line and empty lines at the end
+ * do not matter, and Windows line endings count the same as normal ones.
+ */
+export function normaliseOutput(text: string): string {
+  return text
+    .replace(/\r\n?/g, "\n")
+    .split("\n")
+    .map((l) => l.replace(/\s+$/, ""))
+    .join("\n")
+    .replace(/\n+$/, "");
+}
 
 // ---------- Test files ----------
 
@@ -56,12 +85,26 @@ export const CATEGORIES = ["normal", "empty", "single", "duplicates", "large", "
 export const categorySchema = z.enum(CATEGORIES);
 
 export const generatorSchema = z.object({
-  gen: z.enum(["random-int-array", "constant-int-array", "complete-tree", "tree-pre-in"]),
+  gen: z.enum([
+    "random-int-array",
+    "constant-int-array",
+    "complete-tree",
+    "tree-pre-in",
+    "random-int",
+    "shuffled-range",
+    "array-and-int",
+    // Input text for "io" programs:
+    "io-count-then-numbers",
+    "io-pairs",
+    "io-matrix",
+  ]),
   n: z.number().int().positive(),
   seed: z.number().int().default(1),
   min: z.number().int().optional(),
   max: z.number().int().optional(),
   value: z.number().int().optional(),
+  /** Number of columns, for "io-matrix". */
+  cols: z.number().int().positive().optional(),
 });
 export type Generator = z.infer<typeof generatorSchema>;
 

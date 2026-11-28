@@ -1,0 +1,15 @@
+{
+  "cases": [
+    { "name": "13 = 8 + 4 + 1", "category": "normal", "input": [13], "expected": [1, 1, 0, 1] },
+    { "name": "10 = 8 + 2", "category": "normal", "input": [10], "expected": [1, 0, 1, 0] },
+    { "name": "a power of two", "category": "normal", "input": [16], "expected": [1, 0, 0, 0, 0] },
+    { "name": "zero has the single digit 0", "category": "empty", "input": [0], "expected": [0] },
+    { "name": "one", "category": "single", "input": [1], "expected": [1] },
+    { "name": "every digit is 1", "category": "duplicates", "input": [255], "expected": [1, 1, 1, 1, 1, 1, 1, 1] },
+    { "name": "largest int", "category": "large", "input": [2147483647], "expected": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
+    { "name": "a random large number", "category": "large", "generate": { "gen": "random-int", "n": 1, "seed": 91, "min": 1000000000, "max": 2147483647 } }
+  ],
+  "notApplicable": [
+    { "category": "negative", "reason": "This lesson covers numbers 0 and above. Computers store negative numbers in a different way (two's complement), which the bit manipulation lesson explains." }
+  ]
+}

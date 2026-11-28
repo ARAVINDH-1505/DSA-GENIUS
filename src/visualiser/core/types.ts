@@ -79,6 +79,8 @@ export interface TracerDef<I = unknown> {
   spaceLabel: string;
   inputLabel: string;
   inputHelp: string;
+  /** True if the input is several lines of text (for programs that read input). */
+  multiline?: boolean;
   samples: { label: string; input: string }[];
   parse(text: string): ParseResult<I>;
   run(input: I, rec: Recorder): unknown;

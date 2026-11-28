@@ -1,0 +1,52 @@
+{
+  "id": "pair-sums",
+  "title": "Add pairs until the end",
+  "difficulty": "medium",
+  "lesson": "input-output",
+  "statement": "Write a whole program. Each line of the input has two whole numbers a and b. You are not told how many lines there are. Keep reading until the input ends. For each line, print a + b on its own line. If the input is empty, print nothing.",
+  "examples": [
+    { "input": "1 2\n10 20\n-5 5", "output": "3\n30\n0", "explain": "One answer per pair, in the same order." },
+    { "input": "(empty)", "output": "(nothing)", "explain": "With no pairs, there is nothing to print." }
+  ],
+  "constraints": ["Up to 100000 lines.", "-2000000000 ≤ a, b ≤ 2000000000, so a + b may not fit in a 32-bit int."],
+  "clues": ["read until the end of input", "no count given", "sums can be large"],
+  "hints": [
+    "You do not know how many lines there are. How does each language tell you that the input has ended?",
+    "C: scanf returns how many values it read, so stop when it is not 2. Java: readLine() returns null at the end. Python and JavaScript: read everything at once and walk through the words two at a time.",
+    "Use a long type for a and b, because a + b can be about 4 billion. Collect the answers and print them all at once."
+  ],
+  "walkthrough": {
+    "restate": "For every pair of numbers in the input, print their sum, until the input runs out.",
+    "smallExamples": ["\"4 4\" prints 8.", "\"1 2\\n3 4\" prints 3 then 7."],
+    "edgeCases": ["Empty input.", "No line break after the last line.", "Sums beyond the int limit."],
+    "bruteForce": { "idea": "Read with a slow reader (Scanner in Java) and print each sum with its own print call.", "cost": "O(n) steps, but slow input and output can make 100000 lines too slow." },
+    "wastedWork": "Each separate input or output call has a fixed cost that adds up over many lines.",
+    "pattern": "Read until the end of input, with fast input and output.",
+    "improveSteps": ["Use the end-of-input signal of your language to stop.", "Use long for the numbers and the sum.", "Collect output and print it once."],
+    "dryRun": [
+      { "step": "Line 1: 1 2", "state": "print 3" },
+      { "step": "Line 2: 10 20", "state": "print 30" },
+      { "step": "Line 3: -5 5", "state": "print 0" },
+      { "step": "End of input", "state": "the read fails, so the loop stops" }
+    ],
+    "testPlan": ["Several pairs.", "Empty input.", "No final line break.", "Very large sums.", "100000 pairs."],
+    "complexity": { "time": "O(n)", "space": "O(n)", "reason": "Each pair is read and added once. Collecting the output takes space for n answers." }
+  },
+  "whyNotOthers": [
+    { "approach": "Read a count first", "reason": "There is no count in this input. The program must notice the end instead." },
+    { "approach": "Use int for a and b", "reason": "2000000000 + 2000000000 does not fit in an int, so the answer would be wrong." }
+  ],
+  "spotNextTime": "When the input has no count, loop until your read call reports the end of input.",
+  "program": {
+    "id": "pair-sums",
+    "title": "Add pairs until the end",
+    "kind": "io",
+    "dir": "code",
+    "reference": "io-pair-sums"
+  },
+  "followUps": [
+    "What does scanf return at the end of input?",
+    "What would happen with a line that has only one number?",
+    "Why is building the output first faster in Java?"
+  ]
+}

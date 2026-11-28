@@ -68,6 +68,16 @@
     { "id": "off-by-one", "term": "off-by-one error", "aliases": ["off-by-one"], "short": "A bug where a loop runs one time too many or one time too few.", "seeAlso": ["loop"] },
     { "id": "visualiser", "term": "visualiser", "aliases": ["visualizer"], "short": "A tool on this site that shows an algorithm step by step as a picture.", "seeAlso": ["algorithm"] },
     { "id": "spaced-revision", "term": "spaced revision", "aliases": ["spaced repetition"], "short": "Reviewing a topic again after longer and longer gaps, so you remember it better.", "seeAlso": [] },
-    { "id": "streak", "term": "streak", "aliases": [], "short": "The number of days in a row on which you practised.", "seeAlso": [] }
+    { "id": "streak", "term": "streak", "aliases": [], "short": "The number of days in a row on which you practised.", "seeAlso": [] },
+    { "id": "binary", "term": "binary", "aliases": ["base 2"], "short": "A way of writing numbers with only the digits 0 and 1. Computers store data this way.", "seeAlso": ["bit", "decimal"] },
+    { "id": "decimal", "term": "decimal", "aliases": ["base 10"], "short": "The usual way of writing numbers, with the digits 0 to 9.", "seeAlso": ["binary"] },
+    { "id": "integer", "term": "integer", "aliases": ["integers"], "short": "A whole number with no fraction, such as -3, 0, or 42.", "seeAlso": ["data-type", "overflow"] },
+    { "id": "data-type", "term": "data type", "aliases": ["data types"], "short": "The kind of value a variable holds, such as a whole number or text. It also fixes how much memory the value uses.", "seeAlso": ["variable", "integer"] },
+    { "id": "compiler", "term": "compiler", "aliases": ["compilers", "compile", "compiled"], "short": "A program that turns code, such as C or Java, into a form the computer can run.", "seeAlso": ["syntax"] },
+    { "id": "syntax", "term": "syntax", "aliases": [], "short": "The spelling and grammar rules of a programming language.", "seeAlso": ["compiler"] },
+    { "id": "standard-input", "term": "standard input", "aliases": ["stdin"], "short": "The text a program reads, usually typed by a person or given by a test system.", "seeAlso": ["standard-output", "token"] },
+    { "id": "standard-output", "term": "standard output", "aliases": ["stdout"], "short": "The text a program prints.", "seeAlso": ["standard-input"] },
+    { "id": "token", "term": "token", "aliases": ["tokens"], "short": "One word of the input, such as a number. You get tokens by splitting the text at spaces and line breaks.", "seeAlso": ["standard-input"] },
+    { "id": "hash-set", "term": "hash set", "aliases": ["hash sets"], "short": "A structure that stores values with no repeats and checks if a value is there quickly, on average.", "seeAlso": ["hash-map"] }
   ]
 }

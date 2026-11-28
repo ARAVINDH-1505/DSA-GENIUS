@@ -1,0 +1,97 @@
+{
+  "id": "syntax-side-by-side",
+  "group": "01-foundations",
+  "title": "C, Java, and Python Side by Side",
+  "level": "basic",
+  "prerequisites": [],
+  "terms": ["syntax", "variable", "data-type", "integer", "array", "loop", "function", "compiler", "overflow", "modulo"],
+  "visualisers": [
+    { "tracer": "sum-array", "title": "Add up a list (the same idea in every language)", "program": "sum", "defaultInput": "4, 7, 1, 3" }
+  ],
+  "programs": [
+    {
+      "id": "sum",
+      "title": "Add up a list",
+      "dir": "code/sum",
+      "signature": { "name": "sumArray", "params": [{ "name": "nums", "type": "int[]" }], "returns": "long" },
+      "reference": "sum-array"
+    }
+  ],
+  "complexity": [
+    {
+      "label": "Add up a list",
+      "time": { "best": "O(n)", "average": "O(n)", "worst": "O(n)" },
+      "space": "O(1)",
+      "timeReason": "The loop visits each of the n values once and does one addition.",
+      "spaceReason": "Only the total and the loop variable are kept, whatever the size of the list."
+    }
+  ],
+  "mistakes": [
+    { "mistake": "Forgetting the semicolon at the end of a line in C or Java.", "fix": "Every statement in C and Java ends with ;. Python does not use them." },
+    { "mistake": "Mixing tabs and spaces in Python.", "fix": "Use 4 spaces for each level of indentation, and set your editor to insert spaces." },
+    { "mistake": "Writing len(a) in Java or a.length in Python.", "fix": "Java uses a.length (no brackets) for arrays. Python uses len(a). In C, pass the length yourself." },
+    { "mistake": "Using / for whole-number division in Python 3 or JavaScript.", "fix": "In Python use //. In JavaScript use Math.floor(a / b) for positive numbers." },
+    { "mistake": "Testing odd numbers with x % 2 == 1.", "fix": "For negative x this gives -1 in C, Java, and JavaScript. Test x % 2 != 0 instead, or compare with 0." }
+  ],
+  "edgeCases": [
+    { "input": "[]", "expected": "0", "why": "The loop never runs, so the total stays at its start value." },
+    { "input": "[9]", "expected": "9", "why": "One trip through the loop." },
+    { "input": "[5, -2, 8, -11]", "expected": "0", "why": "Negative values reduce the total." },
+    { "input": "100000 copies of 2000000000", "expected": "200000000000000", "why": "The total is far beyond an int, so C needs long long and Java needs long." }
+  ],
+  "patterns": [
+    { "name": "Accumulator", "clue": "You need one value built from every item, such as a sum, a count, or a maximum.", "example": "Start total at 0, then add each item." },
+    { "name": "Two pointers from both ends", "clue": "The first item pairs with the last, the second with the second last.", "example": "Reverse a list in place." },
+    { "name": "Wrap around with the remainder", "clue": "Positions move in a circle.", "example": "Rotate a list by k places with (i + k) % n." }
+  ],
+  "problems": {
+    "easy": ["count-evens"],
+    "medium": ["reverse-list"],
+    "hard": ["rotate-right"]
+  },
+  "quiz": [
+    {
+      "q": "How do you get the length of an array a in Java?",
+      "options": ["len(a)", "a.length", "a.size()", "length(a)"],
+      "answer": 1,
+      "why": "Java arrays have a length field: a.length. Lists in Java use a.size()."
+    },
+    {
+      "q": "What is -7 % 2 in Python?",
+      "options": ["-1", "1", "0", "-3"],
+      "answer": 1,
+      "why": "Python's % gives a result with the same sign as the divisor (2), so -7 % 2 is 1. C and Java give -1."
+    },
+    {
+      "q": "Why does the C function take the length as an extra parameter?",
+      "options": ["C is slow", "A C array does not store its own length", "It is optional", "To save memory"],
+      "answer": 1,
+      "why": "In C, an array passed to a function becomes a pointer to its first item. The length is lost, so you pass it in."
+    },
+    {
+      "q": "In Java, which type should hold the sum of 100000 values that are each up to 2000000000?",
+      "options": ["int", "short", "long", "char"],
+      "answer": 2,
+      "why": "The sum can reach 2 × 10^14, far beyond the int limit of about 2.1 × 10^9. A long holds it."
+    },
+    {
+      "q": "What shows where a block of code ends in Python?",
+      "options": ["A closing brace }", "A semicolon", "The indentation going back", "The word end"],
+      "answer": 2,
+      "why": "Python uses indentation. When the lines go back to the outer level, the block has ended."
+    }
+  ],
+  "summary": [
+    "C, Java, and Python share the same ideas: variables, conditions, loops, and functions.",
+    "C and Java write a data type for each variable and use braces. Python uses indentation and no types.",
+    "A C array does not know its length, Java uses a.length, and Python uses len(a).",
+    "Use long (C: long long) for big sums. Python whole numbers never overflow.",
+    "Watch the language traps: / and // for division, and % with negative numbers."
+  ],
+  "cheatSheet": [
+    "length: C pass n · Java a.length · Python len(a)",
+    "big int: C long long · Java long · Python int",
+    "whole division: C/Java 7/2 = 3 · Python 7//2 = 3",
+    "even test that works everywhere: x % 2 == 0"
+  ]
+}

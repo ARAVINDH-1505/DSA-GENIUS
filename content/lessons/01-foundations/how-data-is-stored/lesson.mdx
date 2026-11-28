@@ -1,0 +1,50 @@
+## Real-life example
+
+Think of a row of light switches on a wall. Each switch is either off or on. Nothing in between.
+
+With one switch you can show 2 patterns. With two switches you can show 4 patterns: off-off, off-on, on-off, on-on. Every new switch doubles the number of patterns.
+A computer works the same way. Deep inside, it stores everything as tiny switches that are off (0) or on (1).
+
+## Simple definition
+
+A computer stores data as bits. A bit is a single 0 or 1. Eight bits make one byte.
+
+Numbers are stored in binary, which means base 2. In our usual decimal system, each place is worth 10 times the place to its right: ones, tens, hundreds. In binary, each place is worth 2 times the place to its right: ones, twos, fours, eights.
+
+So 13 in binary is 1101, because 13 = 8 + 4 + 0 + 1.
+
+## Why it exists
+
+Switches that are only off or on are simple, small, fast, and reliable. That is why computers use binary.
+
+Knowing this helps you in DSA every day:
+
+- A data type has a fixed number of bits. A 32-bit int holds values up to 2147483647. Going past that causes overflow.
+- Memory is a long row of bytes, and each byte has an address. This is why arrays are fast: item i sits at a fixed distance from the start.
+- Many clever tricks, such as checking if a number is even, work directly on the bits.
+
+## Visual explanation
+
+Each binary place is worth double the place to its right. Here is 13:
+
+| Place value | 8 | 4 | 2 | 1 |
+|---|---|---|---|---|
+| Binary digit | 1 | 1 | 0 | 1 |
+| Adds | 8 | 4 | 0 | 1 |
+
+To turn a decimal number into binary, divide by 2 again and again. Each remainder is the next digit, starting from the right.
+
+| Step | n | n ÷ 2 | Remainder |
+|---|---|---|---|
+| 1 | 13 | 6 | 1 |
+| 2 | 6 | 3 | 0 |
+| 3 | 3 | 1 | 1 |
+| 4 | 1 | 0 | 1 |
+
+Read the remainders from the bottom up: 1101. The animation below shows these steps one at a time.
+
+<ArrayFigure values="1, 1, 0, 1" from="0" to="3" label="13 in binary" />
+
+<Callout kind="note">
+How many values fit in k bits? Exactly 2 to the power k. So 8 bits (one byte) hold 256 different values, from 0 to 255.
+</Callout>

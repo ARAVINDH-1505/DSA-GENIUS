@@ -7,12 +7,12 @@
  * - JavaScript: a new small worker for every run.
  * - C and Java: sent to a Judge0 server, only if the student turned it on in Settings.
  */
-import type { Language } from "@/content/lessonSchema";
+import { normaliseOutput, type Language } from "@/content/lessonSchema";
 import { pythonDriver } from "@/lib/algo/drivers";
 import { withBase } from "@/lib/basePath";
 import { combineC, combineJava } from "./combine";
 import { listLanguages, pickLanguage, runOnJudge0, type Judge0Config, type Judge0Language } from "./judge0";
-import { MAX_OUTPUT_CHARS, TIME_LIMIT_MS, compareLines, type RunResult, type TestSpec } from "./types";
+import { MAX_OUTPUT_CHARS, TIME_LIMIT_MS, compareLines, type CaseResult, type RunResult, type TestSpec } from "./types";
 
 export type RunRequest = { language: Language; code: string; stdin?: string; tests?: TestSpec };
 export type RunHooks = { onOutput?: (stream: "stdout" | "stderr", text: string) => void; onStatus?: (text: string) => void };
@@ -133,7 +133,7 @@ async function runPython(req: RunRequest, hooks: RunHooks, signal?: AbortSignal)
     return { status: "error", stdout: "", stderr: (e as Error).message, ms: 0 };
   }
   hooks.onStatus?.("Running…");
-  if (req.tests) {
+  if (req.tests?.kind === "function") {
     const inputText = `${req.tests.cases.length}\n${req.tests.cases.map((c) => c.stdin).join("\n")}\n`;
     const driver = pythonDriver(req.tests.signature, "/home/pyodide/work", { inputText, resultFile: "/home/pyodide/work/result.txt", catchErrors: true });
     const { result, lines } = await runInWorker(w, { type: "run", mode: "tests", code: req.code, driver }, TIME_LIMIT_MS.python, hooks, signal, stopPython);
@@ -148,9 +148,10 @@ async function runPython(req: RunRequest, hooks: RunHooks, signal?: AbortSignal)
 async function runJs(req: RunRequest, hooks: RunHooks, signal?: AbortSignal): Promise<RunResult> {
   hooks.onStatus?.("Running…");
   const w = new Worker(withBase("/runner/js-worker.mjs"), { type: "module" });
-  const message = req.tests
-    ? { mode: "tests", code: req.code, signature: req.tests.signature, cases: req.tests.cases.map((c) => ({ input: c.input })) }
-    : { mode: "script", code: req.code, stdin: req.stdin ?? "" };
+  const message =
+    req.tests?.kind === "function"
+      ? { mode: "tests", code: req.code, signature: req.tests.signature, cases: req.tests.cases.map((c) => ({ input: c.input })) }
+      : { mode: "script", code: req.code, stdin: req.stdin ?? "" };
   try {
     const { result, lines } = await runInWorker(w, message, TIME_LIMIT_MS.js, hooks, signal, () => w.terminate());
     return lines && req.tests ? { ...result, cases: compareLines(req.tests.cases, lines) } : result;
@@ -175,12 +176,19 @@ async function runOnServer(req: RunRequest, cfg: Judge0Config, hooks: RunHooks, 
     const picked = pickLanguage(list, lang);
     if (!picked) return { status: "error", stdout: "", stderr: `The code-run server has no ${lang === "c" ? "C (GCC)" : "Java (OpenJDK)"} compiler.`, ms: 0 };
 
-    const source = req.tests ? (lang === "c" ? combineC(req.code, req.tests.signature) : combineJava(req.code, req.tests.signature)) : req.code;
-    const stdin = req.tests ? `${req.tests.cases.length}\n${req.tests.cases.map((c) => c.stdin).join("\n")}\n` : req.stdin ?? "";
+    const fnTests = req.tests?.kind === "function" ? req.tests : null;
+    const source = fnTests
+      ? lang === "c"
+        ? combineC(req.code, fnTests.signature)
+        : combineJava(req.code, fnTests.signature)
+      : lang === "java"
+        ? javaAsMain(req.code)
+        : req.code;
+    const stdin = fnTests ? `${fnTests.cases.length}\n${fnTests.cases.map((c) => c.stdin).join("\n")}\n` : req.stdin ?? "";
     hooks.onStatus?.(`Sending your code to the code-run server (${picked.name})…`);
     const result = await runOnJudge0(cfg, picked.id, source, stdin, { signal, timeoutMs: TIME_LIMIT_MS[lang] });
-    if (req.tests && result.status === "ok") {
-      return { ...result, stdout: "", cases: compareLines(req.tests.cases, result.stdout.replace(/\n$/, "").split("\n")) };
+    if (fnTests && result.status === "ok") {
+      return { ...result, stdout: "", cases: compareLines(fnTests.cases, result.stdout.replace(/\n$/, "").split("\n")) };
     }
     return result;
   } catch (e) {
@@ -189,9 +197,54 @@ async function runOnServer(req: RunRequest, cfg: Judge0Config, hooks: RunHooks, 
   }
 }
 
+/**
+ * A code-run server runs Java from a class named Main. A whole program written with
+ * "public class Solution" is renamed, so the same code works here and in the site's tests.
+ */
+export function javaAsMain(code: string): string {
+  if (/\bpublic\s+class\s+Main\b/.test(code)) return code;
+  return code.replace(/\bpublic\s+(final\s+)?class\s+Solution\b/, "public class Main");
+}
+
+// ---------- Whole programs ("io"): run once per test case ----------
+
+type Judge0Setting = (Judge0Config & { enabled: boolean }) | null;
+
+async function runIoTests(
+  req: RunRequest,
+  tests: Extract<TestSpec, { kind: "io" }>,
+  judge0: Judge0Setting,
+  hooks: RunHooks,
+  signal?: AbortSignal,
+): Promise<RunResult> {
+  const cases: CaseResult[] = [];
+  let ms = 0;
+  let stderr = "";
+  let status: RunResult["status"] = "ok";
+  for (let i = 0; i < tests.cases.length; i++) {
+    const c = tests.cases[i]!;
+    hooks.onStatus?.(`Running test ${i + 1} of ${tests.cases.length}…`);
+    const r = await runCode({ language: req.language, code: req.code, stdin: c.stdin }, judge0, { onStatus: hooks.onStatus }, signal);
+    ms += r.ms;
+    const got = r.status === "ok" ? normaliseOutput(r.stdout) : `(${r.status === "timeout" ? "time limit" : r.status})`;
+    cases.push({ name: c.name, category: c.category, passed: r.status === "ok" && got === c.expected, expected: c.expected, got });
+    if (r.status !== "ok") {
+      // Show the first error and stop: the same error would usually repeat in every test.
+      stderr = r.stderr;
+      status = r.status;
+      for (const rest of tests.cases.slice(i + 1)) {
+        cases.push({ name: rest.name, category: rest.category, passed: false, expected: rest.expected, got: "(not run)" });
+      }
+      break;
+    }
+  }
+  return { status, stdout: "", stderr, ms, cases };
+}
+
 // ---------- Entry point ----------
 
-export async function runCode(req: RunRequest, judge0: (Judge0Config & { enabled: boolean }) | null, hooks: RunHooks = {}, signal?: AbortSignal): Promise<RunResult> {
+export async function runCode(req: RunRequest, judge0: Judge0Setting, hooks: RunHooks = {}, signal?: AbortSignal): Promise<RunResult> {
+  if (req.tests?.kind === "io") return runIoTests(req, req.tests, judge0, hooks, signal);
   switch (req.language) {
     case "python":
       return runPython(req, hooks, signal);

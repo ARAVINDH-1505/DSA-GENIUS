@@ -1,0 +1,11 @@
+{
+  "cases": [
+    { "name": "odd length", "category": "normal", "input": [[1, 2, 3, 4, 5]], "expected": [5, 4, 3, 2, 1] },
+    { "name": "even length", "category": "normal", "input": [[1, 2, 3, 4]], "expected": [4, 3, 2, 1] },
+    { "name": "empty list", "category": "empty", "input": [[]], "expected": [] },
+    { "name": "one value", "category": "single", "input": [[9]], "expected": [9] },
+    { "name": "a palindrome stays the same", "category": "duplicates", "input": [[1, 2, 2, 1]], "expected": [1, 2, 2, 1] },
+    { "name": "negative values", "category": "negative", "input": [[-1, 0, -2]], "expected": [-2, 0, -1] },
+    { "name": "100000 random values", "category": "large", "generate": { "gen": "random-int-array", "n": 100000, "seed": 121, "min": -1000000000, "max": 1000000000 } }
+  ]
+}

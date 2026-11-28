@@ -1,0 +1,63 @@
+{
+  "id": "rotate-right",
+  "title": "Rotate a list",
+  "difficulty": "hard",
+  "lesson": "syntax-side-by-side",
+  "statement": "You get a list of whole numbers and a whole number k. Move every value k places to the right. A value that falls off the end comes back at the start. If k is negative, move values to the left instead. k can be much bigger than the length. Return the new list.",
+  "examples": [
+    { "input": "nums = [1, 2, 3, 4, 5], k = 2", "output": "[4, 5, 1, 2, 3]", "explain": "4 and 5 fall off the end and come back at the start." },
+    { "input": "nums = [1, 2, 3, 4, 5], k = -1", "output": "[2, 3, 4, 5, 1]", "explain": "A negative k moves everything one place to the left." }
+  ],
+  "constraints": ["0 ≤ length ≤ 100000", "k is any 32-bit int, including the smallest one, -2147483648."],
+  "clues": ["wrap around", "k can be large or negative", "remainder"],
+  "hints": [
+    "Moving by k is the same as moving by k plus any multiple of the length. Which small move is it equal to?",
+    "Reduce k to a shift from 0 to n − 1 using the remainder. Be careful: % gives a negative answer for a negative k in C, Java, and JavaScript.",
+    "shift = ((k % n) + n) % n (or Math.floorMod in Java, or k % n in Python). Then the value at i goes to (i + shift) % n."
+  ],
+  "walkthrough": {
+    "restate": "Shift the list in a circle by k places, where a negative k means the other way.",
+    "smallExamples": ["[1, 2, 3], k = 1 gives [3, 1, 2].", "[1, 2, 3], k = 3 gives [1, 2, 3]."],
+    "edgeCases": ["Empty list: the length is 0, so do not divide by it.", "k = 0.", "k much bigger than n.", "Negative k, including the smallest int."],
+    "bruteForce": { "idea": "Move the whole list by one place, k times.", "cost": "O(n × |k|) time. With k near two billion this never finishes." },
+    "wastedWork": "Moving by n places brings everything back where it started, so all full turns are wasted.",
+    "pattern": "Use the remainder (modulo) to wrap around, and fix its sign.",
+    "improveSteps": [
+      "Reduce k to a shift between 0 and n − 1.",
+      "Fix negative remainders by adding n and taking % again.",
+      "Place each value directly at (i + shift) % n."
+    ],
+    "dryRun": [
+      { "step": "n = 5, k = -1", "state": "k % n = -1 in C/Java/JS. (-1 + 5) % 5 = 4. shift = 4" },
+      { "step": "i = 0", "state": "value 1 goes to (0 + 4) % 5 = 4" },
+      { "step": "i = 1", "state": "value 2 goes to (1 + 4) % 5 = 0" },
+      { "step": "Result", "state": "[2, 3, 4, 5, 1]" }
+    ],
+    "testPlan": ["Normal shift.", "k bigger than n.", "k = 0.", "Negative k.", "Smallest int as k.", "Empty list."],
+    "complexity": { "time": "O(n)", "space": "O(n)", "reason": "Each value is placed once in a new list of size n." }
+  },
+  "whyNotOthers": [
+    { "approach": "Use k % n without fixing the sign", "reason": "In C, Java, and JavaScript, -1 % 5 is -1, and a negative index breaks the code." },
+    { "approach": "Use -k to turn a left move into a right move", "reason": "For k = -2147483648, -k does not fit in an int and overflows in C and Java." }
+  ],
+  "spotNextTime": "When something wraps around in a circle, think of the remainder, and always check what % does with negative numbers in your language.",
+  "program": {
+    "id": "rotate-right",
+    "title": "Rotate a list",
+    "dir": "code",
+    "signature": {
+      "name": "rotateRight",
+      "params": [
+        { "name": "nums", "type": "int[]" },
+        { "name": "k", "type": "int" }
+      ],
+      "returns": "int[]"
+    },
+    "reference": "rotate-right"
+  },
+  "followUps": [
+    "Can you rotate in place with O(1) extra space? (Hint: reverse the whole list, then reverse two parts.)",
+    "Why does -k overflow for the smallest int?",
+    "What does Math.floorMod do differently from %?"
+  ]
+}

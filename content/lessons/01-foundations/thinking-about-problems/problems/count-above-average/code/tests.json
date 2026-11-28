@@ -1,0 +1,12 @@
+{
+  "cases": [
+    { "name": "average is 2.5", "category": "normal", "input": [[1, 2, 3, 4]], "expected": 2 },
+    { "name": "one big value pulls the average up", "category": "normal", "input": [[1, 1, 1, 100]], "expected": 1 },
+    { "name": "empty list", "category": "empty", "input": [[]], "expected": 0 },
+    { "name": "one value equals the average", "category": "single", "input": [[7]], "expected": 0 },
+    { "name": "all equal: nobody is above", "category": "duplicates", "input": [[5, 5, 5]], "expected": 0 },
+    { "name": "average -1.5 (integer division would give -1)", "category": "negative", "input": [[-1, -2]], "expected": 1 },
+    { "name": "mixed signs", "category": "negative", "input": [[-3, -1, 2]], "expected": 1 },
+    { "name": "100000 values up to one billion", "category": "large", "generate": { "gen": "random-int-array", "n": 100000, "seed": 61, "min": -1000000000, "max": 1000000000 } }
+  ]
+}

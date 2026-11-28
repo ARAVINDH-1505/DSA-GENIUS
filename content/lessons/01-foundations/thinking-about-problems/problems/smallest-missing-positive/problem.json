@@ -1,0 +1,58 @@
+{
+  "id": "smallest-missing-positive",
+  "title": "The smallest missing positive number",
+  "difficulty": "hard",
+  "lesson": "thinking-about-problems",
+  "statement": "You get a list of whole numbers. It may hold negative numbers, zero, repeats, and very large numbers. Find the smallest positive whole number (1, 2, 3, and so on) that does not appear in the list.",
+  "examples": [
+    { "input": "nums = [3, 4, -1, 1]", "output": "2", "explain": "1 is there, but 2 is not." },
+    { "input": "nums = [1, 2, 0]", "output": "3", "explain": "1 and 2 are there, so the answer is 3." },
+    { "input": "nums = [7, 8, 9]", "output": "1", "explain": "1 is not there, so the answer is 1." }
+  ],
+  "constraints": ["0 ≤ length ≤ 100000", "Each value fits in a 32-bit int."],
+  "clues": ["smallest missing", "positive", "values can be huge"],
+  "hints": [
+    "Think about the largest possible answer. If the list has n values, how big can the answer be?",
+    "The answer is always between 1 and n + 1. So only the values 1 to n matter. You can track them with a simple true/false array of size n + 2.",
+    "Mark present[x] = true for every x with 1 ≤ x ≤ n. Then start at 1 and move up until you find an index that is not marked."
+  ],
+  "walkthrough": {
+    "restate": "Find the first number in 1, 2, 3, ... that is not in the list.",
+    "smallExamples": ["[3, 4, -1, 1] gives 2.", "[1, 2, 3] gives 4."],
+    "edgeCases": ["Empty list gives 1.", "Only negative values give 1.", "Exactly 1 to n gives n + 1.", "Repeats do not change the answer."],
+    "bruteForce": { "idea": "Try 1, then 2, then 3, and so on. For each one, scan the whole list to see if it is there.", "cost": "O(n²) time in the worst case, O(1) space." },
+    "wastedWork": "Each try scans the whole list again. Also, huge values can never be the answer, but the brute force still looks at them every time.",
+    "pattern": "Limit the range of possible answers, then use a direct-index true/false table.",
+    "improveSteps": [
+      "Notice that the answer is at most n + 1, because n values can fill at most the numbers 1 to n.",
+      "Make a true/false array for 1 to n.",
+      "Mark the values that are in range. Ignore the others.",
+      "Walk up from 1 to the first unmarked number."
+    ],
+    "dryRun": [
+      { "step": "n = 4", "state": "present has places 0 to 5" },
+      { "step": "Mark 3, 4, 1", "state": "-1 is skipped" },
+      { "step": "Check 1", "state": "marked, go on" },
+      { "step": "Check 2", "state": "not marked, answer = 2" }
+    ],
+    "testPlan": ["A gap in the middle.", "No gap: answer n + 1.", "Empty list.", "Only negatives.", "Large shuffled 1 to n."],
+    "complexity": { "time": "O(n)", "space": "O(n)", "reason": "One pass to mark, and at most n + 1 steps to find the gap. The table has n + 2 places." }
+  },
+  "whyNotOthers": [
+    { "approach": "Sort the list and scan it", "reason": "It works, but sorting costs O(n log n), and repeats and negatives make the scan easy to get wrong." },
+    { "approach": "A table as big as the largest value", "reason": "Values can be about two billion, so the table would be far too large. Only 1 to n can matter." }
+  ],
+  "spotNextTime": "When the answer is a small whole number, ask: what is the largest the answer can be? A small range means you can use a direct-index table.",
+  "program": {
+    "id": "smallest-missing-positive",
+    "title": "The smallest missing positive number",
+    "dir": "code",
+    "signature": { "name": "smallestMissingPositive", "params": [{ "name": "nums", "type": "int[]" }], "returns": "int" },
+    "reference": "smallest-missing-positive"
+  },
+  "followUps": [
+    "Can you do it with O(1) extra space by reusing the input array?",
+    "Why is the answer never bigger than n + 1?",
+    "What changes if the list is already sorted?"
+  ]
+}

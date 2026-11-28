@@ -30,7 +30,7 @@ import {
 import { listLessonDirs, listProblemDirs, programFiles, programTestsFile } from "../src/content/lessons";
 import { findMarkers } from "../src/lib/algo/markers";
 import { TRACERS } from "../src/visualiser/registry";
-import { REFERENCES } from "./algo-tests/references";
+import { IO_REFERENCES, REFERENCES } from "./algo-tests/references";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const CONTENT = path.join(ROOT, "content");
@@ -147,7 +147,8 @@ function checkProgram(where: string, baseDir: string, program: Program) {
   for (const lang of LANGUAGES) {
     if (!fs.existsSync(files[lang])) fail(where, `program "${program.id}" is missing ${path.relative(CONTENT, files[lang])}`);
   }
-  if (!REFERENCES[program.reference]) fail(where, `program "${program.id}" uses reference "${program.reference}", which does not exist`);
+  const table = program.kind === "io" ? IO_REFERENCES : REFERENCES;
+  if (!table[program.reference]) fail(where, `program "${program.id}" uses reference "${program.reference}", which does not exist`);
   const testsPath = programTestsFile(baseDir, program);
   if (!fs.existsSync(testsPath)) {
     fail(where, `program "${program.id}" has no tests.json`);

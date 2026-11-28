@@ -1,0 +1,52 @@
+{
+  "id": "reverse-print",
+  "title": "Print it backwards",
+  "difficulty": "easy",
+  "lesson": "input-output",
+  "statement": "Write a whole program. The input starts with a number n. Then come n whole numbers, on one line or on many lines. Print the n numbers in reverse order, on one line, with one space between them. If n is 0, print an empty line.",
+  "examples": [
+    { "input": "5\n1 2 3 4 5", "output": "5 4 3 2 1", "explain": "The last number is printed first." },
+    { "input": "3\n7\n8\n9", "output": "9 8 7", "explain": "The numbers can be on separate lines. Read them as words, so line breaks do not matter." }
+  ],
+  "constraints": ["0 ≤ n ≤ 200000", "Each number fits in a 32-bit int.", "Spaces at the end of a line do not matter."],
+  "clues": ["read n, then n numbers", "print on one line", "reverse order"],
+  "hints": [
+    "You cannot print the last number until you have read it. So what must you do with the numbers first?",
+    "Read all the numbers into a list. Then print the list from the end to the start.",
+    "Read every word of the input, take the n words after the first, reverse them, and join them with single spaces."
+  ],
+  "walkthrough": {
+    "restate": "Read n numbers and print them back to front on one line.",
+    "smallExamples": ["\"2\\n4 5\" prints \"5 4\".", "\"0\" prints an empty line."],
+    "edgeCases": ["n = 0.", "Numbers spread over many lines.", "200000 numbers, where slow reading or printing can time out."],
+    "bruteForce": { "idea": "Read the numbers one at a time with a slow reader, such as Scanner in Java or input() in Python. Store them. Then print each one with its own print call.", "cost": "O(n) steps, but each slow read or print call can cost a lot, so 200000 numbers may be too slow." },
+    "wastedWork": "Each separate read or print call has a fixed cost. Doing it hundreds of thousands of times adds up.",
+    "pattern": "Read all input at once, and build the output before printing it once.",
+    "improveSteps": ["Read the whole input in one go and split it into words.", "Keep the numbers as words, since we only print them.", "Build one output line and print it once."],
+    "dryRun": [
+      { "step": "Read", "state": "words = [5, 1, 2, 3, 4, 5]" },
+      { "step": "n = 5", "state": "nums = [1, 2, 3, 4, 5]" },
+      { "step": "Reverse", "state": "[5, 4, 3, 2, 1]" },
+      { "step": "Print", "state": "5 4 3 2 1" }
+    ],
+    "testPlan": ["Numbers on one line.", "Numbers on many lines.", "n = 0.", "200000 numbers."],
+    "complexity": { "time": "O(n)", "space": "O(n)", "reason": "Every number is read once and stored once, then printed once." }
+  },
+  "whyNotOthers": [
+    { "approach": "Print each number with its own print call", "reason": "It is correct, but many small prints are slow in Java and Python." },
+    { "approach": "Read one number per line with input()", "reason": "The numbers may share a line, so reading by line breaks the program." }
+  ],
+  "spotNextTime": "If a task has large input or output, read everything at once and print everything at once.",
+  "program": {
+    "id": "reverse-print",
+    "title": "Print it backwards",
+    "kind": "io",
+    "dir": "code",
+    "reference": "io-reverse-print"
+  },
+  "followUps": [
+    "Why does reading all input at once help with speed?",
+    "How would you print each number on its own line instead?",
+    "Could you solve it without storing all the numbers?"
+  ]
+}

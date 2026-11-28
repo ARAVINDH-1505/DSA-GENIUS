@@ -13,7 +13,7 @@ import { CodeTabs } from "@/components/lesson/CodeTabs";
 import { CodeRunner } from "@/components/runner/CodeRunner";
 import { browserTests } from "@/content/browserTests";
 import { LANGUAGES } from "@/content/lessonSchema";
-import { starterCode } from "@/runner/starter";
+import { IO_STARTERS, starterCode } from "@/runner/starter";
 
 type Params = { problem: string };
 
@@ -38,7 +38,11 @@ export default async function ProblemPage({ params }: { params: Promise<Params> 
   const code = await highlightProgram(entry.dir, problem.program);
   const w = problem.walkthrough;
   const tests = browserTests(entry.dir, problem.program);
-  const starters = Object.fromEntries(LANGUAGES.map((l) => [l, starterCode(problem.program.signature, l)])) as Record<(typeof LANGUAGES)[number], string>;
+  const sig = problem.program.signature;
+  const starters =
+    problem.program.kind === "io" || !sig
+      ? IO_STARTERS
+      : (Object.fromEntries(LANGUAGES.map((l) => [l, starterCode(sig, l)])) as Record<(typeof LANGUAGES)[number], string>);
 
   const steps: [string, React.ReactNode][] = [
     ["Restate the problem", <p key="r">{w.restate}</p>],
@@ -136,8 +140,8 @@ export default async function ProblemPage({ params }: { params: Promise<Params> 
           {problem.examples.map((ex, i) => (
             <div key={i} className="rounded-xl border border-line bg-card p-4">
               <p className="text-sm font-semibold">Example {i + 1}</p>
-              <p className="mt-1 font-mono text-sm">Input: {ex.input}</p>
-              <p className="font-mono text-sm">Output: {ex.output}</p>
+              <p className="mt-1 whitespace-pre-wrap font-mono text-sm">Input: {ex.input}</p>
+              <p className="whitespace-pre-wrap font-mono text-sm">Output: {ex.output}</p>
               <p className="mt-1 text-sm text-muted">{ex.explain}</p>
             </div>
           ))}

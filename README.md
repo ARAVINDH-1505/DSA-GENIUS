@@ -8,7 +8,7 @@ A free website that teaches Data Structures and Algorithms (DSA) from zero to in
 
 The full plan is in [docs/PLAN.md](docs/PLAN.md). The rules for contributors are in [CLAUDE.md](CLAUDE.md).
 
-**Current stage: 4 (code runner).** Two full lessons exist (Kadane's algorithm and tree traversals). Students can write and run code on every practice problem and in the Playground.
+**Current stage: 5a (Foundations, part 1).** Six full lessons exist: how to think about problems, how a computer stores data, C/Java/Python side by side, input and output, Kadane's algorithm, and tree traversals. Students can write and run code on every practice problem and in the Playground.
 
 ## Running student code
 
@@ -118,7 +118,7 @@ content/lessons/02-arrays-strings/kadane/
 Steps:
 
 1. Copy an existing lesson folder and change it. The schema is in `src/content/lessonSchema.ts`.
-2. Each program declares its function `signature` (types: `int`, `long`, `bool`, `int[]`, `tree`). The test runner uses it to call the function in every language.
+2. A program is either a function (the default) or a whole program that reads input and prints output (`"kind": "io"`). A function program declares its `signature` (types: `int`, `long`, `bool`, `int[]`, `tree`). The test runner uses it to call the function in every language.
 3. Each program names a `reference` answer in `scripts/algo-tests/references.ts`. Add a new reference there, plus a slow brute-force check in `tests/references.test.ts`.
 4. For an animation, write a tracer in `src/visualiser/tracers/` and add it to `src/visualiser/registry.ts`. Mark each step's line in every code file with a comment like `# @viz:extend` or `// @viz:extend`.
 5. Run `npm run check` and fix every problem it reports.

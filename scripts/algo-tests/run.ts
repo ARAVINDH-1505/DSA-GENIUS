@@ -15,13 +15,13 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { CATEGORIES, testFileSchema, type Language, type Program, type TestFile } from "../../src/content/lessonSchema";
+import { CATEGORIES, normaliseOutput, signatureOf, testFileSchema, type Language, type Program, type TestFile } from "../../src/content/lessonSchema";
 import { listLessonDirs, listProblemDirs, programFiles, programTestsFile } from "../../src/content/lessons";
 import { lessonSchema, problemSchema } from "../../src/content/lessonSchema";
 import { encodeParam, encodeReturn } from "../../src/lib/algo/codec";
 import { cDriver, javaDriver, jsDriver, pythonDriver } from "../../src/lib/algo/drivers";
 import { generate } from "./generators";
-import { REFERENCES } from "./references";
+import { IO_REFERENCES, REFERENCES } from "./references";
 
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const WORK = path.join(ROOT, ".algo-tests");
@@ -131,13 +131,15 @@ function prepare(job: Job): Prepared[] | null {
     if (!covered.has(cat)) failures.push(`${job.where}: no "${cat}" test case and no written reason in notApplicable.`);
   }
 
+  if (job.program.kind === "io") return prepareIo(job, tests);
+
   const reference = REFERENCES[job.program.reference];
   if (!reference) {
     failures.push(`${job.where}: reference "${job.program.reference}" does not exist in references.ts.`);
     return null;
   }
 
-  const sig = job.program.signature;
+  const sig = signatureOf(job.program);
   const out: Prepared[] = [];
   for (const c of tests.cases) {
     try {
@@ -159,6 +161,32 @@ function prepare(job: Job): Prepared[] | null {
         stdin: sig.params.map((p, i) => encodeParam(p.type, input[i])).join("\n"),
         expected: encodeReturn(sig.returns, c.expected ?? refAnswer),
       });
+    } catch (e) {
+      failures.push(`${job.where}: case "${c.name}" ${(e as Error).message}.`);
+    }
+  }
+  return out;
+}
+
+/** "io" programs: the input is the text the program reads, and the answer is the text it prints. */
+function prepareIo(job: Job, tests: TestFile): Prepared[] | null {
+  const reference = IO_REFERENCES[job.program.reference];
+  if (!reference) {
+    failures.push(`${job.where}: reference "${job.program.reference}" does not exist in IO_REFERENCES.`);
+    return null;
+  }
+  const out: Prepared[] = [];
+  for (const c of tests.cases) {
+    try {
+      const input = c.generate ? generate(c.generate) : c.input!;
+      if (input.length !== 1 || typeof input[0] !== "string") throw new Error("must have one input value: the input text");
+      const ref = normaliseOutput(reference(input[0]));
+      if (c.expected !== undefined) {
+        if (typeof c.expected !== "string") throw new Error("expected must be the printed text");
+        const want = normaliseOutput(c.expected);
+        if (want !== ref) throw new Error(`expected output (${short(JSON.stringify(want))}) disagrees with the reference (${short(JSON.stringify(ref))})`);
+      }
+      out.push({ name: c.name, category: c.category, stdin: input[0], expected: ref });
     } catch (e) {
       failures.push(`${job.where}: case "${c.name}" ${(e as Error).message}.`);
     }
@@ -190,7 +218,7 @@ function run(cmd: string, args: string[], stdin: string, cwd: string): RunResult
 
 function runLanguage(lang: Language, job: Job, stdin: string, work: string): RunResult {
   const files = programFiles(job.baseDir, job.program);
-  const sig = job.program.signature;
+  const sig = signatureOf(job.program);
   if (!fs.existsSync(files[lang])) return { ok: false, error: `missing file ${path.relative(ROOT, files[lang])}` };
 
   switch (lang) {
@@ -226,6 +254,64 @@ function runLanguage(lang: Language, job: Job, stdin: string, work: string): Run
   }
 }
 
+// ---------- "io" programs: build once, then run once per case ----------
+
+type Command = { ok: true; cmd: string; args: string[]; cwd: string } | { ok: false; error: string };
+
+function buildIo(lang: Language, job: Job, work: string): Command {
+  const files = programFiles(job.baseDir, job.program);
+  if (!fs.existsSync(files[lang])) return { ok: false, error: `missing file ${path.relative(ROOT, files[lang])}` };
+  switch (lang) {
+    case "python":
+      return { ok: true, cmd: tools.python!, args: ["-X", "utf8", files.python], cwd: work };
+    case "js":
+      return { ok: true, cmd: tools.node, args: [files.js], cwd: work };
+    case "java": {
+      const jdir = path.join(work, "java");
+      fs.mkdirSync(jdir, { recursive: true });
+      fs.copyFileSync(files.java, path.join(jdir, "Solution.java"));
+      const compile = run(tools.javac!, ["-encoding", "UTF-8", "-Xlint:all", "-Werror", "-d", jdir, "Solution.java"], "", jdir);
+      if (!compile.ok) return { ok: false, error: `compile failed: ${compile.error}` };
+      return { ok: true, cmd: tools.java!, args: ["-Xss64m", "-cp", jdir, "Solution"], cwd: jdir };
+    }
+    case "c": {
+      const exe = path.join(work, process.platform === "win32" ? "prog.exe" : "prog");
+      const flags = ["-std=c11", "-O2", "-Wall", "-Wextra", "-Werror", "-o", exe, files.c];
+      if (SANITIZE) flags.unshift("-fsanitize=address,undefined", "-fno-omit-frame-pointer", "-fno-sanitize-recover=all");
+      const compile = run(tools.gcc!, flags, "", work);
+      if (!compile.ok) return { ok: false, error: `compile failed: ${compile.error}` };
+      return { ok: true, cmd: exe, args: [], cwd: work };
+    }
+  }
+}
+
+function runIoJob(job: Job, cases: Prepared[], lang: Language, work: string): number {
+  const built = buildIo(lang, job, work);
+  if (!built.ok) {
+    failures.push(`${job.where} [${lang}]: ${built.error}`);
+    return cases.length;
+  }
+  let bad = 0;
+  for (const c of cases) {
+    const r = spawnSync(built.cmd, built.args, {
+      cwd: built.cwd,
+      input: c.stdin,
+      encoding: "utf8",
+      timeout: TIMEOUT_MS,
+      maxBuffer: 256 * 1024 * 1024,
+      env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1", PYTHONIOENCODING: "utf-8" },
+    });
+    const got = r.error ? `(error: ${r.error.message})` : r.status !== 0 ? `(exit code ${r.status}) ${(r.stderr || "").slice(0, 500)}` : normaliseOutput(r.stdout);
+    if (got !== c.expected) {
+      bad++;
+      failures.push(`${job.where} [${lang}] case "${c.name}" (${c.category}):
+      expected ${short(JSON.stringify(c.expected))}
+      got      ${short(JSON.stringify(got))}`);
+    }
+  }
+  return bad;
+}
+
 // ---------- Main ----------
 
 fs.rmSync(WORK, { recursive: true, force: true });
@@ -245,6 +331,12 @@ for (const job of selected) {
     const work = path.join(WORK, job.where.replace(/[^a-z0-9]+/gi, "_"), lang);
     fs.mkdirSync(work, { recursive: true });
     const started = Date.now();
+    if (job.program.kind === "io") {
+      const bad = runIoJob(job, cases, lang, work);
+      if (bad === 0) passedRuns++;
+      status.push(`${lang}:${bad === 0 ? "ok" : `${bad} failed`} (${Date.now() - started} ms)`);
+      continue;
+    }
     const result = runLanguage(lang, job, stdin, work);
     const ms = Date.now() - started;
     if (!result.ok) {

@@ -7,7 +7,7 @@
  * Messages out: { type: "stdout" | "stderr", text } while running, then
  *               { type: "done", ok, error?, lines? }
  */
-import { formatArgs, runCases } from "./js-harness.mjs";
+import { formatArgs, runCases, toBrowserSource } from "./js-harness.mjs";
 
 /** @param {any} msg */
 const post = (msg) => self.postMessage(msg);
@@ -26,7 +26,12 @@ self.onmessage = async (event) => {
   let next = 0;
   /** @type {any} */ (self).readLine = () => (next < inputLines.length ? inputLines[next++] : null);
 
-  const url = URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
+  // Whole programs read input the Node.js way: readFileSync(0, "utf8").
+  // The browser has no files, so that import is swapped for a small stand-in that returns the input text.
+  /** @type {any} */ (self).__stdinText = String(stdin ?? "");
+  /** @type {any} */ (self).process = { stdout: { write: (/** @type {unknown} */ s) => (post({ type: "stdout", text: String(s) }), true) } };
+  const source = toBrowserSource(code);
+  const url = URL.createObjectURL(new Blob([source], { type: "text/javascript" }));
   try {
     const mod = await import(url);
     if (mode === "tests") {

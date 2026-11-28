@@ -63,6 +63,7 @@ function OneVisualiser({ item, code }: { item: VisualiserItem; code: CodeBundle 
       <InputBox
         label={def.inputLabel}
         help={def.inputHelp}
+        multiline={def.multiline}
         value={input}
         samples={def.samples}
         error={recording.ok ? null : recording.error}

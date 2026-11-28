@@ -1,0 +1,53 @@
+{
+  "id": "count-above-average",
+  "title": "Above the average",
+  "difficulty": "easy",
+  "lesson": "thinking-about-problems",
+  "statement": "You get a list of whole numbers. Count how many of them are strictly bigger than the average of the whole list. The average can have a fraction, such as 2.5. If the list is empty, return 0.",
+  "examples": [
+    { "input": "nums = [1, 2, 3, 4]", "output": "2", "explain": "The average is 10 ÷ 4 = 2.5. Only 3 and 4 are bigger than 2.5." },
+    { "input": "nums = [-1, -2]", "output": "1", "explain": "The average is -1.5. The value -1 is bigger than -1.5." }
+  ],
+  "constraints": ["0 ≤ length ≤ 100000", "-1000000000 ≤ each value ≤ 1000000000", "The sum may not fit in a 32-bit int."],
+  "clues": ["average", "count", "fractions"],
+  "hints": [
+    "Find the total first. Then look at each value again. What do you compare it with?",
+    "Be careful with division. Dividing two whole numbers in C, Java, or JavaScript may cut off the fraction, or turn it into a decimal that is not exact.",
+    "Instead of x > total ÷ n, test x × n > total. Both sides are whole numbers, so nothing is lost."
+  ],
+  "walkthrough": {
+    "restate": "Count the values that are bigger than the mean of the list. A value equal to the mean does not count.",
+    "smallExamples": ["[1, 2, 3, 4]: mean 2.5, answer 2.", "[5, 5, 5]: mean 5, answer 0."],
+    "edgeCases": ["Empty list: there is no mean, so return 0.", "Negative values: the mean may be a negative fraction, such as -1.5.", "Very large values: the sum needs a long type."],
+    "bruteForce": { "idea": "For each value, add up the whole list again to get the mean, then compare.", "cost": "O(n²) time, O(1) space." },
+    "wastedWork": "The total is the same every time. Adding it up again for each value is wasted work.",
+    "pattern": "Compute once, then reuse. Also: avoid division by multiplying both sides.",
+    "improveSteps": ["Add up the list once, in a long variable.", "Walk the list a second time and count values with x × n > total."],
+    "dryRun": [
+      { "step": "Total", "state": "1 + 2 + 3 + 4 = 10, n = 4" },
+      { "step": "x = 1", "state": "4 > 10? no" },
+      { "step": "x = 2", "state": "8 > 10? no" },
+      { "step": "x = 3", "state": "12 > 10? yes, count = 1" },
+      { "step": "x = 4", "state": "16 > 10? yes, count = 2" }
+    ],
+    "testPlan": ["A normal list.", "Empty list.", "All values equal.", "Negative values with a fractional mean.", "Large values that need a long type."],
+    "complexity": { "time": "O(n)", "space": "O(1)", "reason": "Two passes over the list, and only a few numbers are kept." }
+  },
+  "whyNotOthers": [
+    { "approach": "Compute the average with integer division", "reason": "In C and Java, -3 / 2 gives -1, not -1.5. Then [-1, -2] gives 0 instead of 1." },
+    { "approach": "Compute the average as a decimal number", "reason": "It works for small inputs, but decimals are not always exact. Whole-number maths is always exact here." }
+  ],
+  "spotNextTime": "When a problem compares with an average or a ratio, try multiplying both sides so you only use whole numbers.",
+  "program": {
+    "id": "count-above-average",
+    "title": "Above the average",
+    "dir": "code",
+    "signature": { "name": "countAboveAverage", "params": [{ "name": "nums", "type": "int[]" }], "returns": "int" },
+    "reference": "count-above-average"
+  },
+  "followUps": [
+    "Why do we need a long type for the total?",
+    "Can you do it in one pass?",
+    "What changes if the question asks for values at least as big as the average?"
+  ]
+}

@@ -5,6 +5,7 @@
 import type { TracerDef } from "./core/types";
 import { kadaneBruteTracer, kadaneTracer } from "./tracers/kadane";
 import { inorderTracer, levelorderTracer, postorderTracer, preorderTracer } from "./tracers/trees";
+import { dupPairsTracer, dupSortTracer, ioSumMaxTracer, sumArrayTracer, toBinaryTracer } from "./tracers/foundations";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const TRACERS: Record<string, TracerDef<any>> = {
@@ -14,6 +15,11 @@ export const TRACERS: Record<string, TracerDef<any>> = {
   [inorderTracer.id]: inorderTracer,
   [postorderTracer.id]: postorderTracer,
   [levelorderTracer.id]: levelorderTracer,
+  [dupPairsTracer.id]: dupPairsTracer,
+  [dupSortTracer.id]: dupSortTracer,
+  [toBinaryTracer.id]: toBinaryTracer,
+  [sumArrayTracer.id]: sumArrayTracer,
+  [ioSumMaxTracer.id]: ioSumMaxTracer,
 };
 
 export function getTracer(id: string): TracerDef<unknown> | undefined {

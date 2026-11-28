@@ -27,6 +27,44 @@ export function generate(g: Generator): unknown[] {
     case "constant-int-array":
       return [Array.from({ length: g.n }, () => g.value ?? 0)];
 
+    case "random-int":
+      // One whole number between min and max (n is not used).
+      return [randomInt(rand, min, max)];
+
+    case "shuffled-range":
+      // The numbers 1..n in random order: no value appears twice.
+      return [
+        shuffle(
+          Array.from({ length: g.n }, (_, i) => i + 1),
+          rand,
+        ),
+      ];
+
+    case "array-and-int":
+      // A random array and one extra whole number (given as "value").
+      return [Array.from({ length: g.n }, () => randomInt(rand, min, max)), g.value ?? 0];
+
+    // ----- Input text for "io" programs. Each returns [inputText]. -----
+
+    case "io-count-then-numbers": {
+      // First line: n. Second line: n numbers.
+      const nums = Array.from({ length: g.n }, () => randomInt(rand, min, max));
+      return [`${g.n}\n${nums.join(" ")}\n`];
+    }
+
+    case "io-pairs": {
+      // n lines, each with two numbers, until the end of the input.
+      const lines = Array.from({ length: g.n }, () => `${randomInt(rand, min, max)} ${randomInt(rand, min, max)}`);
+      return [`${lines.join("\n")}\n`];
+    }
+
+    case "io-matrix": {
+      // First line: rows and columns. Then one line per row.
+      const cols = g.cols ?? g.n;
+      const rows = Array.from({ length: g.n }, () => Array.from({ length: cols }, () => randomInt(rand, min, max)).join(" "));
+      return [`${g.n} ${cols}\n${rows.join("\n")}\n`];
+    }
+
     case "complete-tree":
       // A complete tree: every level is full except maybe the last. Its height is about log2(n),
       // so recursive solutions do not run out of stack.

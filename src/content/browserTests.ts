@@ -4,7 +4,7 @@
  * Server only (reads files at build time).
  */
 import fs from "node:fs";
-import { testFileSchema, type Program } from "./lessonSchema";
+import { normaliseOutput, testFileSchema, type Program } from "./lessonSchema";
 import { programTestsFile } from "./lessons";
 import { encodeParam, encodeReturn } from "@/lib/algo/codec";
 import type { BrowserTestCase, TestSpec } from "@/runner/types";
@@ -18,7 +18,20 @@ function size(v: unknown): number {
 
 export function browserTests(baseDir: string, program: Program): TestSpec {
   const tests = testFileSchema.parse(JSON.parse(fs.readFileSync(programTestsFile(baseDir, program), "utf8")));
-  const sig = program.signature;
+  const small = tests.cases.filter((c) => c.input !== undefined && c.expected !== undefined && size(c.input) <= MAX_VALUES);
+  if (program.kind === "io") {
+    return {
+      kind: "io",
+      cases: small.map((c) => ({
+        name: c.name,
+        category: c.category,
+        input: c.input!,
+        stdin: String(c.input![0]),
+        expected: normaliseOutput(String(c.expected)),
+      })),
+    };
+  }
+  const sig = program.signature!;
   const cases: BrowserTestCase[] = tests.cases
     .filter((c) => c.input !== undefined && c.expected !== undefined && size(c.input) <= MAX_VALUES)
     .map((c) => ({
@@ -28,5 +41,5 @@ export function browserTests(baseDir: string, program: Program): TestSpec {
       stdin: sig.params.map((p, i) => encodeParam(p.type, c.input![i])).join("\n"),
       expected: encodeReturn(sig.returns, c.expected),
     }));
-  return { signature: sig, cases };
+  return { kind: "function", signature: sig, cases };
 }

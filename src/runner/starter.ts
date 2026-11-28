@@ -160,3 +160,45 @@ public class Main {
 }
 `,
 };
+
+/**
+ * Starter code for a whole program that reads input and prints output ("io" problems).
+ * Each one shows the usual fast way to read all input in that language.
+ */
+export const IO_STARTERS: Record<Language, string> = {
+  python: `import sys
+
+# Read all the input as a list of words (numbers are words too).
+data = sys.stdin.read().split()
+
+# Write your code here. Use print() for the output.
+`,
+  js: `import { readFileSync } from "node:fs";
+
+// Read all the input as a list of words (numbers are words too).
+const data = readFileSync(0, "utf8").split(/\s+/).filter(Boolean);
+
+// Write your code here. Use console.log() for the output.
+`,
+  java: `import java.io.*;
+import java.util.*;
+
+public class Solution {
+    public static void main(String[] args) throws IOException {
+        BufferedReader in = new BufferedReader(new InputStreamReader(System.in));
+        StringBuilder out = new StringBuilder();
+
+        // Write your code here. Read lines with in.readLine().
+
+        System.out.print(out);
+    }
+}
+`,
+  c: `#include <stdio.h>
+
+int main(void) {
+    /* Write your code here. Read numbers with scanf("%d", &x). */
+    return 0;
+}
+`,
+};

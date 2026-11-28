@@ -1,0 +1,52 @@
+{
+  "id": "first-repeat",
+  "title": "The first value to come back",
+  "difficulty": "medium",
+  "lesson": "thinking-about-problems",
+  "statement": "Read a list of whole numbers from left to right. Some values may appear more than once. Find the first moment when you read a value that you have already read before. Return that value inside a list, like [5]. If no value repeats, return an empty list.",
+  "examples": [
+    { "input": "nums = [2, 5, 1, 5, 2]", "output": "[5]", "explain": "Reading left to right: 2, 5, 1, then 5 again. The value 5 comes back first. The second 2 comes later." },
+    { "input": "nums = [1, 2, 3]", "output": "[]", "explain": "No value appears twice." }
+  ],
+  "constraints": ["0 ≤ length ≤ 100000", "-1000000000 ≤ each value ≤ 1000000000"],
+  "clues": ["seen before", "first", "repeat"],
+  "hints": [
+    "Read the list once, from left to right. At each value, what do you need to know to decide if it is a repeat?",
+    "You need to remember every value you have already read, and check new values against them quickly. A hash set does both in about one step.",
+    "Make an empty set. For each value: if it is in the set, return it. Otherwise, add it to the set. After the loop, return an empty list."
+  ],
+  "walkthrough": {
+    "restate": "Find the value whose second copy comes earliest in the list.",
+    "smallExamples": ["[2, 5, 1, 5, 2] gives [5].", "[1, 2, 3, 2, 1] gives [2], even though 1 appeared first."],
+    "edgeCases": ["Empty list gives [].", "One value gives [].", "Three copies of a value: the second copy is the one that counts."],
+    "bruteForce": { "idea": "For each position j, look back at every earlier position i to see if nums[i] equals nums[j]. Return the first j that matches.", "cost": "O(n²) time, O(1) space." },
+    "wastedWork": "For each new value, we scan all earlier values again. The earlier values do not change, so we should remember them in a form that is fast to check.",
+    "pattern": "Seen-before check with a hash set.",
+    "improveSteps": ["Keep a set of values already read.", "Checking and adding take about one step each, on average.", "Return as soon as a value is already in the set."],
+    "dryRun": [
+      { "step": "Read 2", "state": "not seen, set = {2}" },
+      { "step": "Read 5", "state": "not seen, set = {2, 5}" },
+      { "step": "Read 1", "state": "not seen, set = {2, 5, 1}" },
+      { "step": "Read 5", "state": "seen! return [5]" }
+    ],
+    "testPlan": ["A repeat in the middle.", "No repeats.", "Empty list.", "Three copies.", "Large list with no repeats."],
+    "complexity": { "time": "O(n) on average", "space": "O(n)", "reason": "Each value is checked and added once. The set can hold up to n values." }
+  },
+  "whyNotOthers": [
+    { "approach": "Sort the list and look for equal neighbours", "reason": "Sorting loses the original order, so it no longer tells you which repeat came first. The C version fixes this by sorting (value, position) pairs, which costs O(n log n)." },
+    { "approach": "Return the first value that has any copy", "reason": "In [1, 2, 3, 2, 1], the value 1 has a copy, but 2 comes back first." }
+  ],
+  "spotNextTime": "If you need to ask \"have I seen this before?\" while walking through a list, use a hash set.",
+  "program": {
+    "id": "first-repeat",
+    "title": "The first value to come back",
+    "dir": "code",
+    "signature": { "name": "firstRepeat", "params": [{ "name": "nums", "type": "int[]" }], "returns": "int[]" },
+    "reference": "first-repeat"
+  },
+  "followUps": [
+    "What is the extra space cost, and can you avoid it?",
+    "How would you return the position of the repeat instead of the value?",
+    "Why does the C version sort pairs instead of using a set?"
+  ]
+}

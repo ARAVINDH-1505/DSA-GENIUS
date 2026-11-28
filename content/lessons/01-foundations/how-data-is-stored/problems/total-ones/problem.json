@@ -1,0 +1,57 @@
+{
+  "id": "total-ones",
+  "title": "All the ones from 0 to n",
+  "difficulty": "hard",
+  "lesson": "how-data-is-stored",
+  "statement": "You get a whole number n that is 0 or more. Write every number from 0 to n in binary. Return the total number of 1 digits in all of them. The total can be bigger than a 32-bit int can hold.",
+  "examples": [
+    { "input": "n = 5", "output": "7", "explain": "0, 1, 10, 11, 100, 101 have 0 + 1 + 1 + 2 + 1 + 2 = 7 ones." },
+    { "input": "n = 3", "output": "4", "explain": "0, 1, 10, 11 have 0 + 1 + 1 + 2 = 4 ones." }
+  ],
+  "constraints": ["0 ≤ n ≤ 2147483647", "The answer can be about 33 billion, so use a long type."],
+  "clues": ["count over a range", "binary digits", "n is very large"],
+  "hints": [
+    "Counting each number one by one would take about two billion steps for the largest n. Look for a pattern instead.",
+    "Count one digit position at a time. Write 0 to 15 in binary and look down the last column, then the next column. What repeats?",
+    "The digit worth 2^k repeats as 2^k zeros then 2^k ones. For count = n + 1 numbers: add (count ÷ 2^(k+1)) × 2^k for full cycles, plus max(0, count mod 2^(k+1) − 2^k) for the last part."
+  ],
+  "walkthrough": {
+    "restate": "Add up the number of 1 digits over all numbers 0, 1, ..., n.",
+    "smallExamples": ["n = 1: 0 and 1 give 1.", "n = 7: 0 to 7 give 12."],
+    "edgeCases": ["n = 0 gives 0.", "n = largest int gives 33285996544, which needs a long type."],
+    "bruteForce": { "idea": "For each number from 0 to n, count its ones, and add them up.", "cost": "O(n log n) time. For n near two billion this is far too slow." },
+    "wastedWork": "Neighbouring numbers share most of their digits. The brute force counts the same columns again and again.",
+    "pattern": "Count by position instead of by number, using the repeating cycle of each binary digit.",
+    "improveSteps": [
+      "Look at one digit position k at a time.",
+      "In the numbers 0, 1, 2, ..., that digit repeats 2^k zeros, then 2^k ones.",
+      "Count how many full cycles fit in n + 1 numbers, and how many ones the last, unfinished cycle has.",
+      "Add up the counts for every position up to the largest digit of n."
+    ],
+    "dryRun": [
+      { "step": "n = 5, count = 6", "state": "We count positions k = 0, 1, 2" },
+      { "step": "k = 0 (cycle 2)", "state": "3 full cycles × 1 = 3, left over 0. Total 3" },
+      { "step": "k = 1 (cycle 4)", "state": "1 full cycle × 2 = 2, left over 2, max(0, 2 − 2) = 0. Total 5" },
+      { "step": "k = 2 (cycle 8)", "state": "0 full cycles, left over 6, max(0, 6 − 4) = 2. Total 7" }
+    ],
+    "testPlan": ["Small n checked by hand.", "n = 0.", "n = 2^k − 1.", "The largest int, which needs a long type."],
+    "complexity": { "time": "O(log n)", "space": "O(1)", "reason": "There is one step for each binary digit of n, about 31 at most, and only a few numbers are kept." }
+  },
+  "whyNotOthers": [
+    { "approach": "Count ones number by number", "reason": "It is correct but needs about two billion loops for the largest n." },
+    { "approach": "Use int for the total", "reason": "The total for the largest n is 33285996544, which is more than an int can hold." }
+  ],
+  "spotNextTime": "When you must add something up over a huge range of numbers, look for a pattern that repeats, and count whole repeats at once.",
+  "program": {
+    "id": "total-ones",
+    "title": "All the ones from 0 to n",
+    "dir": "code",
+    "signature": { "name": "totalOnes", "params": [{ "name": "n", "type": "int" }], "returns": "long" },
+    "reference": "total-ones"
+  },
+  "followUps": [
+    "Why does 2^k zeros then 2^k ones repeat in each column?",
+    "How would you count the ones from a to b instead of from 0 to n?",
+    "Why must the loop variable half be a long type in C and Java?"
+  ]
+}

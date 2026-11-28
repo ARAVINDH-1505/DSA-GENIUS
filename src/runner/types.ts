@@ -21,7 +21,11 @@ export type BrowserTestCase = {
   expected: string;
 };
 
-export type TestSpec = { signature: Signature; cases: BrowserTestCase[] };
+/**
+ * "function": call the student's function with each case's arguments.
+ * "io": run the student's whole program with each case's input text and compare what it prints.
+ */
+export type TestSpec = { kind: "function"; signature: Signature; cases: BrowserTestCase[] } | { kind: "io"; cases: BrowserTestCase[] };
 
 export type CaseResult = { name: string; category: string; passed: boolean; expected: string; got: string };
 

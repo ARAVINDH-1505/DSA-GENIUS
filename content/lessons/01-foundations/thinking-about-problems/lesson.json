@@ -1,0 +1,125 @@
+{
+  "id": "thinking-about-problems",
+  "group": "01-foundations",
+  "title": "How to Think About Problems",
+  "level": "basic",
+  "prerequisites": [],
+  "terms": ["algorithm", "brute-force", "optimisation", "edge-case", "dry-run", "pattern", "sorting", "hash-set", "time-complexity", "big-o"],
+  "visualisers": [
+    { "tracer": "dup-pairs", "title": "Step 3: brute force, check every pair", "program": "pairs", "defaultInput": "4, 9, 2, 7, 5, 1, 8, 9" },
+    { "tracer": "dup-sort", "title": "Step 6: improved, sort then check neighbours", "program": "sort-scan", "defaultInput": "4, 9, 2, 7, 5, 1, 8, 9" }
+  ],
+  "compare": {
+    "title": "Every pair or sort first: count the steps",
+    "brute": { "tracer": "dup-pairs", "program": "pairs", "label": "Check every pair" },
+    "optimal": { "tracer": "dup-sort", "program": "sort-scan", "label": "Sort, then check neighbours" },
+    "defaultInput": "12, 5, 8, 3, 15, 7, 1, 10, 4, 18, 2, 14, 6, 11, 19, 9, 13, 16, 20, 17"
+  },
+  "programs": [
+    {
+      "id": "pairs",
+      "title": "Brute force: check every pair",
+      "dir": "code/pairs",
+      "signature": { "name": "hasDuplicate", "params": [{ "name": "nums", "type": "int[]" }], "returns": "bool" },
+      "reference": "has-duplicate"
+    },
+    {
+      "id": "sort-scan",
+      "title": "Improved: sort, then check neighbours",
+      "dir": "code/sort-scan",
+      "signature": { "name": "hasDuplicate", "params": [{ "name": "nums", "type": "int[]" }], "returns": "bool" },
+      "reference": "has-duplicate"
+    }
+  ],
+  "complexity": [
+    {
+      "label": "Check every pair",
+      "time": { "best": "O(1)", "average": "O(n²)", "worst": "O(n²)" },
+      "space": "O(1)",
+      "timeReason": "There are n × (n − 1) ÷ 2 pairs. If the first two values are equal, it stops at once, so the best case is O(1). With no repeats, it checks every pair.",
+      "spaceReason": "It only keeps the two positions i and j."
+    },
+    {
+      "label": "Sort, then check neighbours",
+      "time": { "best": "O(n log n)", "average": "O(n log n)", "worst": "O(n log n)" },
+      "space": "O(n)",
+      "timeReason": "A good sort takes O(n log n) steps. The walk over neighbours takes O(n) more, which is smaller.",
+      "spaceReason": "We sort a copy, so the caller's list is not changed. The copy holds n values."
+    }
+  ],
+  "mistakes": [
+    { "mistake": "Starting to code before restating the problem.", "fix": "Say the problem in one simple sentence first. Many wrong answers solve a slightly different problem." },
+    { "mistake": "Skipping the brute force because it is slow.", "fix": "A slow answer that is correct is a great start. It shows you understand the problem, and it helps you test the faster answer." },
+    { "mistake": "Forgetting edge cases such as an empty list or one value.", "fix": "Write two or three edge cases next to your examples before you code." },
+    { "mistake": "Changing the caller's list by sorting it in place.", "fix": "Sort a copy, or say clearly that your function changes the input." },
+    { "mistake": "In JavaScript, calling sort() with no compare function on numbers.", "fix": "JavaScript sorts as text by default, so 10 comes before 9. Use sort((a, b) => a - b)." }
+  ],
+  "edgeCases": [
+    { "input": "[]", "expected": "false", "why": "An empty list has no pair at all." },
+    { "input": "[5]", "expected": "false", "why": "One value cannot repeat." },
+    { "input": "[7, 7, 7]", "expected": "true", "why": "Many copies still count as a repeat." },
+    { "input": "[-1, -2, -1]", "expected": "true", "why": "Negative values work the same way." },
+    { "input": "[-2147483648, 2147483647]", "expected": "false", "why": "In C, comparing with x − y can overflow for extreme values. A safe compare function avoids this." }
+  ],
+  "patterns": [
+    { "name": "Brute force first", "clue": "You do not see a clever idea yet.", "example": "Try every pair or every choice, then look for waste." },
+    { "name": "Sort to bring equal values together", "clue": "The problem cares about equal or close values, not about their positions.", "example": "Find repeats. Find the two closest numbers." },
+    { "name": "Remember what you have seen", "clue": "You keep asking \"have I seen this before?\"", "example": "A hash set answers it in about one step." },
+    { "name": "Limit the possible answers", "clue": "The answer must be a small whole number.", "example": "The smallest missing positive number is at most n + 1." }
+  ],
+  "problems": {
+    "easy": ["count-above-average"],
+    "medium": ["first-repeat"],
+    "hard": ["smallest-missing-positive"]
+  },
+  "quiz": [
+    {
+      "q": "What is the first step of the \"Think like a genius\" method?",
+      "options": ["Write the code", "Restate the problem in your own words", "Find the fastest answer", "Test the code"],
+      "answer": 1,
+      "why": "If you cannot say the problem simply, you may solve the wrong problem."
+    },
+    {
+      "q": "Why do we write a brute force answer even when it is slow?",
+      "options": [
+        "Interviewers only want slow answers",
+        "It is correct and easy to check, and it shows us where the waste is",
+        "It is always fast enough",
+        "We never need a faster answer"
+      ],
+      "answer": 1,
+      "why": "A simple correct answer gives you something to improve and something to test against."
+    },
+    {
+      "q": "How many pairs does a list of 10 values have?",
+      "options": ["10", "20", "45", "100"],
+      "answer": 2,
+      "why": "Each pair is counted once: 10 × 9 ÷ 2 = 45."
+    },
+    {
+      "q": "After sorting [4, 9, 2, 9], where are the two 9s?",
+      "options": ["Far apart", "Next to each other", "At the start", "Sorting removes them"],
+      "answer": 1,
+      "why": "Sorting puts equal values side by side: [2, 4, 9, 9]."
+    },
+    {
+      "q": "Which test is an edge case for \"does the list have a repeat?\"",
+      "options": ["[1, 2, 3, 1]", "[]", "[5, 8, 2]", "[1, 2, 3, 4, 5, 6]"],
+      "answer": 1,
+      "why": "An empty list is unusual input. Edge cases like it often break code."
+    }
+  ],
+  "summary": [
+    "Do not guess. Follow ten clear steps from reading the problem to stating its cost.",
+    "Restate the problem and write small examples and edge cases before any code.",
+    "Start with a brute force answer, and write down its cost.",
+    "Look for repeated or wasted work, and match the problem to a known pattern.",
+    "Improve one step at a time, dry run on paper, then code, test, and state the cost."
+  ],
+  "cheatSheet": [
+    "Restate → examples → brute force → waste → pattern → improve → dry run → code → test → cost",
+    "Pairs in a list of n: n × (n − 1) ÷ 2",
+    "Equal values? Sort first, or use a hash set.",
+    "Always test: empty, one item, all the same, negative, very large."
+  ]
+}

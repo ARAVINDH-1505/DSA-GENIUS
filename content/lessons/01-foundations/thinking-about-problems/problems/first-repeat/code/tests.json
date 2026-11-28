@@ -1,0 +1,14 @@
+{
+  "cases": [
+    { "name": "5 repeats before 2 does", "category": "normal", "input": [[2, 5, 1, 5, 2]], "expected": [5] },
+    { "name": "no repeats", "category": "normal", "input": [[1, 2, 3]], "expected": [] },
+    { "name": "the earliest first copy is not the answer", "category": "normal", "input": [[1, 2, 3, 2, 1]], "expected": [2] },
+    { "name": "empty list", "category": "empty", "input": [[]], "expected": [] },
+    { "name": "one value", "category": "single", "input": [[4]], "expected": [] },
+    { "name": "two equal values", "category": "duplicates", "input": [[3, 3]], "expected": [3] },
+    { "name": "three copies", "category": "duplicates", "input": [[9, 8, 9, 9]], "expected": [9] },
+    { "name": "negative values", "category": "negative", "input": [[-1, -2, -1]], "expected": [-1] },
+    { "name": "100000 different values", "category": "large", "generate": { "gen": "shuffled-range", "n": 100000, "seed": 71 } },
+    { "name": "100000 values from a small range", "category": "large", "generate": { "gen": "random-int-array", "n": 100000, "seed": 72, "min": -50000, "max": 50000 } }
+  ]
+}

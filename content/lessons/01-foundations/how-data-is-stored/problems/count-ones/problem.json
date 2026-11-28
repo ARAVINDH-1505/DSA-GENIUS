@@ -1,0 +1,52 @@
+{
+  "id": "count-ones",
+  "title": "Count the ones",
+  "difficulty": "easy",
+  "lesson": "how-data-is-stored",
+  "statement": "You get a whole number n that is 0 or more. Write n in binary, using only the digits 0 and 1. Return how many of those digits are 1.",
+  "examples": [
+    { "input": "n = 13", "output": "3", "explain": "13 in binary is 1101, which has three 1 digits." },
+    { "input": "n = 64", "output": "1", "explain": "64 in binary is 1000000, which has one 1 digit." }
+  ],
+  "constraints": ["0 ≤ n ≤ 2147483647"],
+  "clues": ["binary digits", "count", "n % 2"],
+  "hints": [
+    "How do you find the last binary digit of a number?",
+    "The last binary digit is n % 2. Dividing by 2 (and dropping the remainder) removes that digit.",
+    "Loop while n > 0: add n % 2 to a counter, then set n to n ÷ 2 (whole-number division). Return the counter."
+  ],
+  "walkthrough": {
+    "restate": "Count the 1s in the binary form of n.",
+    "smallExamples": ["5 is 101, so the answer is 2.", "8 is 1000, so the answer is 1."],
+    "edgeCases": ["n = 0 has no 1 digits.", "The largest int, 2147483647, has 31 ones."],
+    "bruteForce": { "idea": "Build the full binary digit list (as in the lesson), then count the 1s.", "cost": "O(log n) time and O(log n) space for the list." },
+    "wastedWork": "We store every digit, but we only need to count the 1s as we find them.",
+    "pattern": "Peel off the last digit with % and / in a loop.",
+    "improveSteps": ["Do not store the digits.", "Add n % 2 to a counter at each step."],
+    "dryRun": [
+      { "step": "n = 13", "state": "13 % 2 = 1, count = 1, n = 6" },
+      { "step": "n = 6", "state": "6 % 2 = 0, count = 1, n = 3" },
+      { "step": "n = 3", "state": "3 % 2 = 1, count = 2, n = 1" },
+      { "step": "n = 1", "state": "1 % 2 = 1, count = 3, n = 0. Stop." }
+    ],
+    "testPlan": ["13 gives 3.", "0 gives 0.", "A power of two gives 1.", "The largest int gives 31."],
+    "complexity": { "time": "O(log n)", "space": "O(1)", "reason": "Each step halves n, so there are about log2(n) steps, and only one counter is kept." }
+  },
+  "whyNotOthers": [
+    { "approach": "Turn n into a text string of digits and count the '1' characters", "reason": "It works, but it builds extra text for no reason, and the way to do it differs in each language." },
+    { "approach": "Check every whole number from 0 to n", "reason": "That is O(n) work for an O(log n) problem, and makes no sense for counting digits of one number." }
+  ],
+  "spotNextTime": "When a problem talks about the binary digits of a number, peel them off one at a time with % 2 and ÷ 2.",
+  "program": {
+    "id": "count-ones",
+    "title": "Count the ones",
+    "dir": "code",
+    "signature": { "name": "countOnes", "params": [{ "name": "n", "type": "int" }], "returns": "int" },
+    "reference": "count-ones"
+  },
+  "followUps": [
+    "How many loop steps does it take for n = 1000000?",
+    "Can you count the 1s with a loop that runs only once per 1 digit? (Hint: n & (n - 1).)",
+    "What would happen with a negative n?"
+  ]
+}

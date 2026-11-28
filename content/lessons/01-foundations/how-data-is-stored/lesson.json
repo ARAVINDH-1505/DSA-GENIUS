@@ -1,0 +1,101 @@
+{
+  "id": "how-data-is-stored",
+  "group": "01-foundations",
+  "title": "How a Computer Stores Data",
+  "level": "basic",
+  "prerequisites": [],
+  "terms": ["bit", "byte", "binary", "decimal", "memory", "data-type", "integer", "overflow", "modulo"],
+  "visualisers": [
+    { "tracer": "to-binary", "title": "Turn a number into binary", "program": "to-binary", "defaultInput": "13" }
+  ],
+  "programs": [
+    {
+      "id": "to-binary",
+      "title": "Decimal to binary",
+      "dir": "code/to-binary",
+      "signature": { "name": "toBinary", "params": [{ "name": "n", "type": "int" }], "returns": "int[]" },
+      "reference": "to-binary"
+    }
+  ],
+  "complexity": [
+    {
+      "label": "Decimal to binary",
+      "time": { "best": "O(1)", "average": "O(log n)", "worst": "O(log n)" },
+      "space": "O(log n)",
+      "timeReason": "Each step halves n, so the loop runs about log2(n) times. For n = 0 it returns at once.",
+      "spaceReason": "We store one digit per step, so the list has about log2(n) digits. For an int that is at most 31."
+    }
+  ],
+  "mistakes": [
+    { "mistake": "Reading the remainders in the order you found them.", "fix": "The first remainder is the ones place, the last digit. Reverse the list at the end." },
+    { "mistake": "Forgetting that 0 needs one digit.", "fix": "The loop never runs for 0, so handle it first and return [0]." },
+    { "mistake": "Using / in JavaScript or Python 3 and expecting a whole number.", "fix": "Use Math.floor(n / 2) in JavaScript and n // 2 in Python. In C and Java, int / int already drops the fraction." },
+    { "mistake": "Thinking an int can hold any whole number.", "fix": "A 32-bit int holds up to 2147483647. Bigger values overflow. Use long (or long long in C) when sums can be large." }
+  ],
+  "edgeCases": [
+    { "input": "0", "expected": "[0]", "why": "The loop does not run, so 0 needs its own case." },
+    { "input": "1", "expected": "[1]", "why": "One step of the loop." },
+    { "input": "255", "expected": "[1, 1, 1, 1, 1, 1, 1, 1]", "why": "The largest value that fits in one byte." },
+    { "input": "2147483647", "expected": "31 ones", "why": "The largest 32-bit int. Adding 1 to it in C or Java overflows." }
+  ],
+  "patterns": [
+    { "name": "Peel off the last digit", "clue": "The problem is about the digits of a number.", "example": "Use n % 2 for the last binary digit and n ÷ 2 to drop it. For decimal digits, use 10." },
+    { "name": "Count by position", "clue": "You need a total over many numbers.", "example": "Count how many numbers have a 1 in each binary place, instead of looking at every number." },
+    { "name": "Watch the size of the data type", "clue": "Values or sums can be large.", "example": "Use long when a sum of many ints could pass about 2.1 billion." }
+  ],
+  "problems": {
+    "easy": ["count-ones"],
+    "medium": ["bits-to-flip"],
+    "hard": ["total-ones"]
+  },
+  "quiz": [
+    {
+      "q": "What is 1011 in binary as a decimal number?",
+      "options": ["9", "11", "13", "1011"],
+      "answer": 1,
+      "why": "1011 is 8 + 0 + 2 + 1 = 11."
+    },
+    {
+      "q": "How many different values can 8 bits hold?",
+      "options": ["8", "16", "255", "256"],
+      "answer": 3,
+      "why": "Each bit doubles the patterns: 2 to the power 8 = 256 (from 0 to 255)."
+    },
+    {
+      "q": "What does n % 2 tell you?",
+      "options": ["The first binary digit of n", "The last binary digit of n", "Half of n", "The number of digits"],
+      "answer": 1,
+      "why": "The remainder after dividing by 2 is the ones place, which is the last binary digit."
+    },
+    {
+      "q": "Why do we reverse the digits at the end?",
+      "options": [
+        "Because computers read right to left",
+        "Because the first remainder we find is the last digit",
+        "To make the number smaller",
+        "We do not need to"
+      ],
+      "answer": 1,
+      "why": "Division by 2 finds the ones place first, then the twos place, and so on."
+    },
+    {
+      "q": "What happens in Java if you add 1 to the int 2147483647?",
+      "options": ["You get 2147483648", "You get an error message", "It overflows and becomes a large negative number", "It stays the same"],
+      "answer": 2,
+      "why": "The value does not fit in 32 bits, so it wraps around to -2147483648."
+    }
+  ],
+  "summary": [
+    "Computers store everything as bits: tiny switches that are 0 or 1.",
+    "Eight bits make a byte, and k bits can hold 2 to the power k different values.",
+    "In binary each place is worth twice the place to its right: 1, 2, 4, 8, and so on.",
+    "To convert to binary, divide by 2 again and again and read the remainders from the bottom up.",
+    "Each data type has a fixed size, so large values can overflow. Choose long when sums get big."
+  ],
+  "cheatSheet": [
+    "last binary digit = n % 2, drop it with n ÷ 2",
+    "k bits hold 2^k values (0 to 2^k − 1)",
+    "int (32-bit) max = 2147483647",
+    "13 = 1101 = 8 + 4 + 1"
+  ]
+}

@@ -10,6 +10,7 @@
  * on many random small inputs (see tests/references.test.ts).
  */
 import { buildTree, type LevelOrder, type TNode } from "../../src/lib/algo/tree";
+import { FOUNDATION_IO_REFERENCES, FOUNDATION_REFERENCES } from "./references-foundations";
 
 // ---------- Arrays ----------
 
@@ -248,4 +249,7 @@ export const REFERENCES: Record<string, (...args: any[]) => unknown> = {
   "max-depth": maxDepth,
   "right-side-view": rightSideView,
   "build-postorder": buildPostorder,
+  ...FOUNDATION_REFERENCES,
 };
+/** Whole-program references: input text in, printed text out. */
+export const IO_REFERENCES: Record<string, (input: string) => string> = { ...FOUNDATION_IO_REFERENCES };

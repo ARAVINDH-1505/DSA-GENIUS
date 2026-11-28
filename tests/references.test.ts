@@ -135,3 +135,59 @@ describe("generators", () => {
     expect(buildPostorder(pre, ino)).toHaveLength(31);
   });
 });
+
+// ---------- Foundations (Stage 5a) ----------
+
+import * as F from "../scripts/algo-tests/references-foundations";
+
+describe("foundation references agree with brute force", () => {
+  const arrayPairs: [string, (a: number[]) => unknown, (a: number[]) => unknown][] = [
+    ["has duplicate", F.hasDuplicate, F.hasDuplicateBrute],
+    ["count above average", F.countAboveAverage, F.countAboveAverageBrute],
+    ["first repeat", F.firstRepeat, F.firstRepeatBrute],
+    ["smallest missing positive", F.smallestMissingPositive, F.smallestMissingPositiveBrute],
+    ["sum", F.sumArray, F.sumArrayBrute],
+    ["count evens", F.countEvens, F.countEvensBrute],
+    ["reverse", F.reverseArray, F.reverseArrayBrute],
+  ];
+  for (const [name, fast, slow] of arrayPairs) {
+    it(name, () => {
+      for (let t = 0; t < 3000; t++) {
+        const a = randomArray(9, -6, 12);
+        expect(fast(a), `input ${JSON.stringify(a)}`).toEqual(slow(a));
+      }
+    });
+  }
+
+  it("rotate right, for k from -20 to 20", () => {
+    for (let t = 0; t < 2000; t++) {
+      const a = randomArray(7);
+      const k = randomInt(rand, -20, 20);
+      expect(F.rotateRight(a, k), `input ${JSON.stringify(a)}, k ${k}`).toEqual(F.rotateRightBrute(a, k));
+    }
+  });
+
+  it("binary digits and counting ones, for 0 to 5000", () => {
+    for (let n = 0; n <= 5000; n++) {
+      expect(F.toBinary(n)).toEqual(F.toBinaryBrute(n));
+      expect(F.countOnes(n)).toBe(F.countOnesBrute(n));
+    }
+  });
+
+  it("bits to flip, on random pairs", () => {
+    for (let t = 0; t < 3000; t++) {
+      const a = randomInt(rand, 0, 2147483647);
+      const b = randomInt(rand, 0, 2147483647);
+      expect(F.bitsToFlip(a, b)).toBe(F.bitsToFlipBrute(a, b));
+    }
+  });
+
+  it("total ones from 0 to n, for 0 to 3000", () => {
+    let running = 0;
+    for (let n = 0; n <= 3000; n++) {
+      running += F.countOnesBrute(n);
+      expect(F.totalOnes(n)).toBe(running);
+    }
+    expect(F.totalOnesBrute(1000)).toBe(F.totalOnes(1000));
+  });
+});

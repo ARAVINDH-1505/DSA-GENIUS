@@ -1,0 +1,15 @@
+{
+  "cases": [
+    { "name": "0 to 5", "category": "normal", "input": [5], "expected": 7 },
+    { "name": "0 to 7", "category": "normal", "input": [7], "expected": 12 },
+    { "name": "0 to 16", "category": "normal", "input": [16], "expected": 33 },
+    { "name": "only zero", "category": "empty", "input": [0], "expected": 0 },
+    { "name": "0 and 1", "category": "single", "input": [1], "expected": 1 },
+    { "name": "0 to 3: every number below 4", "category": "duplicates", "input": [3], "expected": 4 },
+    { "name": "largest int (the total needs a long type)", "category": "large", "input": [2147483647], "expected": 33285996544 },
+    { "name": "a random large n", "category": "large", "generate": { "gen": "random-int", "n": 1, "seed": 93, "min": 1000000000, "max": 2147483647 } }
+  ],
+  "notApplicable": [
+    { "category": "negative", "reason": "The range 0 to n is empty for a negative n, and the problem only allows n of 0 or more." }
+  ]
+}

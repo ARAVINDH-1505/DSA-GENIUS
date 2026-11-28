@@ -592,3 +592,9 @@ These small changes differ from the plan above. They do not change the overall d
 - **Workers are plain JavaScript files** in `public/runner/`. The bundler is not involved, which keeps them simple and reliable on every static host.
 - **Judge0 facts.** The official Judge0 docs (checked on 2026-11-28) do not state rate limits, CORS rules, or terms for the public server. So the site states none. It picks language ids at run time and checks for the result repeatedly, because the docs advise against `wait=true`.
 - **Playground page** added, for free-form Python and JavaScript (and C or Java through a server).
+
+## 15. Changes made during Stage 5a
+
+- **Group 1 is split into three parts** (5a, 5b, 5c), because each lesson needs a tested program in four languages, an animation, a quiz, and three practice problems.
+- **Whole programs.** Lessons can now include programs that read input and print output (`"kind": "io"`). Tests give the input text and the expected printed text. The browser runs them once per test case.
+- **Lesson tables scroll sideways** on small screens instead of widening the page.

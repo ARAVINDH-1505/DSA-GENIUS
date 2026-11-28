@@ -1,0 +1,11 @@
+{
+  "cases": [
+    { "name": "a few numbers", "category": "normal", "input": [[4, 7, 1, 3]], "expected": 15 },
+    { "name": "empty list sums to 0", "category": "empty", "input": [[]], "expected": 0 },
+    { "name": "one number", "category": "single", "input": [[9]], "expected": 9 },
+    { "name": "repeated values", "category": "duplicates", "input": [[2, 2, 2, 2]], "expected": 8 },
+    { "name": "negatives cancel out", "category": "negative", "input": [[5, -2, 8, -11]], "expected": 0 },
+    { "name": "sum too big for int", "category": "large", "generate": { "gen": "constant-int-array", "n": 100000, "value": 2000000000 } },
+    { "name": "100000 random values", "category": "large", "generate": { "gen": "random-int-array", "n": 100000, "seed": 101, "min": -1000000000, "max": 1000000000 } }
+  ]
+}

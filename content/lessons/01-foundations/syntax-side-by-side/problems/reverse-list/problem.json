@@ -1,0 +1,51 @@
+{
+  "id": "reverse-list",
+  "title": "Reverse a list",
+  "difficulty": "medium",
+  "lesson": "syntax-side-by-side",
+  "statement": "You get a list of whole numbers. Return a new list with the same values in reverse order. Do not change the list you were given. Try to do it by swapping values yourself, without a built-in reverse function.",
+  "examples": [
+    { "input": "nums = [1, 2, 3, 4, 5]", "output": "[5, 4, 3, 2, 1]", "explain": "The first value becomes the last, and so on." },
+    { "input": "nums = []", "output": "[]", "explain": "An empty list reversed is still empty." }
+  ],
+  "constraints": ["0 ≤ length ≤ 100000"],
+  "clues": ["reverse", "both ends", "swap"],
+  "hints": [
+    "Which values change places with each other? Look at the first and the last.",
+    "Use two positions: left starts at the start, right starts at the end. Swap them, then move both toward the middle.",
+    "Copy the list. While left < right: swap result[left] and result[right], add 1 to left, take 1 from right."
+  ],
+  "walkthrough": {
+    "restate": "Make a reversed copy of the list.",
+    "smallExamples": ["[1, 2, 3] becomes [3, 2, 1].", "[1, 2] becomes [2, 1]."],
+    "edgeCases": ["Empty list.", "One value.", "Even and odd lengths: the middle value of an odd list stays put."],
+    "bruteForce": { "idea": "Make a new list and add values from the last position down to the first.", "cost": "O(n) time, O(n) space." },
+    "wastedWork": "There is no real waste, but the swap method also works in place, which saves memory when changing the input is allowed.",
+    "pattern": "Two pointers moving toward each other.",
+    "improveSteps": ["Copy the list once.", "Swap pairs from both ends.", "Stop when the pointers meet."],
+    "dryRun": [
+      { "step": "left 0, right 4", "state": "swap 1 and 5 → [5, 2, 3, 4, 1]" },
+      { "step": "left 1, right 3", "state": "swap 2 and 4 → [5, 4, 3, 2, 1]" },
+      { "step": "left 2, right 2", "state": "left is not less than right. Stop." }
+    ],
+    "testPlan": ["Odd length.", "Even length.", "Empty.", "One value.", "Large list."],
+    "complexity": { "time": "O(n)", "space": "O(n)", "reason": "About n ÷ 2 swaps. The copy takes n places. In place, the extra space would be O(1)." }
+  },
+  "whyNotOthers": [
+    { "approach": "Swap while left <= right", "reason": "It still works, but it swaps the middle value with itself for no reason." },
+    { "approach": "Swap every i with n − 1 − i for all i", "reason": "Each pair is swapped twice, which puts every value back where it started." }
+  ],
+  "spotNextTime": "Sometimes the first item pairs with the last, and the second with the second last. Then use two pointers that start at both ends.",
+  "program": {
+    "id": "reverse-list",
+    "title": "Reverse a list",
+    "dir": "code",
+    "signature": { "name": "reverseArray", "params": [{ "name": "nums", "type": "int[]" }], "returns": "int[]" },
+    "reference": "reverse-array"
+  },
+  "followUps": [
+    "How would you reverse the list in place, without a copy?",
+    "How do you swap two values in C, Java, and Python?",
+    "How would you reverse only the part from index a to index b?"
+  ]
+}

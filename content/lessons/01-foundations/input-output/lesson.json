@@ -1,0 +1,98 @@
+{
+  "id": "input-output",
+  "group": "01-foundations",
+  "title": "Input and Output",
+  "level": "basic",
+  "prerequisites": ["syntax-side-by-side"],
+  "terms": ["standard-input", "standard-output", "token", "integer", "overflow", "loop"],
+  "visualisers": [
+    { "tracer": "io-sum-max", "title": "Read numbers, then print the sum and the largest", "program": "sum-max", "defaultInput": "5\n3 9 -2 7 1" }
+  ],
+  "programs": [
+    {
+      "id": "sum-max",
+      "title": "Read n numbers, print the sum and the largest",
+      "kind": "io",
+      "dir": "code/sum-max",
+      "reference": "io-sum-max"
+    }
+  ],
+  "complexity": [
+    {
+      "label": "Read n numbers, print the sum and the largest",
+      "time": { "best": "O(n)", "average": "O(n)", "worst": "O(n)" },
+      "space": "O(n)",
+      "timeReason": "Each number is read once and looked at once.",
+      "spaceReason": "Python and JavaScript read the whole input into memory first, which takes O(n) space. The C and Java versions read one word at a time, so they use O(1) extra space."
+    }
+  ],
+  "mistakes": [
+    { "mistake": "Reading one line and expecting all the numbers to be on it.", "fix": "Read words (tokens), not lines. Then it does not matter how the numbers are spread over lines." },
+    { "mistake": "Using Scanner in Java or input() in Python for very large inputs.", "fix": "Use BufferedReader in Java and sys.stdin.read() in Python. They are much faster." },
+    { "mistake": "Printing extra spaces, missing line breaks, or a different word than asked.", "fix": "Match the output format exactly. Join numbers with single spaces." },
+    { "mistake": "Printing a long sum with %d in C.", "fix": "Use %lld for long long. A wrong format code prints a wrong number." },
+    { "mistake": "Forgetting that the words you read are text.", "fix": "Convert each word with int() in Python, Integer.parseInt in Java, or Number() in JavaScript before doing maths." }
+  ],
+  "edgeCases": [
+    { "input": "0", "expected": "0 then empty", "why": "With no numbers there is no largest value, so the program prints the word the problem asks for." },
+    { "input": "3, with the numbers on three lines", "expected": "the same as on one line", "why": "Reading words instead of lines makes line breaks not matter." },
+    { "input": "2 numbers, no line break at the end", "expected": "works normally", "why": "Many inputs end without a final line break." },
+    { "input": "200000 numbers", "expected": "finishes quickly", "why": "Slow reading methods can be too slow for inputs this big." }
+  ],
+  "patterns": [
+    { "name": "Read all, then use tokens", "clue": "Numbers may be spread over lines, or the input is big.", "example": "Split the whole input into words and walk through them." },
+    { "name": "Read until the end", "clue": "The input does not say how many values there are.", "example": "Loop while scanf returns the expected count, or until readLine() gives null." },
+    { "name": "Build output, print once", "clue": "The program prints many lines.", "example": "Collect lines in a StringBuilder or a list, then print them together." },
+    { "name": "Store first, print in a new order", "clue": "The output order is different from the input order.", "example": "Read a grid fully before printing its columns." }
+  ],
+  "problems": {
+    "easy": ["reverse-print"],
+    "medium": ["pair-sums"],
+    "hard": ["transpose"]
+  },
+  "quiz": [
+    {
+      "q": "The input is \"3\" on the first line and \"10 20 30\" on the second. Which way of reading always works, even if the numbers move to separate lines?",
+      "options": ["Read exactly two lines", "Read all the words and use them one by one", "Read one character at a time", "Read only the second line"],
+      "answer": 1,
+      "why": "Splitting the whole input into words ignores line breaks, so the layout does not matter."
+    },
+    {
+      "q": "Which is usually much faster for reading big inputs in Java?",
+      "options": ["Scanner", "BufferedReader", "Reading one character with System.in.read() in a loop", "They are all the same"],
+      "answer": 1,
+      "why": "BufferedReader reads large blocks at once. Scanner does more work for each value."
+    },
+    {
+      "q": "In C, how do you know that the input has ended?",
+      "options": ["scanf returns fewer values than you asked for", "scanf prints a message", "The program crashes", "You cannot know"],
+      "answer": 0,
+      "why": "scanf returns how many values it read. At the end of input it returns less than you asked for."
+    },
+    {
+      "q": "Which C format code prints a long long?",
+      "options": ["%d", "%ld", "%lld", "%f"],
+      "answer": 2,
+      "why": "%lld matches long long. Using %d with a long long gives wrong output."
+    },
+    {
+      "q": "Why do we turn each word into a number before adding?",
+      "options": ["Words are text, so \"2\" + \"3\" would join to \"23\"", "It saves memory", "It is not needed", "To remove spaces"],
+      "answer": 0,
+      "why": "The input arrives as text. Without converting, + joins text instead of adding numbers in Python and JavaScript."
+    }
+  ],
+  "summary": [
+    "Standard input is the text a program reads, and standard output is what it prints.",
+    "Read the whole input as words (tokens), so line breaks never matter.",
+    "Use fast readers: sys.stdin.read() in Python, BufferedReader in Java, scanf in C.",
+    "When there is no count, read until the input ends.",
+    "Match the output format exactly, and build big outputs before printing them once."
+  ],
+  "cheatSheet": [
+    "Python: data = sys.stdin.read().split()",
+    "Java: BufferedReader + StringTokenizer, StringBuilder for output",
+    "C: while (scanf(\"%d\", &x) == 1) { ... }   long long → %lld",
+    "JS: readFileSync(0, \"utf8\").split(/\\s+/).filter(Boolean)"
+  ]
+}

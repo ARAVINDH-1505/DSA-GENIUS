@@ -1,0 +1,47 @@
+## Real-life example
+
+Imagine you are a teacher with a pile of 40 exam papers. You want to know if any student handed in two papers by mistake.
+
+The slow way is to pick up each paper and compare it with every other paper. That is a lot of checking.
+A smarter way is to put the papers in order by roll number first. Then two papers from the same student lie next to each other. One walk through the pile is enough.
+
+You did not use any special trick here. You just asked: "What work am I repeating, and can I arrange things so I do less?"
+That question is the heart of problem solving.
+
+## Simple definition
+
+Thinking about a problem means following clear steps, instead of guessing:
+first understand the problem, then find a simple answer, then make it better, and finally check it.
+
+This site uses ten steps for every problem. We call them "Think like a genius". In this lesson we walk through all ten on one small problem: does a list have a repeated value?
+
+## Why it exists
+
+Most people get stuck because they try to write the perfect answer at once. A method gives you a next step even when you do not know the answer yet.
+
+The same steps work for school exams, coding tests, and interviews. Interviewers often care about how you reach an answer, not only the answer itself. Saying the steps out loud shows them how you think.
+
+## Visual explanation
+
+Here are the ten steps, used on our problem: "Return true if any value appears twice."
+
+| Step | What we do | For our problem |
+|---|---|---|
+| 1. Restate | Say it in your own words | "Is any number in the list more than once?" |
+| 2. Examples | Small cases and edge cases | [1, 2, 3, 1] gives true. [1, 2, 3] gives false. [] gives false. |
+| 3. Brute force | The simplest correct answer, and its cost | Compare every pair. About n × n ÷ 2 checks: O(n²). |
+| 4. Find waste | What is repeated or useless? | We compare 2 with 900, which can never be equal. Only values of the same size can match. |
+| 5. Match a pattern | Which known idea fits? | "Equal values" suggests sorting, or a hash set. |
+| 6. Improve | Change one thing at a time | Sort first. Then only compare each value with its neighbour. |
+| 7. Dry run | Follow it by hand | [4, 9, 2, 9] sorted is [2, 4, 9, 9]. The last two are equal. |
+| 8. Code | Write it cleanly | See the code section below. |
+| 9. Test | Normal and edge cases | Empty list, one value, all the same, negative values. |
+| 10. Cost | Time and space, with the reason | Sorting costs O(n log n). The neighbour check is O(n). |
+
+Here is a list with a repeat. After sorting, the two 9s sit side by side.
+
+<ArrayFigure values="1, 2, 4, 5, 7, 8, 9, 9" from="6" to="7" label="equal neighbours after sorting" />
+
+<Callout kind="tip">
+In the animation below, try the side-by-side mode. Both methods solve the same list, and you can see how many steps each one needs.
+</Callout>

@@ -82,6 +82,10 @@ Every practice problem has: the "Think like a genius" walkthrough (restate, smal
 - Judge0: no rate limits/CORS/terms are stated in its public docs (checked 2026-11-28) — never claim any. Off by default; key is never written to backup files.
 - Saved student code: `data.code["<page>:<lang>"]`.
 
+- Whole programs (Stage 5a): `"kind": "io"` in a program. Tests give `input: ["<stdin text>"]` and `expected: "<printed text>"`; references live in `IO_REFERENCES` (`scripts/algo-tests/references-foundations.ts`). Output is compared with `normaliseOutput` (trailing spaces and final blank lines ignored). Java io programs use `public class Solution` with `main`; the browser runner renames it to Main for Judge0. JS io programs must read input with `import { readFileSync } from "node:fs"` + `readFileSync(0, "utf8")` (the browser swaps that import).
+- In Bash heredocs that run Python, backslash escapes get mangled. Use the Edit/Write tools for any text with a backslash (such as a newline escape or a regex).
+- Foundations group is split: 5a (thinking, data storage, syntax, input/output) done; 5b loops, functions, memory, pointers-references; 5c complexity, recursion, maths.
+
 ## Environment notes (Windows machine)
 
 - Node 24, Python 3.11, Java 20 are installed. GCC 12.1 exists at `C:\msys64\mingw64\bin\gcc.exe` (not on PATH); the test runner finds it automatically.

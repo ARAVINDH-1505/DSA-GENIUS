@@ -1,0 +1,12 @@
+{
+  "cases": [
+    { "name": "three pairs", "category": "normal", "input": ["1 2\n10 20\n-5 5\n"], "expected": "3\n30\n0\n" },
+    { "name": "no line break after the last pair", "category": "normal", "input": ["4 4"], "expected": "8\n" },
+    { "name": "empty input prints nothing", "category": "empty", "input": [""], "expected": "" },
+    { "name": "one pair", "category": "single", "input": ["7 8\n"], "expected": "15\n" },
+    { "name": "the same pair twice", "category": "duplicates", "input": ["2 3\n2 3\n"], "expected": "5\n5\n" },
+    { "name": "negative numbers", "category": "negative", "input": ["-1 -2\n-1000000000 -1000000000\n"], "expected": "-3\n-2000000000\n" },
+    { "name": "a sum too big for int", "category": "large", "input": ["2000000000 2000000000\n"], "expected": "4000000000\n" },
+    { "name": "100000 pairs", "category": "large", "generate": { "gen": "io-pairs", "n": 100000, "seed": 161, "min": -1000000000, "max": 1000000000 } }
+  ]
+}

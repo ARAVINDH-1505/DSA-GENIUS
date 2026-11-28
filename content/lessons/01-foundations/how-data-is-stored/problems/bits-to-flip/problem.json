@@ -1,0 +1,59 @@
+{
+  "id": "bits-to-flip",
+  "title": "How many bits to change?",
+  "difficulty": "medium",
+  "lesson": "how-data-is-stored",
+  "statement": "You get two whole numbers a and b, each 0 or more. Write both in binary. Return how many binary digits you must change in a to turn it into b. Missing digits on the left count as 0.",
+  "examples": [
+    { "input": "a = 10, b = 4", "output": "3", "explain": "10 is 1010 and 4 is 0100. They differ in three places." },
+    { "input": "a = 5, b = 5", "output": "0", "explain": "The numbers are the same, so nothing changes." }
+  ],
+  "constraints": ["0 ≤ a, b ≤ 2147483647"],
+  "clues": ["binary digits", "compare two numbers", "count differences"],
+  "hints": [
+    "Line up the binary digits of a and b, from the right. What do you need to count?",
+    "Use the same trick as counting ones: look at the last digit with % 2, then drop it with ÷ 2. Do it for both numbers together.",
+    "Loop while a > 0 or b > 0. If a % 2 is not equal to b % 2, add 1. Then halve both."
+  ],
+  "walkthrough": {
+    "restate": "Count the places where the binary digits of a and b are different.",
+    "smallExamples": ["1 (01) and 2 (10) differ in two places.", "7 (111) and 0 (000) differ in three places."],
+    "edgeCases": ["Both zero gives 0.", "Equal numbers give 0.", "Numbers with different lengths: the shorter one has zeros on the left."],
+    "bruteForce": { "idea": "Turn both numbers into digit lists, pad the shorter one with zeros on the left, and compare position by position.", "cost": "O(log n) time and O(log n) space for the lists." },
+    "wastedWork": "We only need one pair of digits at a time, so the lists are not needed.",
+    "pattern": "Walk two numbers digit by digit together.",
+    "improveSteps": ["Compare the last digits directly.", "Halve both numbers each step.", "Stop only when both are 0, so the longer number is fully checked."],
+    "dryRun": [
+      { "step": "a = 10, b = 4", "state": "0 vs 0, same. a = 5, b = 2" },
+      { "step": "a = 5, b = 2", "state": "1 vs 0, differ. flips = 1. a = 2, b = 1" },
+      { "step": "a = 2, b = 1", "state": "0 vs 1, differ. flips = 2. a = 1, b = 0" },
+      { "step": "a = 1, b = 0", "state": "1 vs 0, differ. flips = 3. a = 0, b = 0. Stop." }
+    ],
+    "testPlan": ["Different numbers.", "Equal numbers.", "Both zero.", "Different lengths.", "Largest int."],
+    "complexity": { "time": "O(log max(a, b))", "space": "O(1)", "reason": "Each step halves both numbers, and only a counter is kept." }
+  },
+  "whyNotOthers": [
+    { "approach": "Subtract a and b and count the ones in the result", "reason": "Subtraction carries digits across places. 4 − 3 = 1 has one 1, but 100 and 011 differ in three places." },
+    { "approach": "Stop when one of the numbers reaches 0", "reason": "The other number may still have 1 digits left that differ from the zeros." }
+  ],
+  "spotNextTime": "When two numbers must be compared digit by digit, walk them together and stop when both are used up.",
+  "program": {
+    "id": "bits-to-flip",
+    "title": "How many bits to change?",
+    "dir": "code",
+    "signature": {
+      "name": "bitsToFlip",
+      "params": [
+        { "name": "a", "type": "int" },
+        { "name": "b", "type": "int" }
+      ],
+      "returns": "int"
+    },
+    "reference": "bits-to-flip"
+  },
+  "followUps": [
+    "The XOR operator (^) gives a 1 exactly where two numbers differ. How would that make this shorter?",
+    "What is the largest possible answer for two 32-bit numbers?",
+    "How would you handle negative numbers?"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "cases": [
+    { "name": "five numbers on one line", "category": "normal", "input": ["5\n3 9 -2 7 1\n"], "expected": "18\n9\n" },
+    { "name": "numbers on separate lines", "category": "normal", "input": ["3\n10\n20\n30\n"], "expected": "60\n30\n" },
+    { "name": "no final line break", "category": "normal", "input": ["2\n4 5"], "expected": "9\n5\n" },
+    { "name": "zero numbers", "category": "empty", "input": ["0\n"], "expected": "0\nempty\n" },
+    { "name": "one number", "category": "single", "input": ["1\n42\n"], "expected": "42\n42\n" },
+    { "name": "all the same", "category": "duplicates", "input": ["4\n7 7 7 7\n"], "expected": "28\n7\n" },
+    { "name": "all negative", "category": "negative", "input": ["3\n-5 -1 -9\n"], "expected": "-15\n-1\n" },
+    { "name": "200000 numbers (fast reading matters)", "category": "large", "generate": { "gen": "io-count-then-numbers", "n": 200000, "seed": 141, "min": -1000000000, "max": 1000000000 } }
+  ]
+}

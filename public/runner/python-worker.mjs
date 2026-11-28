@@ -61,10 +61,18 @@ self.onmessage = async (event) => {
   pyodide.setStdout(streamTo("stdout"));
   pyodide.setStderr(streamTo("stderr"));
 
-  // input() reads the input box one line at a time.
-  const lines = String(msg.stdin ?? "").split(/\r?\n/);
-  let next = 0;
-  pyodide.setStdin({ stdin: () => (next < lines.length ? lines[next++] : undefined) });
+  // The program reads the input text exactly as written, so input() and sys.stdin both work.
+  const bytes = new TextEncoder().encode(String(msg.stdin ?? ""));
+  let pos = 0;
+  pyodide.setStdin({
+    /** @param {Uint8Array} buffer */
+    read(buffer) {
+      const n = Math.min(buffer.length, bytes.length - pos);
+      buffer.set(bytes.subarray(pos, pos + n));
+      pos += n;
+      return n; // 0 means the end of the input
+    },
+  });
 
   // Each run gets fresh globals, so names from an old run do not leak into the next one.
   const globals = pyodide.globals.get("dict")();

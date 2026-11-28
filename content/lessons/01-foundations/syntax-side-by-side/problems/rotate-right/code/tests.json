@@ -1,0 +1,13 @@
+{
+  "cases": [
+    { "name": "move 2 to the right", "category": "normal", "input": [[1, 2, 3, 4, 5], 2], "expected": [4, 5, 1, 2, 3] },
+    { "name": "k bigger than the length (7 is the same as 2)", "category": "normal", "input": [[1, 2, 3, 4, 5], 7], "expected": [4, 5, 1, 2, 3] },
+    { "name": "k = 0 changes nothing", "category": "normal", "input": [[1, 2, 3], 0], "expected": [1, 2, 3] },
+    { "name": "empty list", "category": "empty", "input": [[], 3], "expected": [] },
+    { "name": "one value", "category": "single", "input": [[9], 5], "expected": [9] },
+    { "name": "repeated values", "category": "duplicates", "input": [[1, 1, 2], 1], "expected": [2, 1, 1] },
+    { "name": "negative k moves left", "category": "negative", "input": [[1, 2, 3, 4, 5], -1], "expected": [2, 3, 4, 5, 1] },
+    { "name": "smallest int as k", "category": "negative", "input": [[1, 2, 3], -2147483648], "expected": [3, 1, 2] },
+    { "name": "100000 values, big k", "category": "large", "generate": { "gen": "array-and-int", "n": 100000, "seed": 131, "min": -1000000000, "max": 1000000000, "value": 1999999999 } }
+  ]
+}

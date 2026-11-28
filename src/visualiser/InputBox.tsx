@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { Play } from "lucide-react";
 
 type Props = {
+  multiline?: boolean;
   label: string;
   help: string;
   value: string;
@@ -12,7 +13,7 @@ type Props = {
   onRun: (text: string) => void;
 };
 
-export function InputBox({ label, help, value, samples, error, onRun }: Props) {
+export function InputBox({ label, help, value, samples, error, onRun, multiline }: Props) {
   const [text, setText] = useState(value);
   const id = useId();
   return (
@@ -27,16 +28,29 @@ export function InputBox({ label, help, value, samples, error, onRun }: Props) {
         {label}
       </label>
       <div className="mt-1 flex gap-2">
-        <input
-          id={id}
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          aria-describedby={`${id}-help ${id}-err`}
-          aria-invalid={error ? true : undefined}
-          spellCheck={false}
-          autoComplete="off"
-          className="h-10 min-w-0 flex-1 rounded-lg border border-line bg-bg px-3 font-mono text-sm"
-        />
+        {multiline ? (
+          <textarea
+            id={id}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            aria-describedby={`${id}-help ${id}-err`}
+            aria-invalid={error ? true : undefined}
+            spellCheck={false}
+            rows={Math.min(8, Math.max(3, text.split("\n").length + 1))}
+            className="min-w-0 flex-1 rounded-lg border border-line bg-bg px-3 py-2 font-mono text-sm"
+          />
+        ) : (
+          <input
+            id={id}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            aria-describedby={`${id}-help ${id}-err`}
+            aria-invalid={error ? true : undefined}
+            spellCheck={false}
+            autoComplete="off"
+            className="h-10 min-w-0 flex-1 rounded-lg border border-line bg-bg px-3 font-mono text-sm"
+          />
+        )}
         <button type="submit" className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 text-sm font-semibold text-on-accent hover:opacity-90">
           <Play size={14} aria-hidden /> Run
         </button>

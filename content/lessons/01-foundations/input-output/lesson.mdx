@@ -1,0 +1,54 @@
+## Real-life example
+
+Think of a shop counter. A customer hands you a list of items (the input). You add up the prices and hand back a bill (the output).
+
+You do not care if the list was written on one line or on five lines. You just read each item, one after another.
+A program that reads input and prints output works the same way.
+
+## Simple definition
+
+Standard input is the text a program reads. Standard output is the text it prints.
+
+Most coding tests give your program input as text and compare what it prints with the correct answer. So reading and printing in the right format is part of solving the problem.
+
+## Why it exists
+
+In coding tests, a correct idea can still fail because of input and output:
+
+- the program reads one line, but the numbers were spread over many lines,
+- the program is too slow at reading 200000 numbers,
+- the program prints an extra space, a missing line, or the wrong word.
+
+Learning one safe, fast way to read and print in each language removes these problems. Then you can focus on the algorithm.
+
+## Visual explanation
+
+A safe plan is to read every word of the input, then use the words one by one. A word here is any group of characters between spaces or line breaks. We call each word a token.
+
+For the input below, the tokens are 5, 3, 9, -2, 7, 1. The first token says how many numbers follow.
+
+```text
+5
+3 9 -2 7 1
+```
+
+<ArrayFigure values="5, 3, 9, -2, 7, 1" from="1" to="5" label="the five numbers after the count" />
+
+Here is the fast way to read input in each language:
+
+| Language | Read the input | Why it is a good choice |
+|---|---|---|
+| Python | `sys.stdin.read().split()` | Reads everything at once. Much faster than many `input()` calls. |
+| Java | `BufferedReader` with `StringTokenizer` | Much faster than `Scanner` for big inputs. |
+| C | `scanf("%d", &x)` | Skips spaces and line breaks for you. Its return value tells you when the input ends. |
+| JavaScript (Node.js) | `readFileSync(0, "utf8").split(/\s+/)` | Reads everything at once. |
+
+And for output:
+
+- Build big outputs first, then print them once. Many small print calls can be slow.
+- Use exactly one space between numbers, and one line break where the problem asks for it.
+- Use `long` (C: `long long`) when a sum can pass about 2.1 billion.
+
+<Callout kind="tip">
+Some inputs give no count at the start. Then you must read until the input ends. In C, scanf returns how many values it read. In Java, readLine() returns null at the end.
+</Callout>

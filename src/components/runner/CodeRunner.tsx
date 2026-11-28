@@ -183,8 +183,8 @@ export function CodeRunner({ storageKey, languages, starters, tests, problemId }
                         <td className="py-1 pr-2">
                           {c.name} <span className="text-xs text-muted">({c.category})</span>
                         </td>
-                        <td className="break-all py-1 pr-2 font-mono">{c.expected}</td>
-                        <td className="break-all py-1 font-mono">{c.got}</td>
+                        <td className="whitespace-pre-wrap break-all py-1 pr-2 font-mono">{c.expected}</td>
+                        <td className="whitespace-pre-wrap break-all py-1 font-mono">{c.got}</td>
                       </tr>
                     ))}
                   </tbody>

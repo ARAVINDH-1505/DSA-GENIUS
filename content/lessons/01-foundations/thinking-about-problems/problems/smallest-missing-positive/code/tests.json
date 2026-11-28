@@ -1,0 +1,15 @@
+{
+  "cases": [
+    { "name": "a gap at 2", "category": "normal", "input": [[3, 4, -1, 1]], "expected": 2 },
+    { "name": "1 and 2 present, so 3", "category": "normal", "input": [[1, 2, 0]], "expected": 3 },
+    { "name": "all values too big", "category": "normal", "input": [[7, 8, 9]], "expected": 1 },
+    { "name": "empty list", "category": "empty", "input": [[]], "expected": 1 },
+    { "name": "just 1", "category": "single", "input": [[1]], "expected": 2 },
+    { "name": "just 2", "category": "single", "input": [[2]], "expected": 1 },
+    { "name": "repeated values", "category": "duplicates", "input": [[1, 1, 2, 2]], "expected": 3 },
+    { "name": "only negative values", "category": "negative", "input": [[-5, -1]], "expected": 1 },
+    { "name": "smallest and largest int", "category": "negative", "input": [[-2147483648, 2147483647]], "expected": 1 },
+    { "name": "exactly 1 to 100000, shuffled", "category": "large", "generate": { "gen": "shuffled-range", "n": 100000, "seed": 81 } },
+    { "name": "100000 random values", "category": "large", "generate": { "gen": "random-int-array", "n": 100000, "seed": 82, "min": -10, "max": 120000 } }
+  ]
+}

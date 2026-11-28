@@ -1,0 +1,11 @@
+{
+  "cases": [
+    { "name": "mixed values", "category": "normal", "input": [[1, 2, 3, 4, 6]], "expected": 3 },
+    { "name": "zero is even", "category": "normal", "input": [[0, 1]], "expected": 1 },
+    { "name": "empty list", "category": "empty", "input": [[]], "expected": 0 },
+    { "name": "one odd value", "category": "single", "input": [[7]], "expected": 0 },
+    { "name": "repeated values", "category": "duplicates", "input": [[2, 2, 5, 5]], "expected": 2 },
+    { "name": "negative odd and even values", "category": "negative", "input": [[-3, -2, -1, -4]], "expected": 2 },
+    { "name": "100000 random values", "category": "large", "generate": { "gen": "random-int-array", "n": 100000, "seed": 111, "min": -1000000000, "max": 1000000000 } }
+  ]
+}

@@ -120,3 +120,64 @@ Copy this block for each new lesson.
 - [ ] Quiz answers are correct.
 - [ ] Five-line summary is accurate.
 - [ ] Automated tests pass in all languages (npm run check).
+
+---
+
+## Stage 5a lessons (Foundations, part 1)
+
+### Lesson: How to Think About Problems (thinking-about-problems)
+- [ ] Real-life example fits the idea and is not misleading.
+- [ ] Definition is correct and simple.
+- [ ] "Why it exists" gives real uses, with no promises.
+- [ ] Animation captions are correct on the default input and on each sample button.
+- [ ] Highlighted code line matches each step in C, Java, and Python.
+- [ ] Code in all languages is correct, readable, and commented.
+- [ ] Complexity values and reasons are correct.
+- [ ] Mistakes, edge cases, and patterns are correct.
+- [ ] Practice problems (count-above-average, first-repeat, smallest-missing-positive): statements original, examples correct, hints and walkthroughs correct.
+- [ ] Quiz answers and explanations are correct.
+- [ ] Five-line summary and cheat sheet are accurate.
+- [ ] Automated tests pass in all languages (npm run check).
+
+### Lesson: How a Computer Stores Data (how-data-is-stored)
+- [ ] Real-life example fits the idea and is not misleading.
+- [ ] Definition is correct and simple.
+- [ ] "Why it exists" gives real uses, with no promises.
+- [ ] Animation captions are correct on the default input and on each sample button.
+- [ ] Highlighted code line matches each step in C, Java, and Python.
+- [ ] Code in all languages is correct, readable, and commented.
+- [ ] Complexity values and reasons are correct.
+- [ ] Mistakes, edge cases, and patterns are correct.
+- [ ] Practice problems (count-ones, bits-to-flip, total-ones): statements original, examples correct, hints and walkthroughs correct.
+- [ ] Quiz answers and explanations are correct.
+- [ ] Five-line summary and cheat sheet are accurate.
+- [ ] Automated tests pass in all languages (npm run check).
+
+### Lesson: C, Java, and Python Side by Side (syntax-side-by-side)
+- [ ] Real-life example fits the idea and is not misleading.
+- [ ] Definition is correct and simple.
+- [ ] "Why it exists" gives real uses, with no promises.
+- [ ] Animation captions are correct on the default input and on each sample button.
+- [ ] Highlighted code line matches each step in C, Java, and Python.
+- [ ] Code in all languages is correct, readable, and commented.
+- [ ] Complexity values and reasons are correct.
+- [ ] Mistakes, edge cases, and patterns are correct.
+- [ ] Practice problems (count-evens, reverse-list, rotate-right): statements original, examples correct, hints and walkthroughs correct.
+- [ ] Quiz answers and explanations are correct.
+- [ ] Five-line summary and cheat sheet are accurate.
+- [ ] Automated tests pass in all languages (npm run check).
+
+### Lesson: Input and Output (input-output)
+- [ ] Real-life example fits the idea and is not misleading.
+- [ ] Definition is correct and simple.
+- [ ] "Why it exists" gives real uses, with no promises.
+- [ ] Animation captions are correct on the default input and on each sample button.
+- [ ] Highlighted code line matches each step in C, Java, and Python.
+- [ ] Code in all languages is correct, readable, and commented.
+- [ ] Complexity values and reasons are correct.
+- [ ] Mistakes, edge cases, and patterns are correct.
+- [ ] Practice problems (reverse-print, pair-sums, transpose): statements original, examples correct, hints and walkthroughs correct.
+- [ ] Quiz answers and explanations are correct.
+- [ ] Five-line summary and cheat sheet are accurate.
+- [ ] Automated tests pass in all languages (npm run check).
+- Note to check (Input and Output): the speed advice (BufferedReader over Scanner, reading all input at once) is general guidance. I did not measure exact speed differences.

@@ -118,3 +118,17 @@ export function formatArgs(args) {
     })
     .join(" ");
 }
+
+/**
+ * Prepares a whole program for the browser. Programs read input the Node.js way:
+ *   import { readFileSync } from "node:fs";  ...  readFileSync(0, "utf8")
+ * The browser has no files, so that import is swapped for a stand-in that returns
+ * the input text stored in self.__stdinText.
+ * @param {string} code
+ */
+export function toBrowserSource(code) {
+  return String(code).replace(
+    /import\s*\{\s*readFileSync\s*\}\s*from\s*["'](?:node:)?fs["'];?/g,
+    "const readFileSync = () => self.__stdinText;",
+  );
+}

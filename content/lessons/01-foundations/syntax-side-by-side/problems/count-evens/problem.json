@@ -1,0 +1,52 @@
+{
+  "id": "count-evens",
+  "title": "Count the even numbers",
+  "difficulty": "easy",
+  "lesson": "syntax-side-by-side",
+  "statement": "You get a list of whole numbers. Some may be negative. Return how many of them are even. A number is even if 2 divides it with no remainder, so 0 and -4 are even.",
+  "examples": [
+    { "input": "nums = [1, 2, 3, 4, 6]", "output": "3", "explain": "2, 4, and 6 are even." },
+    { "input": "nums = [-3, -2, -1, -4]", "output": "2", "explain": "-2 and -4 are even." }
+  ],
+  "constraints": ["0 ≤ length ≤ 100000", "-1000000000 ≤ each value ≤ 1000000000"],
+  "clues": ["even", "remainder", "negative numbers"],
+  "hints": [
+    "How do you test if a number is even with the % operator?",
+    "x % 2 == 0 means even. Be careful: for odd negative numbers, % gives -1 in C, Java, and JavaScript, but 1 in Python.",
+    "Loop over the list. Add 1 to a counter when x % 2 == 0. Do not test x % 2 == 1 for odd."
+  ],
+  "walkthrough": {
+    "restate": "Count the values that 2 divides exactly.",
+    "smallExamples": ["[1, 2, 3] gives 1.", "[0] gives 1, because 0 is even."],
+    "edgeCases": ["Empty list gives 0.", "Negative values: -3 % 2 is -1 in C, Java, and JavaScript."],
+    "bruteForce": { "idea": "Check each value with % 2. This is already the best you can do: every value must be looked at once.", "cost": "O(n) time, O(1) space." },
+    "wastedWork": "None. The lesson here is about writing the same idea correctly in each language.",
+    "pattern": "One pass with a counter.",
+    "improveSteps": ["Use x % 2 == 0 for even, which works for every sign.", "Avoid x % 2 == 1 as a test for odd."],
+    "dryRun": [
+      { "step": "x = -3", "state": "-3 % 2 = -1 (C/Java/JS) or 1 (Python). Not 0, count = 0" },
+      { "step": "x = -2", "state": "-2 % 2 = 0. count = 1" },
+      { "step": "x = -1", "state": "not 0. count = 1" },
+      { "step": "x = -4", "state": "0. count = 2" }
+    ],
+    "testPlan": ["Mixed list.", "Zero.", "Empty list.", "Negative odd and even values."],
+    "complexity": { "time": "O(n)", "space": "O(1)", "reason": "One look at each value, and one counter." }
+  },
+  "whyNotOthers": [
+    { "approach": "Count odd values with x % 2 == 1, then subtract from n", "reason": "In C, Java, and JavaScript, -3 % 2 is -1, so negative odd values are missed." },
+    { "approach": "Divide by 2 and check if the result has a fraction", "reason": "Integer division drops the fraction, so this check does not work the same way in every language." }
+  ],
+  "spotNextTime": "When you use % with negative numbers, remember that the sign of the answer depends on the language. Compare with 0 when you can.",
+  "program": {
+    "id": "count-evens",
+    "title": "Count the even numbers",
+    "dir": "code",
+    "signature": { "name": "countEvens", "params": [{ "name": "nums", "type": "int[]" }], "returns": "int" },
+    "reference": "count-evens"
+  },
+  "followUps": [
+    "What does -7 % 3 give in Python, and in Java?",
+    "Can you test evenness with a bit operation?",
+    "How would you count the odd values safely?"
+  ]
+}

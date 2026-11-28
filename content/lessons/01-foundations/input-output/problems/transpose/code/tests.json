@@ -1,0 +1,12 @@
+{
+  "cases": [
+    { "name": "2 rows, 3 columns", "category": "normal", "input": ["2 3\n1 2 3\n4 5 6\n"], "expected": "1 4\n2 5\n3 6\n" },
+    { "name": "a square grid", "category": "normal", "input": ["2 2\n1 2\n3 4\n"], "expected": "1 3\n2 4\n" },
+    { "name": "one row becomes one column", "category": "normal", "input": ["1 3\n7 8 9\n"], "expected": "7\n8\n9\n" },
+    { "name": "no rows: print nothing", "category": "empty", "input": ["0 3\n"], "expected": "" },
+    { "name": "one cell", "category": "single", "input": ["1 1\n5\n"], "expected": "5\n" },
+    { "name": "repeated values", "category": "duplicates", "input": ["2 2\n1 1\n1 1\n"], "expected": "1 1\n1 1\n" },
+    { "name": "negative values", "category": "negative", "input": ["2 2\n-1 -2\n-3 -4\n"], "expected": "-1 -3\n-2 -4\n" },
+    { "name": "500 by 400 grid", "category": "large", "generate": { "gen": "io-matrix", "n": 500, "cols": 400, "seed": 171, "min": -1000000, "max": 1000000 } }
+  ]
+}

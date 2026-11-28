@@ -1,0 +1,52 @@
+{
+  "id": "transpose",
+  "title": "Turn a grid on its side",
+  "difficulty": "hard",
+  "lesson": "input-output",
+  "statement": "Write a whole program. The first line has two numbers: r (rows) and c (columns). Then come r lines, each with c whole numbers. Print the grid turned on its side: the first column becomes the first line, the second column becomes the second line, and so on. Put one space between numbers. If r or c is 0, print nothing.",
+  "examples": [
+    { "input": "2 3\n1 2 3\n4 5 6", "output": "1 4\n2 5\n3 6", "explain": "The column 1, 4 becomes the first line, and so on." },
+    { "input": "1 3\n7 8 9", "output": "7\n8\n9", "explain": "One row becomes one column." }
+  ],
+  "constraints": ["0 ≤ r, c ≤ 1000", "r × c ≤ 200000"],
+  "clues": ["read a grid", "rows and columns", "print in a different order"],
+  "hints": [
+    "You must print the first column before the last row has been read. So what do you need to do first?",
+    "Store the whole grid. Then print it with the loops swapped: the outer loop goes over columns and the inner loop over rows.",
+    "For each column j: join grid[0][j], grid[1][j], ..., grid[r − 1][j] with spaces and print the line. In C, store the grid in one array and use index i × c + j."
+  ],
+  "walkthrough": {
+    "restate": "Read an r by c grid and print its columns as rows.",
+    "smallExamples": ["A 2 × 2 grid [1 2 / 3 4] prints [1 3 / 2 4].", "A 1 × 3 grid prints three lines."],
+    "edgeCases": ["r = 0 or c = 0 prints nothing.", "A single cell.", "A large grid where fast input and output matter."],
+    "bruteForce": { "idea": "For each output line j, read the input again and pick out column j.", "cost": "You cannot read standard input twice, so this does not even work. Storing the grid is required." },
+    "wastedWork": "Reading the input many times is impossible. Reading it once into memory is the fix.",
+    "pattern": "Store a grid, then walk it in a different order. Use row-major indexing (i × c + j) in C.",
+    "improveSteps": ["Read r, c, and all r × c values once.", "Loop over columns outside and rows inside.", "Build each output line and print it."],
+    "dryRun": [
+      { "step": "Read", "state": "r = 2, c = 3, grid = [[1, 2, 3], [4, 5, 6]]" },
+      { "step": "j = 0", "state": "print \"1 4\"" },
+      { "step": "j = 1", "state": "print \"2 5\"" },
+      { "step": "j = 2", "state": "print \"3 6\"" }
+    ],
+    "testPlan": ["2 × 3 grid.", "Square grid.", "One row.", "r = 0.", "500 × 400 grid."],
+    "complexity": { "time": "O(r × c)", "space": "O(r × c)", "reason": "Each value is read once, stored once, and printed once." }
+  },
+  "whyNotOthers": [
+    { "approach": "Print while reading", "reason": "The first output line needs a value from every input row, including the last row, so you must read everything first." },
+    { "approach": "Swap grid[i][j] with grid[j][i] in place", "reason": "That only works for square grids. A 2 × 3 grid turned on its side is 3 × 2, a different shape." }
+  ],
+  "spotNextTime": "When the output order is different from the input order, store the input first, then walk it in the order you need.",
+  "program": {
+    "id": "transpose",
+    "title": "Turn a grid on its side",
+    "kind": "io",
+    "dir": "code",
+    "reference": "io-transpose"
+  },
+  "followUps": [
+    "Where is row i, column j stored when a grid is kept in one long array?",
+    "How would you turn the grid by 90 degrees clockwise instead?",
+    "What is the largest grid you could read in one second in each language? How would you find out?"
+  ]
+}

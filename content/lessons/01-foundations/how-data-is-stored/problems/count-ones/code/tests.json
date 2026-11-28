@@ -1,0 +1,14 @@
+{
+  "cases": [
+    { "name": "13 is 1101", "category": "normal", "input": [13], "expected": 3 },
+    { "name": "a power of two has one 1", "category": "normal", "input": [64], "expected": 1 },
+    { "name": "zero has no 1 digits", "category": "empty", "input": [0], "expected": 0 },
+    { "name": "one", "category": "single", "input": [1], "expected": 1 },
+    { "name": "all digits are 1 (1111111)", "category": "duplicates", "input": [127], "expected": 7 },
+    { "name": "largest int has 31 ones", "category": "large", "input": [2147483647], "expected": 31 },
+    { "name": "a random large number", "category": "large", "generate": { "gen": "random-int", "n": 1, "seed": 92, "min": 1000000000, "max": 2147483647 } }
+  ],
+  "notApplicable": [
+    { "category": "negative", "reason": "The problem is for numbers 0 and above. Negative numbers use two's complement, which is covered in the bit manipulation lesson." }
+  ]
+}

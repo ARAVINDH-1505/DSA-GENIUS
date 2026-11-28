@@ -33,8 +33,17 @@ function H2({ children }: { children?: React.ReactNode }) {
   return <h2 id={slugify(textOf(children))}>{children}</h2>;
 }
 
+/** Wide tables scroll sideways inside their own box, so the page never gets wider than the screen. */
+function Table(props: React.ComponentProps<"table">) {
+  return (
+    <div className="my-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Table">
+      <table {...props} className="!my-0" />
+    </div>
+  );
+}
+
 /** Components that MDX files may use. */
-export const mdxComponents = { T, Callout, ArrayFigure, TreeFigure, h2: H2 };
+export const mdxComponents = { T, Callout, ArrayFigure, TreeFigure, h2: H2, table: Table };
 
 export async function renderMdx(source: string) {
   return compileMDX<Record<string, unknown>>({
