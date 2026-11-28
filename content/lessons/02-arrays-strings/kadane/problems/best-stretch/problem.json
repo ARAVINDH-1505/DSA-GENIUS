@@ -1,0 +1,63 @@
+{
+  "id": "best-stretch",
+  "title": "Best stretch of days",
+  "difficulty": "easy",
+  "lesson": "kadane",
+  "statement": "A game gives you a score for each day. A score can be positive, zero, or negative. You may pick one block of days that sit next to each other, and you get the total of their scores. You may also pick no days at all, and then your total is 0. Return the largest total you can get.",
+  "examples": [
+    { "input": "scores = [3, -5, 4, 2, -1, 3]", "output": "8", "explain": "Pick the days with scores 4, 2, -1, 3. Their total is 8." },
+    { "input": "scores = [-3, -1, -4]", "output": "0", "explain": "Every day loses points, so the best choice is to pick no days." }
+  ],
+  "constraints": [
+    "0 ≤ number of days ≤ 100000",
+    "-1000000000 ≤ each score ≤ 1000000000",
+    "The answer may not fit in a 32-bit int."
+  ],
+  "clues": ["block of neighbouring items", "largest total", "may pick nothing"],
+  "hints": [
+    "Think about the best block that ends on each day. How does it relate to the best block that ends on the day before?",
+    "This is Kadane's algorithm. The only change is that an empty block, with total 0, is allowed.",
+    "Keep a running total. If it drops below 0, reset it to 0. After each day, compare the running total with the best total."
+  ],
+  "walkthrough": {
+    "restate": "Find the largest sum of a block of neighbouring numbers. If every block has a negative sum, the answer is 0.",
+    "smallExamples": ["[3, -5, 4, 2, -1, 3] gives 8 from the block 4, 2, -1, 3.", "[-1, 5, -1] gives 5 from the block 5."],
+    "edgeCases": ["No days gives 0.", "All negative days gives 0.", "Very large totals need a long type."],
+    "bruteForce": { "idea": "Try every start day and every end day. Add up each block and keep the best, starting from 0.", "cost": "O(n²) time with a running sum, O(1) space." },
+    "wastedWork": "Blocks that start on different days but end on the same day share most of their sum. The brute force adds those shared parts again and again.",
+    "pattern": "Kadane's algorithm: the best block ending here is either empty or the best block ending yesterday plus today.",
+    "improveSteps": [
+      "Keep one running total for the best block that ends today.",
+      "If the running total is negative, replace it with 0, because an empty block is better.",
+      "After each day, update the best total."
+    ],
+    "dryRun": [
+      { "step": "Start", "state": "current = 0, best = 0" },
+      { "step": "Day 1 (3)", "state": "current = 3, best = 3" },
+      { "step": "Day 2 (-5)", "state": "current = max(0, -2) = 0, best = 3" },
+      { "step": "Day 3 (4)", "state": "current = 4, best = 4" },
+      { "step": "Day 4 (2)", "state": "current = 6, best = 6" },
+      { "step": "Day 5 (-1)", "state": "current = 5, best = 6" },
+      { "step": "Day 6 (3)", "state": "current = 8, best = 8" }
+    ],
+    "testPlan": ["Normal mixed days.", "Empty list.", "One negative day.", "All negative days.", "100000 large values to check the long type."],
+    "complexity": { "time": "O(n)", "space": "O(1)", "reason": "One pass over the days, and only two numbers are kept." }
+  },
+  "whyNotOthers": [
+    { "approach": "Sorting the scores", "reason": "Sorting changes the order of the days, but the block must be days that sit next to each other." },
+    { "approach": "Taking every positive day", "reason": "Positive days may be far apart. You can only pick one block of neighbouring days." }
+  ],
+  "spotNextTime": "If a problem asks for the best total of one block of neighbouring items, think of Kadane. If an empty choice is allowed, reset to 0 instead of to the current item.",
+  "program": {
+    "id": "best-stretch",
+    "title": "Best stretch of days",
+    "dir": "code",
+    "signature": { "name": "bestStretchScore", "params": [{ "name": "scores", "type": "int[]" }], "returns": "long" },
+    "reference": "max-subarray-allow-empty"
+  },
+  "followUps": [
+    "What is the time and space cost of your answer?",
+    "How would you also return the first and last day of the best block?",
+    "What changes if you must pick at least one day?"
+  ]
+}

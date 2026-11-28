@@ -8,6 +8,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { LIMITS, analyse, mdxToPlainText } from "../src/lib/readability";
+import { lessonSchema, problemSchema } from "../src/content/lessonSchema";
+import { listLessonDirs, listProblemDirs } from "../src/content/lessons";
+import { record } from "../src/visualiser/core/recorder";
+import { TRACERS } from "../src/visualiser/registry";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const CONTENT = path.join(ROOT, "content");
@@ -58,6 +62,65 @@ docs.push(
   ),
 );
 
+// Lessons and problems
+for (const [, topic, dir] of listLessonDirs()) {
+  const mdxPath = path.join(dir, "lesson.mdx");
+  if (fs.existsSync(mdxPath)) docs.push({ name: `${topic}/lesson.mdx`, text: mdxToPlainText(fs.readFileSync(mdxPath, "utf8")), checkGrade: true });
+  const l = lessonSchema.parse(JSON.parse(fs.readFileSync(path.join(dir, "lesson.json"), "utf8")));
+  docs.push(
+    lines(
+      `${topic}/lesson.json`,
+      [
+        ...l.complexity.flatMap((c) => [c.timeReason, c.spaceReason]),
+        ...l.mistakes.flatMap((m) => [m.mistake, m.fix]),
+        ...l.edgeCases.map((e) => e.why),
+        ...l.patterns.flatMap((p) => [p.clue, p.example]),
+        ...l.quiz.flatMap((q) => [q.q, q.why]),
+        ...l.summary,
+      ],
+      true,
+    ),
+  );
+  for (const pdir of listProblemDirs(dir)) {
+    const p = problemSchema.parse(JSON.parse(fs.readFileSync(path.join(pdir, "problem.json"), "utf8")));
+    const w = p.walkthrough;
+    docs.push(
+      lines(
+        `${p.id}/problem.json`,
+        [
+          p.statement,
+          ...p.examples.map((e) => e.explain),
+          ...p.hints,
+          w.restate,
+          ...w.smallExamples,
+          ...w.edgeCases,
+          w.bruteForce.idea,
+          w.wastedWork,
+          w.pattern,
+          ...w.improveSteps,
+          ...w.testPlan,
+          w.complexity.reason,
+          ...p.whyNotOthers.map((o) => o.reason),
+          p.spotNextTime,
+          ...p.followUps,
+        ],
+        true,
+      ),
+    );
+  }
+}
+
+// Animation captions: run every tracer on its sample inputs and check each caption and "what changed" note.
+for (const def of Object.values(TRACERS)) {
+  const texts = new Set<string>();
+  for (const s of def.samples) {
+    const r = record(def, s.input);
+    if (r.ok) for (const step of r.steps) texts.add(step.caption).add(step.changed);
+  }
+  texts.add(def.inputHelp);
+  docs.push(lines(`captions: ${def.id}`, [...texts]));
+}
+
 // ---------- Report ----------
 let failed = 0;
 console.log(
@@ -69,7 +132,7 @@ for (const doc of docs) {
   const problems = doc.checkGrade ? r.problems : r.problems.filter((p) => !p.startsWith("Grade level"));
   const status = problems.length === 0 ? "ok  " : "FAIL";
   console.log(
-    `${status} ${doc.name.padEnd(24)} words ${String(r.words).padStart(5)}  avg sentence ${r.averageSentenceWords.toFixed(1).padStart(4)}  grade ${r.grade.toFixed(1).padStart(4)}`,
+    `${status} ${doc.name.padEnd(34)} words ${String(r.words).padStart(5)}  avg sentence ${r.averageSentenceWords.toFixed(1).padStart(4)}  grade ${r.grade.toFixed(1).padStart(4)}`,
   );
   for (const p of problems) console.log(`       - ${p}`);
   if (problems.length) failed++;

@@ -8,3 +8,6 @@ next-env.d.ts
 # Generated at build time
 public/search-index.json
 src/generated/
+
+# Algorithm test work folder
+.algo-tests/

@@ -1,0 +1,177 @@
+{
+  "id": "kadane",
+  "group": "02-arrays-strings",
+  "title": "Kadane's Algorithm",
+  "level": "intermediate",
+  "prerequisites": ["array-traversal", "complexity-big-o"],
+  "terms": ["array", "subarray", "index", "brute-force", "time-complexity", "space-complexity", "big-o", "overflow", "variable", "loop"],
+  "visualisers": [
+    {
+      "tracer": "kadane",
+      "title": "Kadane's algorithm, step by step",
+      "program": "kadane",
+      "defaultInput": "-2, 1, -3, 4, -1, 2, 1, -5, 4"
+    }
+  ],
+  "compare": {
+    "title": "Brute force or Kadane: count the steps",
+    "brute": { "tracer": "kadane-brute", "program": "brute", "label": "Brute force (try every block)" },
+    "optimal": { "tracer": "kadane", "program": "kadane", "label": "Kadane (one pass)" },
+    "defaultInput": "3, -4, 5, -1, 2, -6, 1"
+  },
+  "programs": [
+    {
+      "id": "kadane",
+      "title": "Kadane's algorithm",
+      "dir": "code/kadane",
+      "signature": { "name": "maxSubarraySum", "params": [{ "name": "nums", "type": "int[]" }], "returns": "long" },
+      "reference": "max-subarray"
+    },
+    {
+      "id": "brute",
+      "title": "Brute force",
+      "dir": "code/brute",
+      "signature": { "name": "maxSubarraySum", "params": [{ "name": "nums", "type": "int[]" }], "returns": "long" },
+      "reference": "max-subarray"
+    }
+  ],
+  "complexity": [
+    {
+      "label": "Kadane's algorithm",
+      "time": { "best": "O(n)", "average": "O(n)", "worst": "O(n)" },
+      "space": "O(1)",
+      "timeReason": "The loop visits each item once. At each item it does a fixed amount of work: one addition and two comparisons.",
+      "spaceReason": "It only keeps two numbers, current and best. The memory does not grow with the size of the array."
+    },
+    {
+      "label": "Brute force",
+      "time": { "best": "O(n²)", "average": "O(n²)", "worst": "O(n²)" },
+      "space": "O(1)",
+      "timeReason": "There are about n × n ÷ 2 blocks. The inner loop adds one item to the running total, so each block costs one step.",
+      "spaceReason": "It only keeps a running total and the best value."
+    }
+  ],
+  "mistakes": [
+    {
+      "mistake": "Starting best at 0.",
+      "fix": "If every number is negative, the answer is the largest negative number, not 0. Start best at the first item."
+    },
+    {
+      "mistake": "Resetting current to 0 when it becomes negative, and then adding the next item.",
+      "fix": "This works only if an empty block is allowed. For the usual rule (at least one item), use current = max(x, current + x)."
+    },
+    {
+      "mistake": "Updating best before updating current.",
+      "fix": "First decide the best block that ends here (current). Then compare it with best."
+    },
+    {
+      "mistake": "Using int for the sums in C or Java.",
+      "fix": "With many large values, the sum can be bigger than about 2.1 billion. Use long long in C and long in Java."
+    },
+    {
+      "mistake": "Forgetting the empty array.",
+      "fix": "Check the length first. Agree with the interviewer on what an empty array should return."
+    }
+  ],
+  "edgeCases": [
+    { "input": "[]", "expected": "0 (our agreed rule)", "why": "An empty array has no block. Many problems promise at least one item, but ask first." },
+    { "input": "[-3]", "expected": "-3", "why": "One item is the only possible block." },
+    { "input": "[-5, -2, -8]", "expected": "-2", "why": "All items are negative, so the best block is the single largest item." },
+    { "input": "[0, 0, 0]", "expected": "0", "why": "Zeros do not change the sum. Any block gives 0." },
+    { "input": "100000 copies of 1000000000", "expected": "100000000000000", "why": "The total does not fit in a 32-bit int. A long type is needed." }
+  ],
+  "patterns": [
+    {
+      "name": "Best block ending here",
+      "clue": "The problem asks for the best block of neighbouring items.",
+      "example": "Largest sum of a subarray. Largest profit over a run of days."
+    },
+    {
+      "name": "Keep or restart",
+      "clue": "At each item, you can either continue the old run or start a new run.",
+      "example": "Longest run of days with a positive balance."
+    },
+    {
+      "name": "Run Kadane twice (max and min)",
+      "clue": "The array is a circle, so a block may wrap from the end to the start.",
+      "example": "Maximum circular subarray sum: total minus the smallest block."
+    },
+    {
+      "name": "Kadane with an extra state",
+      "clue": "You may skip, delete, or change one item.",
+      "example": "Maximum subarray sum with at most one deletion."
+    }
+  ],
+  "problems": {
+    "easy": ["best-stretch"],
+    "medium": ["circular-best-sum"],
+    "hard": ["best-sum-one-removal"]
+  },
+  "quiz": [
+    {
+      "q": "What does the variable current store at index i?",
+      "options": [
+        "The sum of all items so far",
+        "The best sum of a block that ends exactly at index i",
+        "The best sum seen anywhere so far",
+        "The number of items in the best block"
+      ],
+      "answer": 1,
+      "why": "current is the best block that must end at i. The best block anywhere is stored in best."
+    },
+    {
+      "q": "For the array [-5, -2, -8], what does Kadane's algorithm return?",
+      "options": ["0", "-15", "-2", "-5"],
+      "answer": 2,
+      "why": "The block must have at least one item. The best single item is -2."
+    },
+    {
+      "q": "What is the time complexity of Kadane's algorithm on n items?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n²)"],
+      "answer": 2,
+      "why": "It visits each item once and does a fixed amount of work there."
+    },
+    {
+      "q": "At an item x, when do we start a new block at x?",
+      "options": [
+        "When x is negative",
+        "When current + x is smaller than x",
+        "When best is negative",
+        "Every time x is bigger than best"
+      ],
+      "answer": 1,
+      "why": "If current + x < x, then the old block only makes things worse. So x alone is better."
+    },
+    {
+      "q": "Why do the C and Java versions use long long and long?",
+      "options": [
+        "Because long is faster than int",
+        "Because the sum of many large numbers can be too big for an int",
+        "Because array items must be long",
+        "There is no reason"
+      ],
+      "answer": 1,
+      "why": "An int holds values up to about 2.1 billion. The sum of 100000 values of one billion is much bigger."
+    },
+    {
+      "q": "How much extra memory does Kadane's algorithm use?",
+      "options": ["O(1)", "O(n)", "O(n²)", "O(log n)"],
+      "answer": 0,
+      "why": "It keeps only two numbers, no matter how long the array is."
+    }
+  ],
+  "summary": [
+    "Kadane's algorithm finds the largest sum of a block of neighbouring items.",
+    "At each item, keep the old block and add the item, or start a new block at the item.",
+    "current is the best block that ends here, and best is the best block seen so far.",
+    "It takes O(n) time and O(1) extra memory, much faster than the O(n²) brute force.",
+    "Watch out for all-negative arrays, the empty array, and sums that need a long type."
+  ],
+  "cheatSheet": [
+    "current = max(x, current + x)",
+    "best = max(best, current)",
+    "Start both at the first item, not at 0.",
+    "Time O(n), space O(1).",
+    "Circular version: answer = max(best block, total - smallest block), unless all items are negative."
+  ]
+}

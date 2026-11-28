@@ -185,3 +185,37 @@ describe("revision boxes", () => {
     expect(nextReviewDay("2026-01-01", 5)).toBe("2026-01-31");
   });
 });
+
+describe("quizzes, mistakes, and problems", () => {
+  it("keeps the best quiz score", async () => {
+    const { recordQuizScore } = await import("@/storage/store");
+    let d = recordQuizScore(defaultData(), "kadane", 50);
+    d = recordQuizScore(d, "kadane", 30);
+    expect(d.progress.kadane?.quizBest).toBe(50);
+    expect(d.progress.kadane?.status).toBe("reading");
+    d = recordQuizScore(setLessonStatus(d, "kadane", "done"), "kadane", 100);
+    expect(d.progress.kadane?.quizBest).toBe(100);
+    expect(d.progress.kadane?.status).toBe("done");
+  });
+
+  it("saves a mistake for review tomorrow and replaces the same question", async () => {
+    const { saveMistake } = await import("@/storage/store");
+    const m = { id: "quiz:kadane:1", source: "quiz:kadane", question: "Q", yourAnswer: "A", correct: "B" };
+    let d = saveMistake(defaultData(), m, "2026-03-10");
+    expect(d.mistakes).toHaveLength(1);
+    expect(d.mistakes[0]).toMatchObject({ box: 1, nextReview: "2026-03-11" });
+    d = saveMistake(d, { ...m, yourAnswer: "C" }, "2026-03-12");
+    expect(d.mistakes).toHaveLength(1);
+    expect(d.mistakes[0]?.yourAnswer).toBe("C");
+  });
+
+  it("tracks hints and never downgrades solved", async () => {
+    const { updateProblem } = await import("@/storage/store");
+    let d = updateProblem(defaultData(), "p", { hintsUsed: 2 });
+    d = updateProblem(d, "p", { hintsUsed: 1 });
+    expect(d.problems.p?.hintsUsed).toBe(2);
+    d = updateProblem(d, "p", { status: "solved", attempt: true });
+    d = updateProblem(d, "p", { status: "tried" });
+    expect(d.problems.p).toEqual({ status: "solved", hintsUsed: 2, attempts: 1 });
+  });
+});

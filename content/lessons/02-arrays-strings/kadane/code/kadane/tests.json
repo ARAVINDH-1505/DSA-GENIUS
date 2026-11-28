@@ -1,0 +1,18 @@
+{
+  "cases": [
+    { "name": "classic mixed example", "category": "normal", "input": [[-2, 1, -3, 4, -1, 2, 1, -5, 4]], "expected": 6 },
+    { "name": "best block is the whole array", "category": "normal", "input": [[1, 2, 3, 4]], "expected": 10 },
+    { "name": "best block is in the middle", "category": "normal", "input": [[5, -9, 6, -2, 3]], "expected": 7 },
+    { "name": "empty array gives 0", "category": "empty", "input": [[]], "expected": 0 },
+    { "name": "one positive item", "category": "single", "input": [[5]], "expected": 5 },
+    { "name": "one negative item", "category": "single", "input": [[-3]], "expected": -3 },
+    { "name": "all the same positive", "category": "duplicates", "input": [[2, 2, 2]], "expected": 6 },
+    { "name": "all the same negative", "category": "duplicates", "input": [[-1, -1, -1]], "expected": -1 },
+    { "name": "zeros", "category": "duplicates", "input": [[0, 0, 0, 0]], "expected": 0 },
+    { "name": "all negative picks the largest one", "category": "negative", "input": [[-5, -2, -8]], "expected": -2 },
+    { "name": "negative numbers break the blocks", "category": "negative", "input": [[3, -4, 5, -1, 2, -6, 1]], "expected": 6 },
+    { "name": "100000 random values up to one billion", "category": "large", "generate": { "gen": "random-int-array", "n": 100000, "seed": 7, "min": -1000000000, "max": 1000000000 } },
+    { "name": "sum too big for int (needs long)", "category": "large", "generate": { "gen": "constant-int-array", "n": 100000, "value": 1000000000 } },
+    { "name": "100000 values that are all negative", "category": "large", "generate": { "gen": "random-int-array", "n": 100000, "seed": 11, "min": -1000000000, "max": -1 } }
+  ]
+}

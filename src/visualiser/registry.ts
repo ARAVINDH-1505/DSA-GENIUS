@@ -1,0 +1,21 @@
+/**
+ * All tracers, by id. Lessons refer to tracers by these ids in lesson.json.
+ * To add an algorithm: write a tracer in tracers/, then add it here.
+ */
+import type { TracerDef } from "./core/types";
+import { kadaneBruteTracer, kadaneTracer } from "./tracers/kadane";
+import { inorderTracer, levelorderTracer, postorderTracer, preorderTracer } from "./tracers/trees";
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const TRACERS: Record<string, TracerDef<any>> = {
+  [kadaneTracer.id]: kadaneTracer,
+  [kadaneBruteTracer.id]: kadaneBruteTracer,
+  [preorderTracer.id]: preorderTracer,
+  [inorderTracer.id]: inorderTracer,
+  [postorderTracer.id]: postorderTracer,
+  [levelorderTracer.id]: levelorderTracer,
+};
+
+export function getTracer(id: string): TracerDef<unknown> | undefined {
+  return TRACERS[id];
+}

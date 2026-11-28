@@ -1,6 +1,6 @@
 {
   "name": "dsa-genius",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "A free, static website that teaches Data Structures and Algorithms from zero to interview level.",
   "type": "module",
@@ -15,11 +15,14 @@
     "search-index": "tsx scripts/build-search-index.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check": "npm run content && npm run typecheck && npm run test",
+    "check": "npm run content && npm run typecheck && npm run test && npm run test:algos",
     "build": "npm run check && next build && tsx scripts/flatten-rsc.ts",
-    "preview": "tsx scripts/serve-out.ts"
+    "preview": "tsx scripts/serve-out.ts",
+    "test:algos": "tsx scripts/algo-tests/run.ts"
   },
   "dependencies": {
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
     "framer-motion": "14.14.0",
     "lucide-react": "1.83.0",
     "minisearch": "7.2.0",
@@ -27,6 +30,9 @@
     "next-mdx-remote": "6.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "remark-gfm": "4.0.1",
+    "shiki": "4.6.0",
+    "three": "0.187.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -34,6 +40,7 @@
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
     "gray-matter": "4.0.3",
     "syllable": "5.0.1",
     "tailwindcss": "4.3.5",

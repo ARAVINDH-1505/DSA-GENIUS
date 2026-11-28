@@ -1,0 +1,59 @@
+## Real-life example
+
+Imagine a shop that writes down its profit for each day. Some days make money, and some days lose money.
+The owner asks a simple question: "Which run of days in a row made the most money in total?"
+
+You could check every possible run of days. But there is a faster way.
+Walk through the days once. Each day, ask: "Is it better to continue the current run, or to start a new run today?"
+If the run so far is losing money, it can only pull today down. So you drop it and start fresh.
+
+That simple idea is Kadane's algorithm.
+
+## Simple definition
+
+Kadane's algorithm finds the largest sum of a subarray. A subarray is a block of items that sit next to each other.
+It looks at each item once. At each item, it keeps the best sum of a block that ends exactly there.
+
+## Why it exists
+
+The simple method tries every block. For n items there are about n × n ÷ 2 blocks, so it is slow for big inputs.
+Kadane's algorithm gets the same answer in one pass.
+
+People use this idea when they look for the best stretch of anything:
+
+- the best run of days for a share price or a shop,
+- the strongest part of a signal in a sound or radio recording,
+- the brightest strip in one row of a picture.
+
+It is also a common interview question, and a simple first example of dynamic programming.
+
+## Visual explanation
+
+Here is the classic example. The best block is shown with a thick border.
+
+<ArrayFigure values="-2, 1, -3, 4, -1, 2, 1, -5, 4" from="3" to="6" label="best block, sum 6" />
+
+Kadane keeps two numbers as it moves from left to right:
+
+| Name | What it means |
+|---|---|
+| current | The best sum of a block that ends at this item. |
+| best | The best sum of any block seen so far. |
+
+At each new item x, there are only two choices for the block that ends at x:
+
+1. Add x to the block that ended just before it. The sum is current + x.
+2. Start a new block that holds only x. The sum is x.
+
+So current = max(x, current + x). Then best = max(best, current).
+
+<Callout kind="tip">
+A new block starts exactly when the old current is negative. A negative total can only make the next sum smaller.
+</Callout>
+
+Here are the values for the example above:
+
+| Item | -2 | 1 | -3 | 4 | -1 | 2 | 1 | -5 | 4 |
+|---|---|---|---|---|---|---|---|---|---|
+| current | -2 | 1 | -2 | 4 | 3 | 5 | 6 | 1 | 5 |
+| best | -2 | 1 | 1 | 4 | 4 | 5 | 6 | 6 | 6 |

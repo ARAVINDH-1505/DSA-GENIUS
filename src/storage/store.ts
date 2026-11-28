@@ -212,3 +212,54 @@ export function nextReviewDay(day: string, box: number): string {
   const gap = REVIEW_GAPS[Math.min(5, Math.max(1, box)) - 1]!;
   return addDays(day, gap);
 }
+
+// ---------- Quizzes, mistakes, and problems (Stage 3) ----------
+
+/** Saves the best quiz score (0 to 100) for a lesson. A lower score never replaces a higher one. */
+export function recordQuizScore(data: SavedData, lessonId: string, percent: number, now: Date = new Date()): SavedData {
+  const old = data.progress[lessonId];
+  const best = Math.max(old?.quizBest ?? 0, Math.round(Math.min(100, Math.max(0, percent))));
+  return {
+    ...data,
+    progress: {
+      ...data.progress,
+      [lessonId]: { status: old?.status ?? "reading", ...old, quizBest: best, updatedAt: now.toISOString() },
+    },
+  };
+}
+
+/**
+ * Saves a wrong answer in the mistake notebook. It comes back for review tomorrow (box 1).
+ * If the same question is already saved, it moves back to box 1 with the new answer.
+ */
+export function saveMistake(
+  data: SavedData,
+  m: { id: string; source: string; question: string; yourAnswer: string; correct: string },
+  day: string,
+  now: Date = new Date(),
+): SavedData {
+  const entry = { ...m, savedAt: now.toISOString(), box: 1, nextReview: nextReviewDay(day, 1) };
+  const others = data.mistakes.filter((x) => x.id !== m.id);
+  return { ...data, mistakes: [...others, entry] };
+}
+
+/** Records progress on a practice problem. Hints used only go up; "solved" is never downgraded to "tried". */
+export function updateProblem(
+  data: SavedData,
+  problemId: string,
+  change: { hintsUsed?: number; status?: "tried" | "solved"; attempt?: boolean },
+): SavedData {
+  const old = data.problems[problemId] ?? { status: "tried" as const, hintsUsed: 0, attempts: 0 };
+  const status = old.status === "solved" ? "solved" : (change.status ?? old.status);
+  return {
+    ...data,
+    problems: {
+      ...data.problems,
+      [problemId]: {
+        status,
+        hintsUsed: Math.min(3, Math.max(old.hintsUsed, change.hintsUsed ?? 0)),
+        attempts: old.attempts + (change.attempt ? 1 : 0),
+      },
+    },
+  };
+}

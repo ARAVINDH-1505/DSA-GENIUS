@@ -1,0 +1,137 @@
+{
+  "id": "tree-traversals",
+  "group": "07-trees",
+  "title": "Tree Traversals",
+  "level": "basic",
+  "prerequisites": ["binary-trees", "recursion", "queue-basics"],
+  "terms": ["tree", "node", "root", "leaf", "traversal", "recursion", "base-case", "call-stack", "queue", "bfs", "dfs", "time-complexity", "space-complexity"],
+  "visualisers": [
+    { "tracer": "preorder", "title": "Preorder: node, left, right", "program": "preorder", "defaultInput": "[1, 2, 3, 4, 5, null, 6]" },
+    { "tracer": "inorder", "title": "Inorder: left, node, right", "program": "inorder", "defaultInput": "[1, 2, 3, 4, 5, null, 6]" },
+    { "tracer": "postorder", "title": "Postorder: left, right, node", "program": "postorder", "defaultInput": "[1, 2, 3, 4, 5, null, 6]" },
+    { "tracer": "levelorder", "title": "Level order: level by level", "program": "levelorder", "defaultInput": "[1, 2, 3, 4, 5, null, 6]" }
+  ],
+  "programs": [
+    {
+      "id": "preorder",
+      "title": "Preorder traversal",
+      "dir": "code/preorder",
+      "signature": { "name": "preorderTraversal", "params": [{ "name": "root", "type": "tree" }], "returns": "int[]" },
+      "reference": "preorder"
+    },
+    {
+      "id": "inorder",
+      "title": "Inorder traversal",
+      "dir": "code/inorder",
+      "signature": { "name": "inorderTraversal", "params": [{ "name": "root", "type": "tree" }], "returns": "int[]" },
+      "reference": "inorder"
+    },
+    {
+      "id": "postorder",
+      "title": "Postorder traversal",
+      "dir": "code/postorder",
+      "signature": { "name": "postorderTraversal", "params": [{ "name": "root", "type": "tree" }], "returns": "int[]" },
+      "reference": "postorder"
+    },
+    {
+      "id": "levelorder",
+      "title": "Level order traversal",
+      "dir": "code/levelorder",
+      "signature": { "name": "levelorderTraversal", "params": [{ "name": "root", "type": "tree" }], "returns": "int[]" },
+      "reference": "levelorder"
+    }
+  ],
+  "complexity": [
+    {
+      "label": "Preorder, inorder, postorder (recursive)",
+      "time": { "best": "O(n)", "average": "O(n)", "worst": "O(n)" },
+      "space": "O(h)",
+      "timeReason": "Each node is visited once, and each visit does a fixed amount of work.",
+      "spaceReason": "The call stack holds one frame for each level on the current path. That is the height h. It is about log n for a balanced tree, but n for a tree that leans fully to one side."
+    },
+    {
+      "label": "Level order (queue)",
+      "time": { "best": "O(n)", "average": "O(n)", "worst": "O(n)" },
+      "space": "O(w)",
+      "timeReason": "Each node enters the queue once and leaves it once.",
+      "spaceReason": "The queue holds at most about one level at a time. The widest level, w, can be about n ÷ 2 in a full tree."
+    }
+  ],
+  "mistakes": [
+    { "mistake": "Forgetting the base case for an empty child.", "fix": "Always start with: if the node is empty, return. Without it, the code reads a missing node and crashes." },
+    { "mistake": "Mixing up the three orders.", "fix": "The name tells you when the node itself is written: pre = before its children, in = between them, post = after them." },
+    { "mistake": "Using a stack for level order.", "fix": "Level order needs a queue (first in, first out). A stack gives a depth-first order instead." },
+    { "mistake": "Thinking inorder is always sorted.", "fix": "Inorder is sorted only for a binary search tree. For a general tree it is just left, node, right." },
+    { "mistake": "Assuming recursion uses no memory.", "fix": "Each call waits on the call stack. For a very deep tree, this can run out of stack space. Then use your own stack." }
+  ],
+  "edgeCases": [
+    { "input": "[] (empty tree)", "expected": "[]", "why": "The base case returns at once, so nothing is written." },
+    { "input": "[7] (only a root)", "expected": "[7] in every order", "why": "With no children, all four orders are the same." },
+    { "input": "[3, 2, null, 1] (leans left)", "expected": "pre [3, 2, 1], in [1, 2, 3], post [1, 2, 3]", "why": "A tree that leans to one side is as deep as it has nodes. It uses the most stack space." },
+    { "input": "[2, 2, 2] (same values)", "expected": "[2, 2, 2] in every order", "why": "Traversals follow the shape, not the values, so repeated values cause no problem." }
+  ],
+  "patterns": [
+    { "name": "Postorder combine", "clue": "The answer for a node needs the answers of its children first.", "example": "Height of a tree, size of a subtree, checking if a tree is balanced." },
+    { "name": "Preorder copy", "clue": "You must handle a node before its children, such as copying or saving a tree.", "example": "Write a tree as a string, then read it back." },
+    { "name": "Inorder on a search tree", "clue": "The tree is a binary search tree, and the problem talks about sorted order.", "example": "Find the k-th smallest value in a binary search tree." },
+    { "name": "Level by level", "clue": "The answer has one item per level, or asks about the nearest node.", "example": "Right side view, average of each level, smallest depth." },
+    { "name": "Two orders rebuild a tree", "clue": "You get two traversal lists of the same tree.", "example": "Rebuild a tree from preorder and inorder." }
+  ],
+  "problems": {
+    "easy": ["tree-height"],
+    "medium": ["right-side-view"],
+    "hard": ["rebuild-tree"]
+  },
+  "quiz": [
+    {
+      "q": "For the tree [1, 2, 3], what is the preorder list?",
+      "options": ["[2, 1, 3]", "[1, 2, 3]", "[2, 3, 1]", "[3, 2, 1]"],
+      "answer": 1,
+      "why": "Preorder writes the node first, then the left subtree, then the right subtree: 1, 2, 3."
+    },
+    {
+      "q": "For the tree [1, 2, 3], what is the inorder list?",
+      "options": ["[2, 1, 3]", "[1, 2, 3]", "[2, 3, 1]", "[1, 3, 2]"],
+      "answer": 0,
+      "why": "Inorder writes the left subtree, then the node, then the right subtree: 2, 1, 3."
+    },
+    {
+      "q": "Which data structure does level order traversal use?",
+      "options": ["A stack", "A queue", "A hash map", "A sorted array"],
+      "answer": 1,
+      "why": "A queue gives nodes back in the order they were added, so each level is finished before the next one starts."
+    },
+    {
+      "q": "What is the time complexity of any of these traversals on n nodes?",
+      "options": ["O(log n)", "O(n)", "O(n log n)", "O(n²)"],
+      "answer": 1,
+      "why": "Each node is visited exactly once."
+    },
+    {
+      "q": "To find the height of a tree, which order is the most natural?",
+      "options": ["Preorder", "Inorder", "Postorder", "None of them"],
+      "answer": 2,
+      "why": "You need the heights of both children before you can work out the height of the node. That is postorder."
+    },
+    {
+      "q": "A recursive traversal of a tree that leans fully to one side, with n nodes, uses how much stack space?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n²)"],
+      "answer": 2,
+      "why": "The path from the root to the deepest node has n nodes, and each one waits on the call stack."
+    }
+  ],
+  "summary": [
+    "A traversal visits every node of a tree once, in a fixed order.",
+    "Preorder is node, left, right. Inorder is left, node, right. Postorder is left, right, node.",
+    "These three are depth-first and are easy to write with recursion and a base case for an empty node.",
+    "Level order visits the tree level by level using a queue. It is breadth-first.",
+    "All four take O(n) time. Recursion uses O(h) stack space, and level order uses O(w) queue space."
+  ],
+  "cheatSheet": [
+    "pre = N L R, in = L N R, post = L R N.",
+    "Base case: if node is empty, return.",
+    "Level order: queue, take from the front, add children to the back.",
+    "Time O(n). Space O(h) for recursion, O(w) for the queue.",
+    "Inorder of a binary search tree is sorted."
+  ]
+}

@@ -6,6 +6,8 @@ import { LearnSidebar } from "@/components/learn/LearnSidebar";
 import { LevelBadge } from "@/components/ui/LevelBadge";
 import { BookmarkButton } from "@/components/ui/BookmarkButton";
 import { NotesPanel } from "@/components/ui/NotesPanel";
+import { LessonBadge } from "@/components/lesson/LessonStatus";
+import { loadAllLessons } from "@/content/lessons";
 
 type Params = { group: string };
 
@@ -25,6 +27,7 @@ export default async function GroupPage({ params }: { params: Promise<Params> })
   const group = getGroup((await params).group);
   if (!group) notFound();
 
+  const lessonIds = new Set(loadAllLessons().map((e) => e.lesson.id));
   const index = groups.findIndex((g) => g.id === group.id);
   const prev = groups[index - 1];
   const next = groups[index + 1];
@@ -62,11 +65,31 @@ export default async function GroupPage({ params }: { params: Promise<Params> })
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-card-2 text-sm font-bold tabular-nums">
                   {i + 1}
                 </span>
-                <h2 className="text-lg font-semibold">{t.title}</h2>
+                <h2 className="text-lg font-semibold">
+                  {lessonIds.has(t.id) ? (
+                    <Link href={`/learn/${group.id}/${t.id}/`} className="hover:text-accent">
+                      {t.title}
+                    </Link>
+                  ) : (
+                    t.title
+                  )}
+                </h2>
                 <LevelBadge level={t.level} />
-                <span className="ml-auto rounded-full bg-card-2 px-2.5 py-1 text-xs font-medium text-muted">
-                  Lesson coming in a later stage
-                </span>
+                {lessonIds.has(t.id) ? (
+                  <span className="ml-auto flex items-center gap-2">
+                    <LessonBadge lessonId={t.id} />
+                    <Link
+                      href={`/learn/${group.id}/${t.id}/`}
+                      className="rounded-lg bg-accent px-3 py-1.5 text-sm font-semibold text-on-accent hover:opacity-90"
+                    >
+                      Open lesson
+                    </Link>
+                  </span>
+                ) : (
+                  <span className="ml-auto rounded-full bg-card-2 px-2.5 py-1 text-xs font-medium text-muted">
+                    Lesson coming in a later stage
+                  </span>
+                )}
               </div>
               <p className="mt-2 text-muted">{t.short}</p>
             </li>

@@ -1,0 +1,56 @@
+## Real-life example
+
+Think of a family tree drawn on paper. You want to read out every name on it, and you must not miss anyone.
+
+You could start at the top person and go down one branch as far as it goes. Then you come back up and try the next branch.
+Or you could read the tree one generation at a time: first the grandparents, then the parents, then the children.
+
+Both ways read every name once. They just use a different order. A traversal is exactly this: a fixed order for visiting every node of a tree.
+
+## Simple definition
+
+A tree traversal visits every node of a tree exactly once, in a fixed order. For a binary tree, there are four common orders:
+
+- **Preorder**: the node, then its left subtree, then its right subtree.
+- **Inorder**: the left subtree, then the node, then the right subtree.
+- **Postorder**: the left subtree, then the right subtree, then the node.
+- **Level order**: one level at a time, from left to right.
+
+The first three go deep first, so they are depth-first. Level order goes wide first, so it is breadth-first.
+
+## Why it exists
+
+A tree is not a straight line like an array. So there is no single obvious order to read it.
+Traversals give us clear rules, and each rule is useful for a different job:
+
+- Preorder handles a node before its children. It is used to copy a tree or to save it as text.
+- Inorder reads a binary search tree in sorted order.
+- Postorder handles the children first. It is used to work out sizes and heights, or to delete a tree safely.
+- Level order finds the nearest nodes first. It is used for "per level" questions and shortest paths.
+
+Almost every tree problem in an interview starts with one of these four orders.
+
+## Visual explanation
+
+Here is the tree we use in the animation. It is written in level order as [1, 2, 3, 4, 5, null, 6].
+
+<TreeFigure values="[1, 2, 3, 4, 5, null, 6]" />
+
+Here are the four orders for this tree:
+
+| Order | Rule | Result |
+|---|---|---|
+| Preorder | node, left, right | 1, 2, 4, 5, 3, 6 |
+| Inorder | left, node, right | 4, 2, 5, 1, 3, 6 |
+| Postorder | left, right, node | 4, 5, 2, 6, 3, 1 |
+| Level order | level by level | 1, 2, 3, 4, 5, 6 |
+
+The three depth-first orders use recursion. Each call handles one node and calls itself for the two children.
+An empty child is the base case, so the call returns at once.
+
+<Callout kind="tip">
+The name tells you when the node itself is written. Pre means before its children, in means between them, and post means after them.
+</Callout>
+
+Level order uses a queue. We take a node from the front, write it, and put its children at the back.
+So a whole level is finished before the next level starts.

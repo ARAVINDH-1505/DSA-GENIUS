@@ -1,0 +1,12 @@
+{
+  "cases": [
+    { "name": "deepest node is on the right", "category": "normal", "input": [[1, 2, 3, null, 5, null, 4]], "expected": [1, 3, 4] },
+    { "name": "a left node is visible on the last level", "category": "normal", "input": [[1, 2, 3, 4]], "expected": [1, 3, 4] },
+    { "name": "only a left child", "category": "normal", "input": [[1, 2]], "expected": [1, 2] },
+    { "name": "empty tree", "category": "empty", "input": [[]], "expected": [] },
+    { "name": "only a root", "category": "single", "input": [[9]], "expected": [9] },
+    { "name": "all values the same", "category": "duplicates", "input": [[5, 5, 5, 5]], "expected": [5, 5, 5] },
+    { "name": "negative values", "category": "negative", "input": [[-1, -2, -3, -4, null, null, -5]], "expected": [-1, -3, -5] },
+    { "name": "complete tree with 100000 nodes", "category": "large", "generate": { "gen": "complete-tree", "n": 100000, "seed": 71, "min": -1000000, "max": 1000000 } }
+  ]
+}

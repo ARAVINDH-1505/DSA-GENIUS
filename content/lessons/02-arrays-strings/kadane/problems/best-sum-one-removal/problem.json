@@ -1,0 +1,59 @@
+{
+  "id": "best-sum-one-removal",
+  "title": "Best block with one removal",
+  "difficulty": "hard",
+  "lesson": "kadane",
+  "statement": "You get a list of whole numbers. Pick one block of numbers that sit next to each other. Then you may remove at most one number from that block. The block must still have at least one number after the removal. Return the largest possible sum of what is left. If the list is empty, return 0.",
+  "examples": [
+    { "input": "nums = [1, -2, 0, 3]", "output": "4", "explain": "Pick the whole list and remove -2. What is left is 1, 0, 3, with sum 4." },
+    { "input": "nums = [1, -2, -2, 3]", "output": "3", "explain": "Removing one -2 still leaves the other. The best is to pick just [3]." },
+    { "input": "nums = [-7, -3, -9]", "output": "-3", "explain": "You cannot remove the only number of a block, so the best is the single number -3." }
+  ],
+  "constraints": ["0 ≤ length ≤ 100000", "-1000000000 ≤ each number ≤ 1000000000"],
+  "clues": ["block of neighbouring items", "largest sum", "may remove one item"],
+  "hints": [
+    "Plain Kadane remembers one thing about the block that ends here. Here you need to remember two things.",
+    "Keep two values for each position: the best block ending here with no removal, and the best block ending here with one removal.",
+    "removed = max(removed + x, keep) and then keep = max(keep + x, x). The answer is the largest of all keep and removed values."
+  ],
+  "walkthrough": {
+    "restate": "Find the best sum of a block of neighbouring numbers, where one number inside the block may be skipped, as long as something is left.",
+    "smallExamples": ["[1, -2, 0, 3] gives 4 by skipping -2.", "[1, -2, -2, 3] gives 3, because there are two bad numbers."],
+    "edgeCases": ["Empty list.", "One number, which cannot be removed.", "All negative numbers."],
+    "bruteForce": { "idea": "Try every block. For each block, try removing each number, or none. Keep the best sum.", "cost": "O(n³) time, or O(n²) with careful sums. O(1) space." },
+    "wastedWork": "Blocks that end at the same place share almost all their work. Like Kadane, we only need the best block ending at each place, but now in two versions.",
+    "pattern": "Kadane with an extra state (also called a small dynamic programming problem).",
+    "improveSteps": [
+      "Define keep = best block ending at i with no removal. This is plain Kadane.",
+      "Define removed = best block ending at i with exactly one removal.",
+      "For removed: either we removed earlier and keep x (removed + x), or we remove x now, which leaves keep from i − 1.",
+      "Update removed before keep, because removed needs the old keep.",
+      "The answer is the largest keep or removed value seen."
+    ],
+    "dryRun": [
+      { "step": "Start at 1", "state": "keep = 1, removed = 0, best = 1" },
+      { "step": "Read -2", "state": "removed = max(0 − 2, 1) = 1, keep = max(−1, −2) = −1, best = 1" },
+      { "step": "Read 0", "state": "removed = max(1 + 0, −1) = 1, keep = max(−1, 0) = 0, best = 1" },
+      { "step": "Read 3", "state": "removed = max(1 + 3, 0) = 4, keep = 3, best = 4" }
+    ],
+    "testPlan": ["One bad number to remove.", "Two bad numbers.", "Single number.", "All negative.", "Large random input."],
+    "complexity": { "time": "O(n)", "space": "O(1)", "reason": "One pass, with three numbers updated at each position." }
+  },
+  "whyNotOthers": [
+    { "approach": "Always remove the smallest number, then run Kadane", "reason": "The smallest number may be outside the best block. In [1, -2, -2, 3] it does not help at all." },
+    { "approach": "Run Kadane once for each possible removed item", "reason": "That is n runs of O(n), so O(n²). The two-state idea does it in one pass." }
+  ],
+  "spotNextTime": "If Kadane almost fits but you may skip, delete, or change one item, add a second running value for the 'already used it' case.",
+  "program": {
+    "id": "best-sum-one-removal",
+    "title": "Best block with one removal",
+    "dir": "code",
+    "signature": { "name": "maxSumAfterOneRemoval", "params": [{ "name": "nums", "type": "int[]" }], "returns": "long" },
+    "reference": "max-sum-one-deletion"
+  },
+  "followUps": [
+    "Why must removed be updated before keep?",
+    "How would you change the idea to allow up to k removals?",
+    "What is the time and space cost?"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "circular-best-sum",
+  "title": "Best block on a circle",
+  "difficulty": "medium",
+  "lesson": "kadane",
+  "statement": "Some numbers are placed around a circle, so the last number sits next to the first number. Pick one block of numbers that sit next to each other on the circle. The block must have at least one number, and it cannot use the same number twice. Return the largest possible sum of the block. If the list is empty, return 0.",
+  "examples": [
+    { "input": "nums = [5, -3, 5]", "output": "10", "explain": "The block wraps around: the last 5 and then the first 5. The sum is 10." },
+    { "input": "nums = [1, -2, 3, -2]", "output": "3", "explain": "The best block is just [3]. Wrapping does not help here." },
+    { "input": "nums = [-3, -2, -3]", "output": "-2", "explain": "Every number is negative, so the best block is the single number -2." }
+  ],
+  "constraints": ["0 ≤ length ≤ 100000", "-1000000000 ≤ each number ≤ 1000000000", "The answer may need a long type."],
+  "clues": ["block of neighbouring items", "circle, wraps around", "largest sum"],
+  "hints": [
+    "A block either stays inside the list, or it wraps around the end. Handle the two kinds one at a time.",
+    "A normal block is plain Kadane. A wrap-around block is the whole circle minus one middle block that we leave out.",
+    "Run Kadane for the largest block and for the smallest block in one pass. The answer is max(largest, total − smallest), but if every number is negative, return the largest block."
+  ],
+  "walkthrough": {
+    "restate": "Find the largest sum of a block of neighbouring numbers, where the end of the list joins back to the start.",
+    "smallExamples": ["[5, -3, 5]: the wrap-around block 5, 5 gives 10.", "[1, -2, 3, -2]: the plain block [3] gives 3."],
+    "edgeCases": ["Empty list gives 0.", "All negative numbers: the leftover block would be empty, so use the largest single number.", "One number."],
+    "bruteForce": { "idea": "For every start position, walk around the circle for 1 to n steps, keep a running sum, and keep the best.", "cost": "O(n²) time, O(1) space." },
+    "wastedWork": "Every wrap-around block is the total minus a middle block. The brute force builds each wrap-around block again instead of reusing this fact.",
+    "pattern": "Kadane twice: once for the largest block and once for the smallest block.",
+    "improveSteps": [
+      "Find the largest normal block with Kadane.",
+      "Find the smallest normal block with the same idea, using min instead of max.",
+      "A wrap-around block equals total minus the smallest block.",
+      "Take the larger of the two. If every number is negative, the wrap answer means an empty block, so use the largest block."
+    ],
+    "dryRun": [
+      { "step": "Read 5", "state": "total = 5, bestMax = 5, bestMin = 5" },
+      { "step": "Read -3", "state": "total = 2, bestMax = 5, bestMin = -3" },
+      { "step": "Read 5", "state": "total = 7, bestMax = 7, bestMin = -3" },
+      { "step": "Answer", "state": "max(7, 7 − (−3)) = 10" }
+    ],
+    "testPlan": ["Wrap-around wins.", "Plain block wins.", "All negative.", "Empty list.", "Large values that need a long type."],
+    "complexity": { "time": "O(n)", "space": "O(1)", "reason": "One pass that updates five numbers at each item." }
+  },
+  "whyNotOthers": [
+    { "approach": "Copy the list twice and run Kadane on it", "reason": "Plain Kadane on the doubled list can pick a block longer than n, which uses some numbers twice." },
+    { "approach": "Only run normal Kadane", "reason": "It misses blocks that wrap around, like 5 and 5 in [5, -3, 5]." }
+  ],
+  "spotNextTime": "When a block may wrap around, think of the complement: the whole minus the part you leave out.",
+  "program": {
+    "id": "circular-best-sum",
+    "title": "Best block on a circle",
+    "dir": "code",
+    "signature": { "name": "maxCircularSum", "params": [{ "name": "nums", "type": "int[]" }], "returns": "long" },
+    "reference": "max-circular-subarray"
+  },
+  "followUps": [
+    "Why is the all-negative case special?",
+    "What are the time and space costs?",
+    "How would you return the positions of the best block?"
+  ]
+}

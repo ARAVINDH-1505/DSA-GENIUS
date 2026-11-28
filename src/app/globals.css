@@ -183,3 +183,8 @@ html.motion-reduced *::after {
   background-size: 32px 32px;
   mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
 }
+
+/* Syntax colours from Shiki: light colour is inline; the dark colour comes from a CSS variable. */
+.dark .shiki-token {
+  color: var(--shiki-dark) !important;
+}

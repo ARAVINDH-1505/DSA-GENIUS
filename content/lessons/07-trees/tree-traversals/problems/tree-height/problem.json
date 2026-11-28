@@ -1,0 +1,52 @@
+{
+  "id": "tree-height",
+  "title": "How tall is the tree?",
+  "difficulty": "easy",
+  "lesson": "tree-traversals",
+  "statement": "You get the root of a binary tree. The depth of the tree is the number of nodes on the longest path from the root down to a leaf. Return the depth. An empty tree has depth 0.",
+  "examples": [
+    { "input": "root = [3, 9, 20, null, null, 15, 7]", "output": "3", "explain": "The longest paths are 3 → 20 → 15 and 3 → 20 → 7. Each has 3 nodes." },
+    { "input": "root = []", "output": "0", "explain": "There are no nodes, so the depth is 0." }
+  ],
+  "constraints": ["0 ≤ number of nodes ≤ 100000", "The tree height is small enough for recursion (at most about 1000)."],
+  "clues": ["binary tree", "longest path from the root", "answer for a node depends on its children"],
+  "hints": [
+    "If you knew the depth of the left subtree and the right subtree, could you find the depth of the whole tree?",
+    "This is a postorder pattern: solve both children first, then combine their answers at the node.",
+    "depth(node) = 0 if node is empty, else 1 + max(depth(left), depth(right))."
+  ],
+  "walkthrough": {
+    "restate": "Count the nodes on the longest path from the top of the tree to the bottom.",
+    "smallExamples": ["A single node has depth 1.", "A root with one child has depth 2."],
+    "edgeCases": ["Empty tree gives 0.", "A tree that leans to one side is as deep as it has nodes."],
+    "bruteForce": { "idea": "List every path from the root to each leaf, and count the length of each one.", "cost": "O(n) paths can each be O(n) long in a bad case, so up to O(n²) time if you copy paths." },
+    "wastedWork": "Paths share their top parts. We do not need to list paths at all. Each node only needs the depth of its two children.",
+    "pattern": "Recursion with a postorder combine: answer the children, then the node.",
+    "improveSteps": ["Write the base case for an empty tree.", "Ask each child for its depth.", "Return 1 plus the larger depth."],
+    "dryRun": [
+      { "step": "depth(9)", "state": "both children empty, so 1 + max(0, 0) = 1" },
+      { "step": "depth(15) and depth(7)", "state": "each is 1" },
+      { "step": "depth(20)", "state": "1 + max(1, 1) = 2" },
+      { "step": "depth(3)", "state": "1 + max(1, 2) = 3" }
+    ],
+    "testPlan": ["Normal tree.", "Empty tree.", "One node.", "A tree that leans to one side.", "Large complete tree."],
+    "complexity": { "time": "O(n)", "space": "O(h)", "reason": "Each node is visited once. The call stack holds one frame per level, so it grows with the height h." }
+  },
+  "whyNotOthers": [
+    { "approach": "Counting all nodes", "reason": "The number of nodes is not the depth. A wide tree has many nodes but small depth." },
+    { "approach": "Only following the left child", "reason": "The longest path may go to the right." }
+  ],
+  "spotNextTime": "When the answer for a node can be built from the answers of its children, use recursion and combine after both calls return.",
+  "program": {
+    "id": "tree-height",
+    "title": "How tall is the tree?",
+    "dir": "code",
+    "signature": { "name": "maxDepth", "params": [{ "name": "root", "type": "tree" }], "returns": "int" },
+    "reference": "max-depth"
+  },
+  "followUps": [
+    "What is the space cost for a tree that leans fully to one side?",
+    "Can you solve it without recursion? (Hint: count the levels of a level order traversal.)",
+    "How would you find the smallest depth to any leaf?"
+  ]
+}

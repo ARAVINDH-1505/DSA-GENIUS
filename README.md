@@ -3,19 +3,25 @@
 A free website that teaches Data Structures and Algorithms (DSA) from zero to interview level, for first-year CSE students.
 
 - Static site: plain HTML, CSS, and JavaScript. No server and no paid service.
-- Progress, streaks, notes, and bookmarks are saved in the student's own browser.
+- Progress, streaks, notes, bookmarks, quiz scores, and the mistake notebook are saved in the student's own browser.
 - Content lives in the `content/` folder. You can add topics without changing code.
 
 The full plan is in [docs/PLAN.md](docs/PLAN.md). The rules for contributors are in [CLAUDE.md](CLAUDE.md).
 
-**Current stage: 2 (base site).** Lessons, the visualiser, and the code runner arrive in later stages.
+**Current stage: 3 (visualiser engine).** Two full lessons exist: Kadane's algorithm and tree traversals. The in-browser code runner arrives in Stage 4.
 
 ---
 
 ## What you need
 
-- [Node.js](https://nodejs.org/) version 20 or newer (tested with Node 24).
-- Later stages also need Python 3.10+, a Java JDK, and a C compiler (GCC) for the algorithm tests.
+| Tool | Needed for | Notes |
+|---|---|---|
+| [Node.js](https://nodejs.org/) 20 or newer | Everything | Tested with Node 24. |
+| Python 3.10+ | Python algorithm tests | Tested with 3.11. |
+| A Java JDK | Java algorithm tests | Tested with Java 20. |
+| GCC | C algorithm tests | On Windows, MSYS2's GCC works. The test runner also looks in `C:\msys64\{ucrt64,mingw64,clang64}\bin`, or you can set `ALGO_TESTS_GCC` to the full path of `gcc.exe`. |
+
+If Python, Java, or GCC is missing on your computer, those tests are **skipped with a warning** locally. In GitHub Actions every language is required, so a missing tool fails the build there.
 
 ## Run it on your computer
 
@@ -26,7 +32,7 @@ npm run dev
 
 Open http://localhost:3000. Pages reload when you edit files.
 
-`npm run dev` first runs the content checks and builds the search index. If you edit a JSON or MDX file in `content/`, run `npm run content` again (or restart `npm run dev`) to rebuild the search index.
+`npm run dev` first runs the content checks and builds the search index. If you edit a file in `content/`, run `npm run content` again (or restart `npm run dev`).
 
 ## Test it
 
@@ -38,13 +44,20 @@ This runs, in order:
 
 | Step | Command | What it checks |
 |---|---|---|
-| Content | `npm run validate` | Every content file matches its schema; ids are unique; links point to real items; every topic gets a roadmap day. |
-| Readability | `npm run readability` | Student text: average sentence ≤ 15 words, any sentence ≤ 25 words, grade level ≤ 8, no words from the hard-words list. |
+| Content | `npm run validate` | Every content file matches its schema. Ids are unique and links are real. Lessons have the four prose headings in order. Every program has all four code files and a `tests.json` with all six test categories. Every animation step points to a code marker that exists in every language. |
+| Readability | `npm run readability` | Student text, including every animation caption: average sentence ≤ 15 words, any sentence ≤ 25 words, grade level ≤ 8, no words from the hard-words list. |
 | Search index | `npm run search-index` | Builds `public/search-index.json`. |
 | Types | `npm run typecheck` | TypeScript finds no errors. |
-| Unit tests | `npm run test` | Storage, streaks, backup files, roadmap, glossary tooltips, readability maths, colour contrast. |
+| Unit tests | `npm run test` | Storage, streaks, quizzes, mistakes, backups, roadmap, tooltips, readability maths, colour contrast, reference answers against brute force, and every animation against the tested answers. |
+| Algorithm tests | `npm run test:algos` | Runs every solution in C, Java, Python, and JavaScript on normal, empty, single-item, duplicate, large, and negative inputs. |
 
 If any step fails, the command fails.
+
+Useful options for the algorithm tests:
+
+```powershell
+$env:ALGO_TESTS_ONLY = "kadane"; npm run test:algos
+```
 
 ## Build the static site
 
@@ -52,7 +65,7 @@ If any step fails, the command fails.
 npm run build
 ```
 
-This runs `npm run check`, then builds the site into the `out/` folder, then runs `scripts/flatten-rsc.ts` (see "Known issues").
+This runs `npm run check`, builds the site into `out/`, and then runs `scripts/flatten-rsc.ts` (see "Known issues").
 
 To view the built site:
 
@@ -64,58 +77,73 @@ Open http://localhost:4173.
 
 ## Add or change content
 
-| What | File |
+| What | Where |
 |---|---|
 | Groups and topics | `content/groups.json` |
 | Glossary words | `content/glossary.json` |
 | Pattern map | `content/patterns.json` |
 | Study plans | `content/roadmap/plans.json` |
 | Home page text | `content/site.json` |
-| Plain pages (like "How to use this site") | `content/pages/<slug>.mdx` plus a small page file in `src/app/<slug>/page.tsx` |
+| Plain pages | `content/pages/<slug>.mdx` plus a small page file in `src/app/<slug>/page.tsx` |
+| Lessons | `content/lessons/<group-id>/<topic-id>/` (see below) |
 
-Rules:
+### Add a lesson
 
-1. Write in plain, simple English. Short sentences. No idioms.
-2. When you use a technical word, add it to `content/glossary.json` first. In MDX, the first use of each glossary word on a page gets a tooltip by itself. You can also write `<T id="array">arrays</T>` by hand.
-3. Run `npm run check`. Fix every problem it reports.
-4. Tick the matching boxes in [docs/CONTENT_CHECKLIST.md](docs/CONTENT_CHECKLIST.md).
+A lesson folder is named after its topic id in `groups.json`:
 
-Full lessons (with code, animation, quiz, and practice problems) use a folder format that arrives in Stage 3. It is described in [docs/PLAN.md](docs/PLAN.md), section 4.
+```
+content/lessons/02-arrays-strings/kadane/
+  lesson.json                  structured data: programs, complexity, mistakes, edge cases,
+                               patterns, problems, quiz, summary, cheat sheet
+  lesson.mdx                   four headings, in this order:
+                               ## Real-life example / ## Simple definition / ## Why it exists / ## Visual explanation
+  code/<program-id>/           solution.c, Solution.java, solution.py, solution.js, tests.json
+  problems/<problem-id>/       problem.json, code/ (the same five files)
+```
+
+Steps:
+
+1. Copy an existing lesson folder and change it. The schema is in `src/content/lessonSchema.ts`.
+2. Each program declares its function `signature` (types: `int`, `long`, `bool`, `int[]`, `tree`). The test runner uses it to call the function in every language.
+3. Each program names a `reference` answer in `scripts/algo-tests/references.ts`. Add a new reference there, plus a slow brute-force check in `tests/references.test.ts`.
+4. For an animation, write a tracer in `src/visualiser/tracers/` and add it to `src/visualiser/registry.ts`. Mark each step's line in every code file with a comment like `# @viz:extend` or `// @viz:extend`.
+5. Run `npm run check` and fix every problem it reports.
+6. Copy the per-lesson block in [docs/CONTENT_CHECKLIST.md](docs/CONTENT_CHECKLIST.md) and review the lesson by hand.
+
+Writing rules: plain, simple English and short sentences. Add each technical word to the glossary. The first use of each glossary word on a page gets a tooltip by itself.
 
 ## Deploy for free
 
-The site is a folder of static files (`out/`). Any static host can serve it.
-A full step-by-step guide comes in the final stage. The short version:
+The site is a folder of static files (`out/`). Any static host can serve it. A full guide comes in the final stage.
 
-**Cloudflare Pages (main choice)**
-1. Push this project to a GitHub repository.
-2. In the Cloudflare dashboard, create a Pages project and connect the repository.
-3. Build command: `npm run build`. Output folder: `out`. Set the environment variable `NODE_VERSION` to `22`.
-
-**GitHub Pages**
-1. Push to GitHub. In the repository, open Settings > Pages and set Source to "GitHub Actions".
+**GitHub Pages (tests run before every deploy)**
+1. In the repository, open Settings > Pages and set Source to "GitHub Actions".
 2. Add repository variables `DEPLOY_TARGET` = `github-pages` and `BASE_PATH` = `/<repo-name>` (leave `BASE_PATH` out for a `<user>.github.io` repository).
-3. Every push to `main` runs `.github/workflows/ci.yml`, which tests, builds, and deploys.
+3. Every push to `main` runs `.github/workflows/ci.yml`. It tests every language, builds, and deploys only if everything passes.
 
-**Vercel or Netlify**
-Connect the repository. Build command: `npm run build`. Output folder: `out`.
+**Cloudflare Pages, Vercel, or Netlify**
+Connect the repository. Build command: `npm run build`. Output folder: `out`. Set `NODE_VERSION` to `22` if asked.
+Their build machines may not have Python, Java, or GCC. In that case those tests are skipped there with a warning, so rely on the GitHub Actions run as the real test gate.
 
 ## Project layout
 
 ```
-content/        All teaching content (JSON + MDX)
-docs/           Plan, content checklist, deploy guide
-scripts/        Content checks, readability, search index, local preview, post-build fix
-src/app/        Pages
-src/components/ React components
-src/content/    Zod schemas for content files
-src/lib/        Helpers (roadmap, readability, glossary tooltips, colours, search)
-src/storage/    Saved data: schema, safe load/save, export/import, React hook
-tests/          Unit tests (Vitest)
+content/            All teaching content (JSON, MDX, and code in four languages)
+docs/               Plan, content checklist, deploy guide
+scripts/            Content checks, readability, search index, local preview, post-build fix
+scripts/algo-tests/ The multi-language test runner, drivers, generators, and reference answers
+src/app/            Pages
+src/components/     React components
+src/content/        Schemas and loaders for content files
+src/lib/            Helpers (roadmap, readability, tooltips, colours, search, highlighting)
+src/storage/        Saved data: schema, safe load/save, export/import, React hook
+src/visualiser/     The visualiser engine: core, tracers, 2D views, 3D views, panels
+tests/              Unit tests (Vitest)
 ```
 
 ## Known issues
 
 - **Next.js 16 page data file names.** The static export saves page data as `__next.<page>/__PAGE__.txt`, but the browser asks for `__next.<page>.__PAGE__.txt`. Without a fix, static hosts return 404 for these files and page changes become full page loads. `scripts/flatten-rsc.ts` copies each file to the name the browser asks for. It runs as part of `npm run build`.
+- **3D labels.** The 3D tree uses its own container for node labels (drei `Html` with `portal`). Without it, the label of the first node was sometimes missing.
 - **Data stays in one browser.** Clearing browser data deletes progress. Use Settings > "Make a backup file".
 - **Telemetry.** Next.js collects anonymous build telemetry by default. Turn it off with `npx next telemetry disable`, or set `NEXT_TELEMETRY_DISABLED=1` (CI already does this).

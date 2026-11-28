@@ -1,0 +1,70 @@
+{
+  "id": "rebuild-tree",
+  "title": "Rebuild the tree from two lists",
+  "difficulty": "hard",
+  "lesson": "tree-traversals",
+  "statement": "Someone walked a binary tree twice. The first walk was in preorder, and the second walk was in inorder. You get both lists of values. All values in the tree are different. Work out the shape of the tree, and return its values in postorder.",
+  "examples": [
+    { "input": "preorder = [3, 9, 20, 15, 7], inorder = [9, 3, 15, 20, 7]", "output": "[9, 15, 7, 20, 3]", "explain": "The root is 3. In inorder, 9 is left of 3, and 15, 20, 7 are right of 3. Repeat this for each part." },
+    { "input": "preorder = [], inorder = []", "output": "[]", "explain": "An empty tree has an empty postorder list." }
+  ],
+  "constraints": [
+    "0 ≤ number of nodes ≤ 100000",
+    "All values are different, and each is between -100000 and 100000.",
+    "Both lists come from the same tree.",
+    "The tree height is small enough for recursion (at most about 1000)."
+  ],
+  "clues": ["preorder and inorder given", "all values different", "rebuild a tree"],
+  "hints": [
+    "In preorder, the first value is always the root. Where is that root in the inorder list, and what does that tell you?",
+    "Divide and conquer: the root splits the inorder list into a left part and a right part. Each part is a smaller version of the same problem.",
+    "Store each value's position in inorder in a hash map. Take roots from preorder one by one. Recurse on the left range, then the right range, then write the root (that is postorder)."
+  ],
+  "walkthrough": {
+    "restate": "Use the two walk orders to find which values are in the left and right subtree of each node, then list the tree in postorder.",
+    "smallExamples": ["pre [1, 2], in [2, 1]: 2 is left of 1, so postorder is [2, 1].", "pre [1, 2], in [1, 2]: 2 is right of 1, so postorder is [2, 1]."],
+    "edgeCases": ["Empty lists.", "One value.", "A tree that leans fully to one side."],
+    "bruteForce": { "idea": "Take the root from preorder, then scan the inorder list to find it, and split both lists by copying.", "cost": "O(n²) time in a tree that leans to one side, because each scan and copy can be O(n)." },
+    "wastedWork": "Scanning inorder to find the root again and again, and copying parts of the lists.",
+    "pattern": "Divide and conquer on index ranges, with a hash map for fast lookups.",
+    "improveSteps": [
+      "Put each value's inorder position in a hash map, so finding the root is one step.",
+      "Do not copy lists. Pass the range lo..hi of inorder instead.",
+      "Keep one pointer into preorder. Preorder lists the root, then the whole left subtree, then the right subtree. So if we always build the left side first, the next value is always the next root we need.",
+      "Write each root after both of its subtrees. That gives postorder directly, so we never build real nodes."
+    ],
+    "dryRun": [
+      { "step": "build(0, 4)", "state": "root = 3 (pre[0]), mid = 1" },
+      { "step": "build(0, 0)", "state": "root = 9, no children, write 9" },
+      { "step": "build(2, 4)", "state": "root = 20, mid = 3" },
+      { "step": "build(2, 2) and build(4, 4)", "state": "write 15, then 7" },
+      { "step": "back in 20 and 3", "state": "write 20, then 3. Answer [9, 15, 7, 20, 3]" }
+    ],
+    "testPlan": ["Normal tree.", "Left-leaning and right-leaning trees.", "Empty lists.", "One value.", "Large tree with shuffled values."],
+    "complexity": { "time": "O(n)", "space": "O(n)", "reason": "Each value is handled once with one hash map lookup. The hash map and the answer take O(n) space, and the call stack takes O(h)." }
+  },
+  "whyNotOthers": [
+    { "approach": "Using only preorder", "reason": "Preorder alone cannot tell a left child from a right child. pre [1, 2] fits both shapes." },
+    { "approach": "Searching inorder with a loop each time", "reason": "It is correct but O(n²) on a tree that leans to one side." }
+  ],
+  "spotNextTime": "When you get two traversal orders of the same tree, the preorder (or postorder) gives the roots, and the inorder splits left from right.",
+  "program": {
+    "id": "rebuild-tree",
+    "title": "Rebuild the tree from two lists",
+    "dir": "code",
+    "signature": {
+      "name": "buildAndPostorder",
+      "params": [
+        { "name": "preorder", "type": "int[]" },
+        { "name": "inorder", "type": "int[]" }
+      ],
+      "returns": "int[]"
+    },
+    "reference": "build-postorder"
+  },
+  "followUps": [
+    "Why must all values be different?",
+    "Could you rebuild the tree from preorder and postorder? When does that fail?",
+    "What happens to the call stack for a tree that leans fully to one side?"
+  ]
+}

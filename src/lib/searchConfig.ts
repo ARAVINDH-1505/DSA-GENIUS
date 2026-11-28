@@ -6,7 +6,7 @@ import type { Options } from "minisearch";
 
 export type SearchDoc = {
   id: string;
-  kind: "topic" | "group" | "term" | "pattern" | "page";
+  kind: "topic" | "group" | "term" | "pattern" | "page" | "problem";
   title: string;
   text: string;
   url: string;
@@ -31,4 +31,5 @@ export const KIND_LABEL: Record<SearchDoc["kind"], string> = {
   term: "Glossary",
   pattern: "Pattern",
   page: "Page",
+  problem: "Problem",
 };

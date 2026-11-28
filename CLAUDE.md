@@ -68,7 +68,16 @@ Every practice problem has: the "Think like a genius" walkthrough (restate, smal
 - `<T id>` is a server component that passes one definition to the client `TermTip`. The remark plugin `src/lib/glossaryLink.ts` auto-wraps the first use of each glossary term per MDX page.
 - Roadmap days are generated from `content/roadmap/plans.json` by `src/lib/roadmap.ts` (every 7th day = revision; `tail` tasks take the last days of a phase).
 
+- Lessons live in `content/lessons/<group>/<topic>/` (schema: `src/content/lessonSchema.ts`). Programs live in `code/<program-id>/` with `solution.c`, `Solution.java`, `solution.py`, `solution.js`, `tests.json`. Problems: `problems/<id>/problem.json` + `problems/<id>/code/` (same 5 files).
+- Algorithm tests (`scripts/algo-tests/run.ts`) generate a driver per language from the program `signature`. Every written `expected` must agree with the TS reference in `scripts/algo-tests/references.ts`; large cases use seeded generators and the reference gives the answer. Each fast reference is checked against brute force in `tests/references.test.ts`.
+- Tracers (`src/visualiser/tracers/`) must give the same result as the tested solutions (`tests/tracers.test.ts`). Every tracer point needs an `@viz:<point>` marker in all 4 files (validator enforces).
+- Visualiser: record all steps first (max 5000), then play. 3D only for trees so far (`views3d/Tree3D.tsx`, lazy, with 2D fallback and error boundary). Labels in 3D use drei `Html` with `portal` — keep it (first label went missing without it).
+- C conventions: `int[]` param → `(int* a, int aSize)`; `int[]` return → `int* f(..., int* returnSize)`, caller frees; `long` → `long long`. Java: `public class Solution` with static methods; `TreeNode` as a non-public class in the same file.
+- Content `.js` files are ES modules (`export function ...`) because package.json has `"type": "module"`.
+- Problem statements are original wording. The "empty array returns 0" rule for Kadane-style problems is a stated agreement, not a universal rule — keep saying so.
+
 ## Environment notes (Windows machine)
 
-- Node 24, Python 3.11, Java 20 are installed. GCC was NOT installed as of Stage 2 — check before running C tests (Stage 3 needs it, or CI only).
+- Node 24, Python 3.11, Java 20 are installed. GCC 12.1 exists at `C:\msys64\mingw64\bin\gcc.exe` (not on PATH); the test runner finds it automatically.
+- GitHub repo: https://github.com/ARAVINDH-1505/DSA-GENIUS (Stage 2 on `main`; each later stage on its own branch until the user approves).
 - In the Bash tool, avoid heredocs that contain backticks or tricky quotes; use the Write tool for such files.

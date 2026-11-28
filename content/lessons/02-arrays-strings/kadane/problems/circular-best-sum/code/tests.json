@@ -1,0 +1,14 @@
+{
+  "cases": [
+    { "name": "best block wraps around", "category": "normal", "input": [[5, -3, 5]], "expected": 10 },
+    { "name": "best block does not wrap", "category": "normal", "input": [[1, -2, 3, -2]], "expected": 3 },
+    { "name": "wrap joins the two ends", "category": "normal", "input": [[8, -1, -3, 8]], "expected": 16 },
+    { "name": "empty array gives 0", "category": "empty", "input": [[]], "expected": 0 },
+    { "name": "one negative item", "category": "single", "input": [[-4]], "expected": -4 },
+    { "name": "one positive item", "category": "single", "input": [[6]], "expected": 6 },
+    { "name": "all the same: whole circle", "category": "duplicates", "input": [[2, 2, 2]], "expected": 6 },
+    { "name": "all negative: largest single item", "category": "negative", "input": [[-3, -2, -3]], "expected": -2 },
+    { "name": "100000 random values", "category": "large", "generate": { "gen": "random-int-array", "n": 100000, "seed": 31, "min": -1000000000, "max": 1000000000 } },
+    { "name": "100000 positive values (needs long)", "category": "large", "generate": { "gen": "random-int-array", "n": 100000, "seed": 32, "min": 1, "max": 1000000000 } }
+  ]
+}

@@ -10,6 +10,8 @@ import matter from "gray-matter";
 import MiniSearch from "minisearch";
 import { mdxToPlainText } from "../src/lib/readability";
 import { searchOptions, type SearchDoc } from "../src/lib/searchConfig";
+import { lessonSchema, problemSchema } from "../src/content/lessonSchema";
+import { listLessonDirs, listProblemDirs } from "../src/content/lessons";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const CONTENT = path.join(ROOT, "content");
@@ -18,6 +20,24 @@ const OUT = path.join(ROOT, "public", "search-index.json");
 const readJson = (rel: string) => JSON.parse(fs.readFileSync(path.join(CONTENT, rel), "utf8"));
 
 const docs: SearchDoc[] = [];
+
+// Topics that already have a full lesson link to the lesson page instead of the group page.
+const lessonSummary = new Map<string, string>();
+for (const [, , dir] of listLessonDirs()) {
+  const l = lessonSchema.parse(JSON.parse(fs.readFileSync(path.join(dir, "lesson.json"), "utf8")));
+  lessonSummary.set(l.id, l.summary.join(" "));
+  for (const pdir of listProblemDirs(dir)) {
+    const p = problemSchema.parse(JSON.parse(fs.readFileSync(path.join(pdir, "problem.json"), "utf8")));
+    docs.push({
+      id: `problem:${p.id}`,
+      kind: "problem",
+      title: p.title,
+      text: `${p.statement} ${p.clues.join(" ")} ${l.title}`,
+      url: `/practice/${p.id}/`,
+      snippet: `${p.difficulty[0]!.toUpperCase()}${p.difficulty.slice(1)} problem · ${l.title}`,
+    });
+  }
+}
 
 // Groups and topics
 const groups = readJson("groups.json") as {
@@ -30,8 +50,8 @@ for (const g of groups.groups) {
       id: `topic:${t.id}`,
       kind: "topic",
       title: t.title,
-      text: `${t.short} ${g.title}`,
-      url: `/learn/${g.id}/#${t.id}`,
+      text: `${t.short} ${g.title} ${lessonSummary.get(t.id) ?? ""}`,
+      url: lessonSummary.has(t.id) ? `/learn/${g.id}/${t.id}/` : `/learn/${g.id}/#${t.id}`,
       snippet: t.short,
     });
   }

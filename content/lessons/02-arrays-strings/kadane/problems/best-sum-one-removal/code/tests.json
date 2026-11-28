@@ -1,0 +1,16 @@
+{
+  "cases": [
+    { "name": "remove the one bad item", "category": "normal", "input": [[1, -2, 0, 3]], "expected": 4 },
+    { "name": "two bad items: removing one is not enough", "category": "normal", "input": [[1, -2, -2, 3]], "expected": 3 },
+    { "name": "longer mixed list", "category": "normal", "input": [[-2, -3, 4, -1, -2, 1, 5, -3]], "expected": 9 },
+    { "name": "empty array gives 0", "category": "empty", "input": [[]], "expected": 0 },
+    { "name": "one negative item cannot be removed", "category": "single", "input": [[-5]], "expected": -5 },
+    { "name": "one positive item", "category": "single", "input": [[5]], "expected": 5 },
+    { "name": "all the same positive", "category": "duplicates", "input": [[3, 3, 3]], "expected": 9 },
+    { "name": "all the same negative", "category": "duplicates", "input": [[-1, -1, -1, -1]], "expected": -1 },
+    { "name": "all negative: best single item", "category": "negative", "input": [[-7, -3, -9]], "expected": -3 },
+    { "name": "negative between positives", "category": "negative", "input": [[2, 1, -2, -5, -2]], "expected": 3 },
+    { "name": "100000 random values", "category": "large", "generate": { "gen": "random-int-array", "n": 100000, "seed": 41, "min": -1000000000, "max": 1000000000 } },
+    { "name": "100000 small values", "category": "large", "generate": { "gen": "random-int-array", "n": 100000, "seed": 42, "min": -10, "max": 10 } }
+  ]
+}

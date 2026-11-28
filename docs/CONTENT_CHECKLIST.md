@@ -76,3 +76,47 @@ Copy this block for each new lesson.
 - [ ] Five-line summary is accurate.
 - [ ] Automated tests pass in all languages (npm run check).
 ```
+
+---
+
+## Stage 3 lessons
+
+### Lesson: Kadane's Algorithm (kadane)
+- [ ] Real-life example fits the idea and is not misleading.
+- [ ] Definition is correct and simple.
+- [ ] "Why it exists" gives real uses.
+- [ ] Animation captions are correct for every step on the default input.
+- [ ] Animation works on a custom input, an empty input, and one item.
+- [ ] Highlighted code line matches each step in C, Java, and Python.
+- [ ] Code in all languages is correct, readable, and commented.
+- [ ] Time and space complexity are correct, with a correct reason.
+- [ ] Common mistakes are real mistakes students make.
+- [ ] Edge cases have correct expected outputs.
+- [ ] 3 to 5 interview patterns, each correct.
+- [ ] Practice problems: statements are original, examples are correct (best-stretch, circular-best-sum, best-sum-one-removal).
+- [ ] Hint ladders reveal help slowly (direction → pattern → outline).
+- [ ] Walkthroughs follow all 10 "Think like a genius" steps.
+- [ ] Quiz answers are correct, and each "why" is correct.
+- [ ] Five-line summary is accurate.
+- [ ] Compare mode (brute force vs Kadane) step counts make sense.
+- [ ] Automated tests pass in all languages (npm run check).
+- Note to check: the rule "an empty array returns 0" is our stated agreement. Many problem versions promise at least one item instead.
+
+### Lesson: Tree Traversals (tree-traversals)
+- [ ] Real-life example fits the idea and is not misleading.
+- [ ] Definition is correct and simple.
+- [ ] "Why it exists" gives real uses.
+- [ ] Animation captions are correct for preorder, inorder, postorder, and level order on the default input.
+- [ ] Animation works on a custom input, an empty tree, and one node.
+- [ ] Call stack panel matches the recursion at each step.
+- [ ] Highlighted code line matches each step in C, Java, and Python.
+- [ ] 3D view: rotate, zoom, reset work; every node has a label; 2D fallback looks the same.
+- [ ] Code in all languages is correct, readable, and commented.
+- [ ] Time and space complexity are correct (O(h) for recursion, O(w) for the queue).
+- [ ] Common mistakes and edge cases are correct.
+- [ ] Interview patterns are correct.
+- [ ] Practice problems: statements are original, examples are correct (tree-height, right-side-view, rebuild-tree).
+- [ ] Hint ladders and walkthroughs are correct.
+- [ ] Quiz answers are correct.
+- [ ] Five-line summary is accurate.
+- [ ] Automated tests pass in all languages (npm run check).

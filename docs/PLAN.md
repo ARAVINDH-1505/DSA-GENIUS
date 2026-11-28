@@ -575,3 +575,13 @@ These small changes differ from the plan above. They do not change the overall d
 - **Home page text** lives in `content/site.json`, so the readability check covers it.
 - **New post-build step** `scripts/flatten-rsc.ts`, needed because of how Next.js 16 names page data files in a static export (see README, "Known issues").
 - **Lesson schema** is added in Stage 3, together with the first real lessons, so it is tested on real data from the start.
+
+## 13. Changes made during Stage 3
+
+- **Test files sit inside each code folder** (`code/<program-id>/tests.json`, and `problems/<id>/code/tests.json`), so every program keeps its code and tests together.
+- **Expected answers are double-checked.** Every written expected answer must match a separate TypeScript reference answer, and each reference is checked against a slow brute-force version on thousands of random small inputs.
+- **The animations are tested too.** Each tracer must give the same result as the tested solutions on every small test case.
+- **One lesson can have several animations** (shown as tabs). The tree lesson has four: preorder, inorder, postorder, level order.
+- **JavaScript is the fourth language** in every program, because the in-browser runner (Stage 4) can run it natively.
+- **GCC was already on this computer** (MSYS2, not on the PATH). The test runner finds it, so all four languages are tested locally and in CI.
+- **Tables in MDX** need the `remark-gfm` plugin, which was added.
